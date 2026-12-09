@@ -213,8 +213,8 @@
                 "Нийт 10-аас доошгүй систем. Доорх нь зөвхөн эхлэх жишээ — бусдыг нь өөрсдөө хайна"
               ]
             },
-            { "type": "chips", "title": "Open-source", "tone": "ok", "items": ["Frigate", "ZoneMinder", "Shinobi", "Agent DVR"] },
-            { "type": "chips", "title": "Арилжааны", "items": ["Hikvision", "Dahua", "Verkada", "Milestone XProtect"] }
+            { "type": "chips", "title": "Open-source", "tone": "ok", "items": ["Frigate", "ZoneMinder"] },
+            { "type": "chips", "title": "Арилжааны", "items": ["Hikvision", "Dahua"] }
           ]
         },
         {
