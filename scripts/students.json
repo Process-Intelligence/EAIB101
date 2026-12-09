@@ -43,6 +43,21 @@
         { "id": "ENT-5", "name": "Баг 5", "members": ["B26FA1902", "B26FA1901", "B26FA2088", "B26FA1908"] },
         { "id": "ENT-6", "name": "Баг 6", "members": ["B26FA1907", "C26SS1017", "B26FA1352", "B26FA1904"] },
         { "id": "ENT-7", "name": "Баг 7", "members": ["B26FA1899", "B26FA1900", "B26FA1091", "B26FA1906"] }
+      ],
+      "teamsBySet": [
+        {
+          "sets": ["08", "09"],
+          "teams": [
+            { "id": "ENT-1", "name": "Баг 1", "members": ["B26FA1902", "B26FA1904", "B26FA1900"] },
+            { "id": "ENT-2", "name": "Баг 2", "members": ["C26SS1017", "B26FM1524", "B26FA2077"] },
+            { "id": "ENT-3", "name": "Баг 3", "members": ["B26FA1906", "B26FA1897", "B26FA1352"] },
+            { "id": "ENT-4", "name": "Баг 4", "members": ["B26FA1903", "B26FA1901", "B26FA1912"] },
+            { "id": "ENT-5", "name": "Баг 5", "members": ["B26FA1911", "B26FA1892", "B26FA1910"] },
+            { "id": "ENT-6", "name": "Баг 6", "members": ["B26FA2088", "B26FA1899", "B26FA1891"] },
+            { "id": "ENT-7", "name": "Баг 7", "members": ["B26FA1898", "B26FA1091", "B26FA1913"] },
+            { "id": "ENT-8", "name": "Баг 8", "members": ["B26FA1895", "B26FA1909", "B26FA1908"] }
+          ]
+        }
       ]
     },
     {
@@ -86,6 +101,21 @@
         { "id": "FLP-5", "name": "Баг 5", "members": ["B26FA1833", "B26FA1819", "B26FA1822", "B26FA1827"] },
         { "id": "FLP-6", "name": "Баг 6", "members": ["B26FA1824", "B26FA1828", "B26FA1832", "B26FA1836"] },
         { "id": "FLP-7", "name": "Баг 7", "members": ["B26FA2064", "B26FA1838", "B26FA1837"] }
+      ],
+      "teamsBySet": [
+        {
+          "sets": ["08", "09"],
+          "teams": [
+            { "id": "FLP-1", "name": "Баг 1", "members": ["B26FA1846", "B26FA1835", "B26FA1843"] },
+            { "id": "FLP-2", "name": "Баг 2", "members": ["B26FA1829", "B26FA1838", "B26FA1823"] },
+            { "id": "FLP-3", "name": "Баг 3", "members": ["B26FA1826", "B25FA1043", "B26FA1844"] },
+            { "id": "FLP-4", "name": "Баг 4", "members": ["B26FA1836", "B26FA1841", "B26FA1828"] },
+            { "id": "FLP-5", "name": "Баг 5", "members": ["B26FA1821", "B26FA1824", "B26FA1830"] },
+            { "id": "FLP-6", "name": "Баг 6", "members": ["B26FA1819", "B26FA2064", "B26FA1827"] },
+            { "id": "FLP-7", "name": "Баг 7", "members": ["B26FA1825", "B26FA1833", "B26FA1820"] },
+            { "id": "FLP-8", "name": "Баг 8", "members": ["B26FA1832", "B26FA1822", "B26FA1837"] }
+          ]
+        }
       ]
     }
   ]

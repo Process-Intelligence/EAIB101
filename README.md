@@ -309,6 +309,18 @@ its `work.html` in a frame below them, or a "not handed in yet" note — so
 `scaffold` creates nothing for teams. A team's row on the problem set page lists
 its members, and students on no team are named under the group's roster.
 
+To split a group differently for some sets, add `teamsBySet` beside `teams`.
+The sets it names use its teams; every other team set keeps using `teams`:
+
+```json
+"teamsBySet": [
+  { "sets": ["08", "09"], "teams": [{ "id": "FLP-1", "name": "Баг 1", "members": ["..."] }] }
+]
+```
+
+A team ID may be reused across the two splits of one group (`FLP-1` in both),
+since they never share a problem set folder.
+
 Team IDs share the folder namespace with student IDs, so they must not match a
 student ID. Changing `teams` changes every team set at once; the folder of a
 team that no longer exists is kept and reported as not belonging to the set.

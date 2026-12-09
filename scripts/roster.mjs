@@ -138,38 +138,67 @@ export function loadRoster() {
       }
     }
 
-    // Teams are optional. Each lists its members by student id; a student is
-    // on at most one team, and only on a team in their own group.
-    if (group.teams === undefined) continue
-    if (!Array.isArray(group.teams)) {
-      problems.push(`group "${gid}": "teams" must be an array`)
-      continue
+    // Teams are optional. "teams" splits the group for every set handed in by
+    // team; "teamsBySet" re-splits it for the sets it names:
+    //   "teamsBySet": [{ "sets": ["08", "09"], "teams": [...] }]
+    // Each team lists its members by student id; within one split a student is
+    // on at most one team, and only on a team in their own group. A team id may
+    // come back in another split of the same group (FLP-1 in both), since the
+    // two never share a problem set folder.
+    const splits = []
+    if (group.teams !== undefined) splits.push({ label: '"teams"', teams: group.teams })
+    if (group.teamsBySet !== undefined) {
+      if (!Array.isArray(group.teamsBySet)) problems.push(`group "${gid}": "teamsBySet" must be an array`)
+      else {
+        const setTaken = new Set()
+        for (const [i, alt] of group.teamsBySet.entries()) {
+          if (!(Array.isArray(alt?.sets) && alt.sets.length && alt.sets.every(isText))) {
+            problems.push(`group "${gid}", "teamsBySet" entry ${i + 1} needs "sets": a list of problem set ids`)
+            continue
+          }
+          for (const s of alt.sets) {
+            if (setTaken.has(s)) problems.push(`group "${gid}": problem set "${s}" is in two "teamsBySet" entries`)
+            setTaken.add(s)
+          }
+          splits.push({ label: `"teamsBySet" for set(s) ${alt.sets.join(', ')}`, teams: alt.teams })
+        }
+      }
     }
     const inGroup = new Set(group.students.map((s) => s.id))
-    const onTeam = new Map() // student id -> team id
-    for (const t of group.teams) {
-      if (!isText(t.id) || !ID_RE.test(t.id)) {
-        problems.push(`team id ${JSON.stringify(t.id)} in group "${gid}" is missing or not URL-safe (letters, digits, _ and - only)`)
+    for (const split of splits) {
+      if (!Array.isArray(split.teams)) {
+        problems.push(`group "${gid}": ${split.label} — "teams" must be an array`)
         continue
       }
-      claim(t.id, gid, 'team')
-      if (!isText(t.name)) problems.push(`team "${t.id}" has no name`)
-      if (!Array.isArray(t.members) || t.members.length === 0) {
-        problems.push(`team "${t.id}" has no members`)
-        continue
+      const onTeam = new Map() // student id -> team id
+      const idsHere = new Set() // lower-cased team ids in this split
+      for (const t of split.teams) {
+        if (!isText(t.id) || !ID_RE.test(t.id)) {
+          problems.push(`team id ${JSON.stringify(t.id)} in group "${gid}" is missing or not URL-safe (letters, digits, _ and - only)`)
+          continue
+        }
+        if (idsHere.has(t.id.toLowerCase())) problems.push(`team id "${t.id}" appears twice in group "${gid}", ${split.label}`)
+        idsHere.add(t.id.toLowerCase())
+        const first = seenId.get(t.id.toLowerCase())
+        if (!(first && first.kind === 'team' && first.group === gid && first.id === t.id)) claim(t.id, gid, 'team')
+        if (!isText(t.name)) problems.push(`team "${t.id}" has no name`)
+        if (!Array.isArray(t.members) || t.members.length === 0) {
+          problems.push(`team "${t.id}" has no members`)
+          continue
+        }
+        for (const m of t.members) {
+          if (!inGroup.has(m)) problems.push(`team "${t.id}" lists ${JSON.stringify(m)}, who is not a student in group "${gid}"`)
+          else if (onTeam.has(m)) problems.push(`student "${m}" is on two teams, "${onTeam.get(m)}" and "${t.id}" (${split.label})`)
+          else onTeam.set(m, t.id)
+        }
       }
-      for (const m of t.members) {
-        if (!inGroup.has(m)) problems.push(`team "${t.id}" lists ${JSON.stringify(m)}, who is not a student in group "${gid}"`)
-        else if (onTeam.has(m)) problems.push(`student "${m}" is on two teams, "${onTeam.get(m)}" and "${t.id}"`)
-        else onTeam.set(m, t.id)
+      const loose = group.students.filter((s) => !onTeam.has(s.id))
+      if (split.teams.length && loose.length) {
+        warnings.push(
+          `group "${gid}", ${split.label}: ${loose.length} student(s) on no team — ${loose.map((s) => s.id).join(', ')}; ` +
+            'they have nothing to hand in for a team problem set'
+        )
       }
-    }
-    const loose = group.students.filter((s) => !onTeam.has(s.id))
-    if (group.teams.length && loose.length) {
-      warnings.push(
-        `group "${gid}": ${loose.length} student(s) on no team — ${loose.map((s) => s.id).join(', ')}; ` +
-          'they have nothing to hand in for a team problem set'
-      )
     }
   }
 
@@ -183,20 +212,29 @@ export function loadRoster() {
     groups: raw.groups.map((group) => {
       const students = group.students.map(({ id, name }) => ({ id, name: name.trim(), group: group.id }))
       const byId = new Map(students.map((s) => [s.id, s]))
-      const teams = (group.teams ?? []).map((t) => ({
-        id: t.id,
-        name: t.name.trim(),
-        group: group.id,
-        members: t.members.map((m) => byId.get(m)),
-      }))
-      const teamed = new Set(teams.flatMap((t) => t.members.map((m) => m.id)))
+      const makeTeams = (list) =>
+        (list ?? []).map((t) => ({
+          id: t.id,
+          name: t.name.trim(),
+          group: group.id,
+          members: t.members.map((m) => byId.get(m)),
+        }))
+      // Students on no team: a team problem set has no page for them.
+      const unassignedOf = (teams) => {
+        const teamed = new Set(teams.flatMap((t) => t.members.map((m) => m.id)))
+        return teams.length ? students.filter((s) => !teamed.has(s.id)) : []
+      }
+      const teams = makeTeams(group.teams)
       return {
         id: group.id,
         label: group.label.trim(),
         students,
         teams,
-        // Students on no team: a team problem set has no page for them.
-        unassigned: teams.length ? students.filter((s) => !teamed.has(s.id)) : [],
+        unassigned: unassignedOf(teams),
+        teamsBySet: (group.teamsBySet ?? []).map((a) => {
+          const alt = makeTeams(a.teams)
+          return { sets: a.sets, teams: alt, unassigned: unassignedOf(alt) }
+        }),
       }
     }),
   }
@@ -392,8 +430,11 @@ export const TEAM_WORK = 'work.html'
 // work that was dropped in as index.html by mistake.
 export const TEAM_MARKER = '<!-- eaib101:team-page -->'
 
-export const byTeam = (set, group) => set.submission === 'team' && group.teams.length > 0
-export const entriesFor = (set, group) => (byTeam(set, group) ? group.teams : group.students)
+// How a group is split into teams for one set: its "teamsBySet" entry that
+// names the set, otherwise its "teams". Both carry `teams` and `unassigned`.
+export const splitFor = (set, group) => group.teamsBySet?.find((a) => a.sets.includes(set.id)) ?? group
+export const byTeam = (set, group) => set.submission === 'team' && splitFor(set, group).teams.length > 0
+export const entriesFor = (set, group) => (byTeam(set, group) ? splitFor(set, group).teams : group.students)
 
 // Attaches the submission state of every student or team for one problem set
 // and counts it up. `issues` lists everything that needs the maintainer's eye:
@@ -410,7 +451,15 @@ export function groupsFor(set, roster) {
       return { ...e, ...st }
     })
     const done = entries.filter((e) => e.submitted).length
-    return { ...group, byTeam: team, entries, done, total: entries.length, pct: pct(done, entries.length) }
+    return {
+      ...group,
+      byTeam: team,
+      unassigned: splitFor(set, group).unassigned,
+      entries,
+      done,
+      total: entries.length,
+      pct: pct(done, entries.length),
+    }
   })
   const done = groups.reduce((n, g) => n + g.done, 0)
   const total = groups.reduce((n, g) => n + g.total, 0)

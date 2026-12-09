@@ -25,6 +25,7 @@ import {
   inspectSetDir,
   byTeam,
   entriesFor,
+  splitFor,
   setDir,
   setUrl,
   studentDir,
@@ -117,6 +118,13 @@ function main() {
 
 function warn() {
   for (const w of roster.warnings) console.warn(`  ! ${w}`)
+  for (const g of roster.groups) {
+    for (const id of g.teamsBySet.flatMap((a) => a.sets)) {
+      const s = sets.find((x) => x.id === id)
+      if (!s) console.warn(`  ! group "${g.id}": "teamsBySet" names problem set "${id}", which does not exist`)
+      else if (s.submission !== 'team') console.warn(`  ! group "${g.id}": "teamsBySet" names problem set "${id}", which is not handed in by team`)
+    }
+  }
   for (const set of sets) {
     const { orphans, strays } = inspectSetDir(set, roster)
     if (set.status !== 'published') {
@@ -402,7 +410,7 @@ function problemSetPage(set) {
     ? set.groups
     : roster.groups.map((g) => {
         const entries = entriesFor(set, g)
-        return { ...g, byTeam: byTeam(set, g), entries, done: 0, total: entries.length }
+        return { ...g, byTeam: byTeam(set, g), unassigned: splitFor(set, g).unassigned, entries, done: 0, total: entries.length }
       })
   const students = roster.groups.reduce((n, g) => n + g.students.length, 0)
 
@@ -557,12 +565,14 @@ function overviewPage() {
 
   // Each program links to its tab on the latest open set — the page a student
   // in that program actually wants. Its count is summed over every open set.
+  // Its team count is the latest set's split, which is what that link shows.
+  const teamCount = (g) => (latest && byTeam(latest, g) ? splitFor(latest, g).teams.length : g.teams.length)
   const groupRows = roster.groups
     .map((g) => {
       const gDone = openSets.reduce((n, s) => n + (s.groups.find((x) => x.id === g.id)?.done ?? 0), 0)
       const gTotal = openSets.reduce((n, s) => n + (s.groups.find((x) => x.id === g.id)?.total ?? 0), 0)
       const inner = `            <span class="grouprow-name">${esc(g.label)}</span>
-            <span class="grouprow-size">${g.students.length} оюутан${g.teams.length ? ` · ${g.teams.length} баг` : ''}</span>
+            <span class="grouprow-size">${g.students.length} оюутан${teamCount(g) ? ` · ${teamCount(g)} баг` : ''}</span>
 ${
   latest
     ? `            <span class="grouprow-count"><b>${gDone}</b> / ${gTotal} илгээсэн</span>
