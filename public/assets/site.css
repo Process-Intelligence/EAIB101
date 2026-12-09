@@ -248,6 +248,51 @@ pre {
   background: var(--accent-soft); font-size: var(--t-2); line-height: 1.55;
 }
 .note p { margin: 0; }
+.block ol { margin: 0; padding-left: 1.5rem; }
+.block ol li::marker { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---- key facts under a problem set's header ---------------------------- */
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--sp-2); margin: var(--sp-5) 0 0; }
+.fact { margin: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.fact dt { font: 700 var(--t-1)/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fact dd { margin: var(--sp-1) 0 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.fact.is-due { border-color: var(--accent); background: var(--accent-soft); }
+.fact.is-due dt { color: var(--accent); }
+.fact.is-due dd { font-variant-numeric: tabular-nums; }
+.fact.is-wide { grid-column: 1 / -1; }
+
+/* ---- richer guidance blocks: tables, chips, pairs, rubric, timeline ---- */
+.chip.is-ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table.grid, table.rubric { width: 100%; border-collapse: collapse; font-size: var(--t-2); line-height: 1.45; }
+.grid th, .grid td, .rubric th, .rubric td { padding: var(--sp-2) var(--sp-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.grid thead th, .rubric thead th { font: 700 var(--t-1)/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+.grid tbody th { font-weight: 600; width: 32%; }
+.grid tbody tr:last-child > * { border-bottom: 0; }
+.pair { display: grid; gap: var(--sp-3); }
+.pair-item { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font-size: var(--t-2); line-height: 1.5; }
+.pair-item h5 { margin: 0 0 var(--sp-1); font-size: var(--t-3); }
+.pair-item p { margin: 0; }
+.pair-item ul { margin: 0; padding-left: 1.1rem; }
+.pair-item li { margin-bottom: var(--sp-1); }
+.pair-item.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.pair-item.is-ok h5 { color: var(--ok); }
+.pair-item.is-ok li::marker { color: var(--ok); }
+.pair-item.is-no { border-style: dashed; border-color: var(--rule); }
+.pair-item.is-no ul { list-style: none; padding-left: 0; }
+.pair-item.is-no li::before { content: "✕  " / ""; font-weight: 700; color: var(--muted); }
+@media (min-width: 36rem) { .pair { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.rubric { border-top: 1px solid var(--rule); }
+.rubric td .bar { margin-top: var(--sp-2); }
+.rubric .bar span { background: var(--accent); }
+.rubric .pts { width: 4.5rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rubric tfoot th, .rubric tfoot td { border-bottom: 0; border-top: 1px solid var(--rule); font-weight: 700; }
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.timeline li {
+  flex: 1 1 0; min-width: 6rem; padding: var(--sp-2) var(--sp-3);
+  border-top: 3px solid var(--accent); border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--accent-soft); font-size: var(--t-2); font-weight: 600; line-height: 1.35;
+}
 @media (min-width: 52rem) {
   .step { grid-template-columns: 12rem minmax(0, var(--measure)); gap: var(--sp-4) var(--sp-6); }
   .step-head { position: sticky; top: var(--sp-5); align-self: start; }

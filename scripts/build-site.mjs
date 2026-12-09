@@ -274,19 +274,92 @@ const tabScript = (groups) => `<script>
 
 // --- problem set guidance -------------------------------------------------
 
+// Escaped text with the lang attribute it needs, for a given tag.
+const t = (tag, s, cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''}${langAttr(s)}>${esc(s)}</${tag}>`
+
 function block(b) {
   if (b.type === 'note') return `        <div class="note"><p${langAttr(b.text)}>${esc(b.text)}</p></div>`
   const title = b.title ? `          <h4 class="block-title"${langAttr(b.title)}>${esc(b.title)}</h4>\n` : ''
-  if (b.type === 'code') {
-    return `        <div class="block">
-${title}          <pre${langAttr(b.text)}><code>${esc(b.text)}</code></pre>
-        </div>`
+  const wrap = (inner, cls = '') => `        <div class="block${cls ? ` ${cls}` : ''}">\n${title}${inner}\n        </div>`
+
+  switch (b.type) {
+    case 'code':
+      return wrap(`          <pre${langAttr(b.text)}><code>${esc(b.text)}</code></pre>`)
+
+    case 'chips':
+      return wrap(`          <div class="meta">
+${b.items.map((i) => `            ${t('span', i, `chip${b.tone === 'ok' ? ' is-ok' : ''}`)}`).join('\n')}
+          </div>`)
+
+    case 'table':
+      return wrap(`          <div class="tablewrap"><table class="grid">
+            <thead><tr>${b.head.map((h) => t('th', h)).join('')}</tr></thead>
+            <tbody>
+${b.rows.map((r) => `              <tr>${r.map((c, i) => t(i === 0 ? 'th' : 'td', c)).join('')}</tr>`).join('\n')}
+            </tbody>
+          </table></div>`)
+
+    // Two or more boxes side by side: before/after, do/don't.
+    case 'pair':
+      return wrap(
+        b.items
+          .map(
+            (i) => `          <div class="pair-item${i.tone ? ` is-${esc(i.tone)}` : ''}">
+            ${t('h5', i.title)}
+${
+  i.items
+    ? `            <ul>\n${i.items.map((x) => `              ${t('li', x)}`).join('\n')}\n            </ul>`
+    : `            ${t('p', i.text)}`
+}
+          </div>`
+          )
+          .join('\n'),
+        'pair'
+      )
+
+    // Grading: each criterion with its points and a bar scaled to the largest.
+    case 'rubric': {
+      const max = Math.max(...b.items.map((i) => i.points))
+      const sum = b.items.reduce((n, i) => n + i.points, 0)
+      return wrap(`          <table class="rubric">
+            <thead><tr><th>Шалгуур</th><th class="pts">Оноо</th></tr></thead>
+            <tbody>
+${b.items
+  .map(
+    (i) => `              <tr><td>${t('span', i.label)}<span class="bar" aria-hidden="true"><span style="width: ${Math.round(
+      (i.points / max) * 100
+    )}%"></span></span></td><td class="pts mono">${i.points}</td></tr>`
+  )
+  .join('\n')}
+            </tbody>
+            <tfoot><tr><th>Нийт</th><td class="pts mono">${sum}</td></tr></tfoot>
+          </table>`)
+    }
+
+    // A strip whose segments are as wide as their share of the time.
+    case 'timeline':
+      return wrap(`          <ol class="timeline">
+${b.items.map((i) => `            <li style="flex-grow: ${i.weight ?? 1}"${langAttr(i.label)}>${esc(i.label)}</li>`).join('\n')}
+          </ol>`)
   }
-  return `        <div class="block">
-${title}          <ul>
+
+  const list = b.ordered ? 'ol' : 'ul'
+  return wrap(`          <${list}>
 ${b.items.map((i) => `            <li${langAttr(i)}>${esc(i)}</li>`).join('\n')}
-          </ul>
-        </div>`
+          </${list}>`)
+}
+
+// The set's key facts as tiles under its header: team, points, deadlines.
+function facts(set) {
+  if (!set.facts?.length) return ''
+  return `        <dl class="facts">
+${set.facts
+  .map(
+    (f) =>
+      `          <div class="fact${f.tone === 'due' ? ' is-due' : ''}${f.wide ? ' is-wide' : ''}">${t('dt', f.k)}${t('dd', f.v)}</div>`
+  )
+  .join('\n')}
+        </dl>\n`
 }
 
 function step(s) {
@@ -383,7 +456,7 @@ ${set.tagline ? `        <p class="tagline"${langAttr(set.tagline)}>${esc(set.ta
 ${set.session ? `          <span class="chip"${langAttr(set.session)}>${esc(set.session)}</span>\n` : ''}${
     set.flow ? `          <span class="chip"${langAttr(set.flow)}>${esc(set.flow)}</span>\n` : ''
   }        </div>
-${open ? ledger(set) : ''}      </header>
+${facts(set)}${open ? ledger(set) : ''}      </header>
 
 ${open ? `${rosterSection}\n\n${guidance}` : `${guidance}\n\n${rosterSection}`}
 

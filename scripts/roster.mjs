@@ -204,6 +204,48 @@ export function loadRoster() {
 
 // --- problem sets ---------------------------------------------------------
 
+// Guidance block types (see README, "Publishing a problem set").
+const BLOCK_TYPES = ['list', 'code', 'note', 'table', 'chips', 'pair', 'rubric', 'timeline']
+const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText)
+
+// What is wrong with one block's content, or '' when it is fine.
+function blockProblem(block) {
+  switch (block.type) {
+    case 'list':
+    case 'chips':
+      return isTextList(block.items) ? '' : `a ${block.type} block needs a non-empty "items" array of strings`
+    case 'code':
+    case 'note':
+      return isText(block.text) ? '' : `a ${block.type} block needs "text"`
+    case 'table':
+      return isTextList(block.head) &&
+        Array.isArray(block.rows) &&
+        block.rows.length > 0 &&
+        block.rows.every((r) => isTextList(r) && r.length === block.head.length)
+        ? ''
+        : 'a table block needs "head" (strings) and "rows", each row as long as "head"'
+    case 'pair':
+      return Array.isArray(block.items) &&
+        block.items.length > 0 &&
+        block.items.every((i) => isText(i?.title) && (isText(i.text) || isTextList(i.items)))
+        ? ''
+        : 'a pair block needs "items", each with a "title" and "text" or "items"'
+    case 'rubric':
+      return Array.isArray(block.items) &&
+        block.items.length > 0 &&
+        block.items.every((i) => isText(i?.label) && Number.isFinite(i.points) && i.points > 0)
+        ? ''
+        : 'a rubric block needs "items", each with a "label" and positive "points"'
+    case 'timeline':
+      return Array.isArray(block.items) &&
+        block.items.length > 0 &&
+        block.items.every((i) => isText(i?.label) && (i.weight === undefined || (Number.isFinite(i.weight) && i.weight > 0)))
+        ? ''
+        : 'a timeline block needs "items", each with a "label" and an optional positive "weight"'
+  }
+  return ''
+}
+
 export function loadProblemSets() {
   const raw = readJson('problem-sets.json')
   const problems = []
@@ -230,6 +272,14 @@ export function loadProblemSets() {
     if (set.sources !== undefined && !(Array.isArray(set.sources) && set.sources.every(isText))) {
       problems.push(`${where}: "sources" must be an array of strings`)
     }
+    // Key facts shown as tiles in the page header: team size, points, deadlines.
+    if (set.facts !== undefined) {
+      if (!Array.isArray(set.facts)) problems.push(`${where}: "facts" must be an array`)
+      else
+        for (const [i, f] of set.facts.entries()) {
+          if (!isText(f?.k) || !isText(f?.v)) problems.push(`${where}, fact ${i + 1} needs "k" and "v" text`)
+        }
+    }
     if (set.submission !== undefined && !['individual', 'team'].includes(set.submission)) {
       problems.push(`${where} has submission ${JSON.stringify(set.submission)} — expected "individual" or "team"`)
     }
@@ -252,15 +302,13 @@ export function loadProblemSets() {
       }
       for (const [j, block] of (step.blocks ?? []).entries()) {
         const b = `${at}, block ${j + 1}`
-        if (!['list', 'code', 'note'].includes(block.type)) {
+        if (!BLOCK_TYPES.includes(block.type)) {
           problems.push(`${b}: unknown block type ${JSON.stringify(block.type)}`)
           continue
         }
         if (block.title !== undefined && typeof block.title !== 'string') problems.push(`${b}: "title" must be a string`)
-        if (block.type === 'list' && !(Array.isArray(block.items) && block.items.length > 0 && block.items.every(isText))) {
-          problems.push(`${b}: a list block needs a non-empty "items" array of strings`)
-        }
-        if (block.type !== 'list' && !isText(block.text)) problems.push(`${b}: a ${block.type} block needs "text"`)
+        const why = blockProblem(block)
+        if (why) problems.push(`${b}: ${why}`)
       }
     }
   }
