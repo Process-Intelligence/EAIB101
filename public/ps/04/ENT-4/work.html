@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuka Fruity Juice Store | Fresh & Pure</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        yuka: {
+                            orange: '#FF7043',
+                            green: '#4CAF50',
+                            pink: '#EC407A',
+                            cream: '#FDFBF7',
+                            dark: '#1E293B',
+                            accent: '#FFF8E1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #1E293B;
+        }
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yuka-orange selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#FDFBF7]/80 backdrop-blur-md border-b border-orange-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-yuka-orange via-yuka-pink to-yuka-green flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-glass-water-droplet text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-yuka-orange to-yuka-pink bg-clip-text text-transparent">YUKA</span>
+                    <span class="text-[10px] tracking-widest uppercase font-semibold text-gray-500 -mt-1">Fruity Juice</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-600">
+                <a href="#hero" class="hover:text-yuka-orange transition-colors">Нүүр</a>
+                <a href="#menu" class="hover:text-yuka-orange transition-colors">Цэс & Бүтээгдэхүүн</a>
+                <a href="#about" class="hover:text-yuka-orange transition-colors">Бидний тухай</a>
+                <a href="#reviews" class="hover:text-yuka-orange transition-colors">Сэтгэгдэл</a>
+                <a href="#contact" class="hover:text-yuka-orange transition-colors">Холбоо барих</a>
+            </nav>
+
+            <!-- Right Actions (Location Badge & Mobile Menu Toggle) -->
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-orange-50 text-yuka-orange hover:bg-orange-100 transition-colors text-xs font-bold border border-orange-200/50">
+                    <i class="fa-solid fa-location-dot"></i> Ривер Кастл
+                </a>
+                <button onclick="toggleMobileMenu()" aria-label="Цэс нээх" class="md:hidden p-3 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#FDFBF7] border-b border-orange-100 shadow-xl py-6 px-6 transition-all">
+            <div class="flex flex-col gap-4 font-semibold text-gray-700">
+                <a href="#hero" onclick="toggleMobileMenu()" class="hover:text-yuka-orange transition-colors">Нүүр</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="hover:text-yuka-orange transition-colors">Цэс & Бүтээгдэхүүн</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="hover:text-yuka-orange transition-colors">Бидний тухай</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-yuka-orange transition-colors">Холбоо барих</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-gradient-to-b from-orange-50/50 via-[#FDFBF7] to-[#FDFBF7]">
+        <div class="absolute top-10 right-0 -z-10 w-96 h-96 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-96 h-96 bg-pink-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 flex flex-col items-start text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100/80 text-yuka-orange text-xs font-bold uppercase tracking-wider mb-6 border border-orange-200/50 shadow-sm animate-pulse">
+                        <i class="fa-solid fa-seedling"></i> 100% Шинэхэн & Цэвэр Байгалийн
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-yuka-dark leading-[1.1] mb-6">
+                        Freshly Squeezed, <br>
+                        <span class="bg-gradient-to-r from-yuka-orange via-yuka-pink to-yuka-green bg-clip-text text-transparent">Naturally Pure.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-xl mb-8 leading-relaxed">
+                        Өдөр бүр шинэхэн жимс жимсгэнэ, суперфуудаар бэлтгэсэн Detox, Smoothie, Tea болон амтат шүүснүүдээр эрч хүчээ сэлбээрэй. Бүтээгдэхүүн дээр дарж ач холбогдолтой танилцаарай.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-yuka-orange to-yuka-pink text-white font-bold shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all text-center">
+                            Цэс үзэх <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-gray-700 font-bold border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all text-center shadow-sm">
+                            Байршил харах
+                        </a>
+                    </div>
+                    <!-- Trust badges -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-gray-200/60 w-full">
+                        <div>
+                            <div class="text-2xl font-extrabold text-yuka-dark">100%</div>
+                            <div class="text-xs text-gray-500 font-medium">Органик бүтээгдэхүүн</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-yuka-dark">0%</div>
+                            <div class="text-xs text-gray-500 font-medium">Нэмэлт сахар</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-yuka-dark">Өдөр бүр</div>
+                            <div class="text-xs text-gray-500 font-medium">Шинээр шахаж бэлтгэнэ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Image Card -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-2xl shadow-orange-500/10 border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Fresh Juice Store Vibe" 
+                             class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://placehold.co/600x600/FF7043/ffffff?text=Yuka+Juice'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                            <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold self-start mb-2 border border-white/30">Онцлох бүтээгдэхүүн</span>
+                            <h3 class="text-xl font-bold">Sunset Paradise Mix</h3>
+                            <p class="text-xs text-gray-200">Манго, жүрж болон passion fruit холимог</p>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3 animate-bounce">
+                        <div class="w-10 h-10 rounded-xl bg-green-100 text-yuka-green flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-400 font-semibold">Эрч хүч</div>
+                            <div class="text-sm font-bold text-yuka-dark">Шууд мэдрэгдэнэ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu & Products Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-yuka-orange font-bold text-xs uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full border border-orange-200/40">Манай амттууд</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-yuka-dark mt-3 mb-4">Бүтээгдэхүүний Цэс</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Бүтээгдэхүүн бүр дээр дарж эрүүл мэндийн ач холбогдол болон давуу талуудыг нь олж мэдээрэй.</p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <button onclick="filterProducts('all')" class="category-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-yuka-orange text-white shadow-md shadow-orange-500/20" data-category="all">Бүгд</button>
+                <button onclick="filterProducts('tea')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="tea">Tea</button>
+                <button onclick="filterProducts('smoothie')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="smoothie">Smoothie</button>
+                <button onclick="filterProducts('detox')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="detox">Detox</button>
+                <button onclick="filterProducts('latte')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="latte">Latte</button>
+                <button onclick="filterProducts('fresh')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="fresh">Fresh Juice</button>
+                <button onclick="filterProducts('mix')" class="category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-category="mix">Mix Fruit</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products injected dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-orange-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Image Collage -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=600&auto=format&fit=crop" 
+                             alt="Fresh Fruits" 
+                             class="w-full h-48 sm:h-64 object-cover rounded-3xl shadow-lg"
+                             onerror="this.src='https://placehold.co/400x300/FF7043/ffffff?text=Fruits'">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" 
+                             alt="Healthy Bowl and Juice" 
+                             class="w-full h-36 sm:h-48 object-cover rounded-3xl shadow-lg"
+                             onerror="this.src='https://placehold.co/400x300/4CAF50/ffffff?text=Healthy'">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" 
+                             alt="Juice Preparation" 
+                             class="w-full h-36 sm:h-48 object-cover rounded-3xl shadow-lg"
+                             onerror="this.src='https://placehold.co/400x300/EC407A/ffffff?text=Juice+Bar'">
+                        <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?q=80&w=600&auto=format&fit=crop" 
+                             alt="Fresh Juice Glass" 
+                             class="w-full h-48 sm:h-64 object-cover rounded-3xl shadow-lg"
+                             onerror="this.src='https://placehold.co/400x300/FF7043/ffffff?text=Yuka'">
+                    </div>
+                </div>
+
+                <!-- Right Text Content -->
+                <div class="lg:col-span-6">
+                    <span class="text-yuka-orange font-bold text-xs uppercase tracking-widest bg-orange-100/80 px-3 py-1 rounded-full border border-orange-200/50">Бидний тухай</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-yuka-dark mt-3 mb-6">Эрүүл амьдралын хэв маягийг Yuka-тай хамт</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Yuka Fruity Juice Store нь хэрэглэгчдэдээ байгалийн гаралтай, ямар ч химийн нэмэлт бодисгүй, өдөр бүр шинээр шахаж бэлтгэсэн амтат шүүс, detox болон ундаануудыг хүргэх зорилготойгоор үйл ажиллагаагаа явуулдаг.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-yuka-orange flex items-center justify-center shrink-0 font-bold text-lg">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-yuka-dark mb-1">Цэвэр байгалийн</h4>
+                                <p class="text-xs text-gray-500">Зөвхөн сонгомол үр тариа, жимс жимсгэнэ.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-100 text-yuka-green flex items-center justify-center shrink-0 font-bold text-lg">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-yuka-dark mb-1">Эрүүл мэндэд тустай</h4>
+                                <p class="text-xs text-gray-500">Дархлааг дэмжиж, биеийг хоргүйжүүлнэ.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#menu" class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-yuka-dark text-white font-bold hover:bg-gray-800 transition-colors shadow-lg">
+                        Бүтээгдэхүүн үзэх <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-yuka-orange font-bold text-xs uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full border border-orange-200/40">Холбоо барих</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-yuka-dark mt-3 mb-4">Бидэнтэй зочлоорой</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Та манай салбарт өөрийн биеэр хүрэлцэн ирж шинэхэн шүүс амтлаарай.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Info Card 1: Address & Landmark -->
+                <div class="p-8 rounded-3xl bg-orange-50/50 border border-orange-100 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-yuka-orange text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-yuka-dark mb-2">Байршил & Хаяг</h3>
+                    <p class="text-sm font-semibold text-yuka-dark">River Castle Business Apartment (Ривер Кастл)</p>
+                    <p class="text-sm text-gray-600 mt-1">Сүхбаатар дүүрэг, 8-р хороо</p>
+                    <div class="mt-3 p-3 bg-white rounded-xl border border-orange-100 text-xs text-gray-500 text-left w-full">
+                        <span class="font-bold text-yuka-orange block mb-1"><i class="fa-solid fa-compass mr-1"></i>Ойролцоох баримжаа:</span>
+                        Сэлбэ голын баруун талд, Хүүхдийн урлан бүтээх төвийн урд / зүүн урд талд
+                    </div>
+                </div>
+
+                <!-- Info Card 2: Operating Hours -->
+                <div class="p-8 rounded-3xl bg-orange-50/50 border border-orange-100 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-yuka-pink text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-pink-500/20">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-yuka-dark mb-2">Ажиллах цаг</h3>
+                    <p class="text-sm text-gray-600">Даваа - Бямба: 09:00 - 19:00 цаг</p>
+                    <p class="text-sm text-gray-600">Ням: Хаалттай</p>
+                    <p class="text-xs text-yuka-orange font-bold mt-2"><i class="fa-solid fa-check-circle mr-1"></i>Өдөр бүр завсарлагагүй</p>
+                </div>
+
+                <!-- Info Card 3: Phone Contact -->
+                <div class="p-8 rounded-3xl bg-orange-50/50 border border-orange-100 text-center flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 rounded-2xl bg-yuka-green text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-green-500/20">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-yuka-dark mb-2">Холбоо барих утас</h3>
+                    <a href="tel:60706091" class="text-2xl font-extrabold text-yuka-dark hover:text-yuka-orange transition-colors my-2">60706091</a>
+                    <p class="text-xs text-gray-500">Захиалга болон асууж тодруулах зүйлээ утсаар асууна уу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Health Benefits Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div onclick="closeModal()" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+        <div class="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden z-10 p-6 sm:p-8 max-h-[90vh] overflow-y-auto transform transition-all">
+            <button onclick="closeModal()" aria-label="Хаах" class="absolute top-4 right-4 p-2.5 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition-colors z-20">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Modal details injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-orange-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-yuka-orange font-bold text-xs uppercase tracking-widest bg-orange-100/80 px-3 py-1 rounded-full border border-orange-200/50">Сэтгэгдэл</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-yuka-dark mt-3 mb-4">Хэрэглэгчдийн үнэлгээ</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Танай үнэлгээ бидний хөгжилд туслалцаа үзүүлнэ.</p>
+            </div>
+
+            <!-- Review Form -->
+            <div class="max-w-2xl mx-auto mb-12 p-6 sm:p-8 rounded-3xl bg-white border border-orange-100 shadow-sm">
+                <h3 class="text-lg font-bold text-yuka-dark mb-4">Үнэлгээ өгөх</h3>
+                <form id="review-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Нэр</label>
+                        <input type="text" id="review-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-yuka-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all text-sm" placeholder="Таны нэр">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Үнэлгээ</label>
+                        <div class="flex gap-2" id="star-rating">
+                            <button type="button" data-star="1" class="star-btn text-3xl text-gray-300 hover:text-amber-400 transition-colors">★</button>
+                            <button type="button" data-star="2" class="star-btn text-3xl text-gray-300 hover:text-amber-400 transition-colors">★</button>
+                            <button type="button" data-star="3" class="star-btn text-3xl text-gray-300 hover:text-amber-400 transition-colors">★</button>
+                            <button type="button" data-star="4" class="star-btn text-3xl text-gray-300 hover:text-amber-400 transition-colors">★</button>
+                            <button type="button" data-star="5" class="star-btn text-3xl text-gray-300 hover:text-amber-400 transition-colors">★</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Сэтгэгдэл</label>
+                        <textarea id="review-text" rows="3" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-yuka-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all text-sm" placeholder="Танай сэтгэгдэл..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 rounded-xl bg-yuka-orange text-white font-bold hover:bg-orange-600 transition-colors">
+                        Илгээх
+                    </button>
+                </form>
+            </div>
+
+            <!-- Reviews List -->
+            <div id="reviews-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reviews injected via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-yuka-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-yuka-orange via-yuka-pink to-yuka-green flex items-center justify-center text-white">
+                            <i class="fa-solid fa-glass-water-droplet text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">YUKA</span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-sm">
+                        Өдөр бүр шинэхэн, цэвэр байгалийн амтыг танд болон таны гэр бүлд зориулав.
+                    </p>
+                    <p class="text-xs text-gray-400">
+                        <i class="fa-solid fa-location-dot text-yuka-orange mr-1"></i> River Castle Business Apartment, Сүхбаатар дүүрэг, 8-р хороо
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-orange-400 mb-4">Хуудас</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#hero" class="hover:text-white transition-colors">Нүүр</a></li>
+                        <li><a href="#menu" class="hover:text-white transition-colors">Цэс & Бүтээгдэхүүн</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">Бидний тухай</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Холбоо барих</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-orange-400 mb-4">Утас</h4>
+                    <p class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-phone text-yuka-green mr-2"></i>60706091</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-yuka-orange flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-yuka-pink flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-yuka-green flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+                <p>&copy; 2026 Yuka Fruity Juice Store. Бүх эрх хуулиар хамгаалагдсан.</p>
+                <p class="mt-2 sm:mt-0">River Castle Business Apartment</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products Database with Benefits & Nutritional Specs
+        const products = [
+            {
+                id: 1,
+                name: "Green Matcha Supreme",
+                category: "tea",
+                rating: 4.9,
+                reviews: 128,
+                image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=600&auto=format&fit=crop",
+                description: "Японы өндөр зэрэглэлийн матча болон свежи бүйлсний сүүний холимог.",
+                benefits: [
+                    "Анхаарал төвлөрөл болон сэтгэн бодох чадварыг сайжруулна.",
+                    "L-theanine болон антиоксидантаар маш баялаг.",
+                    "Бодисын солилцоог түргэсгэж, өөх шатаалтыг дэмжинэ.",
+                    "Эрч хүчийг удаан хугацаанд тогтвортой хадгална."
+                ],
+                ingredients: "Япон матча, Шинэ бүйлсний сүү, Кокосын чихэр",
+                calories: "140 kcal"
+            },
+            {
+                id: 2,
+                name: "Hibiscus Berry Tea",
+                category: "tea",
+                rating: 4.8,
+                reviews: 94,
+                image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=600&auto=format&fit=crop",
+                description: "Жимсний ханд болон гибискус цэцгийн цай, байгалийн зөгийн балтай.",
+                benefits: [
+                    "Цусны даралтыг тогтворжуулахад тусална.",
+                    "Витамин C болон хүчтэй антиоксидант агуулсан.",
+                    "Дархлааны системийг дэмжиж, ядаргаа тайлна.",
+                    "Хоол шингэцийг сайжруулж, биеийг сэргээнэ."
+                ],
+                ingredients: "Гибискус цэцэг, Бөөрөлзгөнө, Цэвэр зөгийн бал, Лимон",
+                calories: "90 kcal"
+            },
+            {
+                id: 3,
+                name: "Tropical Mango Blast",
+                category: "smoothie",
+                rating: 5.0,
+                reviews: 215,
+                image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=600&auto=format&fit=crop",
+                description: "Бүтэн манго, банана болон кокосын сүүгээр баяжуулсан өтгөн смути.",
+                benefits: [
+                    "Арьсны эрүүл байдал, өнгөлөг чанарыг дэмжинэ.",
+                    "Витамин A болон C-ийн баялаг эх үүсвэр.",
+                    "Хоол боловсруулах замыг дэмжих эслэг өндөртэй.",
+                    "Өглөөний эсвэл дасгалын дараах гайхалтай сугалаа."
+                ],
+                ingredients: "Шинэ манго, Банана, Кокосын сүү, Chia үр",
+                calories: "210 kcal"
+            },
+            {
+                id: 4,
+                name: "Wild Blueberry Dream",
+                category: "smoothie",
+                rating: 4.9,
+                reviews: 162,
+                image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?q=80&w=600&auto=format&fit=crop",
+                description: "Зэрлэг нэрс, грек тараг болон chia үрээр баяжуулсан супер смути.",
+                benefits: [
+                    "Тархины ой тогтоолж болон харааг дэмжинэ.",
+                    "Зүрх судасны эрүүл мэндийг хамгаална.",
+                    "Грек тарагны ураг тустай уураг, пробиотик агуулна.",
+                    "Эсрэг исэлдүүлэгч агууламж маш өндөр."
+                ],
+                ingredients: "Зэрлэг нэрс, Грек тараг, Чиа үр, Алимны шүүс",
+                calories: "185 kcal"
+            },
+            {
+                id: 5,
+                name: "Charcoal Lemon Cleanse",
+                category: "detox",
+                rating: 4.7,
+                reviews: 83,
+                image: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=600&auto=format&fit=crop",
+                description: "Идэвхжүүлсэн нүүрс, лимоны шүүс болон гаатай цэвэрлэх detox ундаа.",
+                benefits: [
+                    "Гэдэсний хий болон хөөлтийг шууд багасгана.",
+                    "Биеэс хорт бодис, токсиныг хурдан гадагшлуулна.",
+                    "Ходоодны ажиллагааг хөнгөвчилж сэргээнэ.",
+                    "Биеийн рН тэнцвэрийг хадгалахад тусална."
+                ],
+                ingredients: "Идэвхжүүлсэн кокосын нүүрс, Шинэ лимон, Гаа, Агаве сироп",
+                calories: "45 kcal"
+            },
+            {
+                id: 6,
+                name: "Green Chlorophyll Flush",
+                category: "detox",
+                rating: 4.8,
+                reviews: 110,
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop",
+                description: "Бууцай, өргөст хэмх, алим болон хлорофилл холимог.",
+                benefits: [
+                    "Цусыг цэвэршүүлж, хүчилтөрөгчийн хангамжийг нэмэгдүүлнэ.",
+                    "Элэгний үйл ажиллагааг дэмжих супер хоргүйжүүлэгч.",
+                    "Арьсны батгашил болон үрэвслийг бууруулна.",
+                    "Витамин K болон фолийн хүчлээр баялаг."
+                ],
+                ingredients: "Бууцай, Өргөст хэмх, Ногоон алим, Ургамлын хлорофилл",
+                calories: "65 kcal"
+            },
+            {
+                id: 7,
+                name: "Golden Turmeric Latte",
+                category: "latte",
+                rating: 4.6,
+                reviews: 75,
+                image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop",
+                description: "Энэтхэг турмерик, шанцай болон бүйлсний сүүний халуун латтэ.",
+                benefits: [
+                    "Биеийн үрэвслийг дарах батлагдсан куркумин агуулна.",
+                    "Үе мөчний өвчин болон ядаргааг намдаана.",
+                    "Дархлаа болон нойрны чанарыг сайжруулна.",
+                    "Хоол боловсруулалтанд маш зөөлөн дэмжлэг үзүүлнэ."
+                ],
+                ingredients: "Куркума (Турмерик), Наранцэцэг/Бүйлсний сүү, Шанцай, Энэтхэг перц",
+                calories: "120 kcal"
+            },
+            {
+                id: 8,
+                name: "Pure Valencia Orange",
+                category: "fresh",
+                rating: 4.9,
+                reviews: 190,
+                image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=600&auto=format&fit=crop",
+                description: "100% цэвэр Валенсиа жүржийн шинэхэн шахсан шүүс.",
+                benefits: [
+                    "Өдрийн Витамин C-ийн хэрэгцээг 100% хангана.",
+                    "Коллаген үйлдвэрлэлийг дэмжиж арьсыг залуужуулна.",
+                    "Ханиад томуунаас урьдчилан сэргийлнэ.",
+                    "Ямар ч ус, чихэр болон консервантгүй 100% цэвэр."
+                ],
+                ingredients: "100% Сонгомол Валенсиа жүрж",
+                calories: "110 kcal"
+            },
+            {
+                id: 9,
+                name: "Sunset Paradise Mix",
+                category: "mix",
+                rating: 5.0,
+                reviews: 320,
+                image: "https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop",
+                description: "Манго, жүрж, алим болон passion fruit жимсний гайхалтай холимог.",
+                benefits: [
+                    "Төрөл бүрийн витаминуудын иж бүрэн цогц.",
+                    "Сэтгэл санааг сэргээж, стрессийг багасгана.",
+                    "Зүрхний үйл ажиллагаа болон цусны эргэлтийг дэмжинэ.",
+                    "Гайхалтай сэргээш болох байгалийн чихрийн тэнцвэр."
+                ],
+                ingredients: "Манго, Жүрж, Улаан алим, Passion fruit",
+                calories: "160 kcal"
+            }
+        ];
+
+        // Render Products Grid
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'group bg-[#FDFBF7] rounded-3xl p-5 border border-orange-100/60 shadow-sm hover:shadow-xl hover:border-orange-200 transition-all duration-300 flex flex-col justify-between cursor-pointer';
+                card.onclick = () => openModal(product.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative w-full h-56 rounded-2xl overflow-hidden mb-4 bg-orange-50">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/FF7043/ffffff?text=Yuka+Juice'">
+                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-yuka-dark shadow-sm flex items-center gap-1">
+                                <i class="fa-solid fa-star text-amber-400"></i> ${product.rating}
+                            </div>
+                        </div>
+                        <div class="text-xs text-yuka-orange font-bold uppercase tracking-wider mb-1">${product.category}</div>
+                        <h3 class="text-lg font-bold text-yuka-dark mb-1 group-hover:text-yuka-orange transition-colors">${product.name}</h3>
+                        <p class="text-xs text-gray-500 mb-4 line-clamp-2">${product.description}</p>
+                    </div>
+                    <div class="pt-4 border-t border-orange-100/40 flex items-center justify-between">
+                        <span class="text-xs font-bold text-yuka-orange bg-orange-50 px-3 py-1.5 rounded-xl border border-orange-200/50 flex items-center gap-1">
+                            <i class="fa-solid fa-heart-pulse"></i> Ач холбогдол үзэх
+                        </span>
+                        <div class="w-8 h-8 rounded-full bg-orange-100 text-yuka-orange flex items-center justify-center group-hover:bg-yuka-orange group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Category Filter
+        function filterProducts(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if(btn.getAttribute('data-category') === category) {
+                    btn.className = 'category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-yuka-orange text-white shadow-md shadow-orange-500/20';
+                } else {
+                    btn.className = 'category-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Open Detailed Health Benefits Modal
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            const benefitsList = product.benefits.map(b => `
+                <li class="flex items-start gap-2 text-sm text-gray-700">
+                    <i class="fa-solid fa-circle-check text-yuka-green mt-1 shrink-0"></i>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+                    <div class="sm:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden shadow-lg aspect-square">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/FF7043/ffffff?text=Yuka'">
+                            <span class="absolute top-3 left-3 text-xs font-bold text-white uppercase bg-yuka-orange px-3 py-1 rounded-full shadow">${product.category}</span>
+                        </div>
+                        <div class="mt-4 p-3 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-gray-500">Илчлэг (Калори):</span>
+                            <span class="font-bold text-yuka-dark bg-white px-2 py-1 rounded-lg border border-orange-200">${product.calories}</span>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-7">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="flex text-amber-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs font-bold text-yuka-dark">${product.rating}</span>
+                            <span class="text-xs text-gray-400">(${product.reviews} үнэлгээ)</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-yuka-dark mb-2">${product.name}</h3>
+                        <p class="text-sm text-gray-600 mb-6 leading-relaxed">${product.description}</p>
+                        
+                        <div class="mb-6 bg-green-50/60 border border-green-100 p-4 rounded-2xl">
+                            <h4 class="text-xs font-bold text-yuka-green uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-seedling"></i> Эрүүл мэндийн давуу талууд
+                            </h4>
+                            <ul class="space-y-2">
+                                ${benefitsList}
+                            </ul>
+                        </div>
+
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                            <span class="text-xs font-bold text-gray-500 block mb-1">Орц найрлага:</span>
+                            <p class="text-xs text-gray-700 font-medium">${product.ingredients}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Reviews System (localStorage)
+        let currentRating = 0;
+
+        // Star rating buttons
+        document.querySelectorAll('.star-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentRating = parseInt(btn.getAttribute('data-star'));
+                document.querySelectorAll('.star-btn').forEach((b, i) => {
+                    if (i < currentRating) {
+                        b.classList.remove('text-gray-300');
+                        b.classList.add('text-amber-400');
+                    } else {
+                        b.classList.remove('text-amber-400');
+                        b.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+
+        // Load reviews from localStorage
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('yuka-reviews') || '[]');
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = '';
+
+            if (reviews.length === 0) {
+                list.innerHTML = '<p class="text-center text-gray-400 col-span-full">Хараахан сэтгэгдэл байхгүй байна. Эхний сэтгэгдлээ үлдээгээрэй!</p>';
+                return;
+            }
+
+            reviews.forEach(review => {
+                const card = document.createElement('div');
+                card.className = 'p-6 rounded-2xl bg-white border border-orange-100 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-yuka-orange/10 text-yuka-orange flex items-center justify-center font-bold text-sm">
+                                ${review.name.charAt(0).toUpperCase()}
+                            </div>
+                            <span class="font-bold text-yuka-dark text-sm">${review.name}</span>
+                        </div>
+                        <div class="flex text-amber-400 text-sm">
+                            ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">${review.text}</p>
+                    <p class="text-xs text-gray-400 mt-3">${review.date}</p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        // Submit review
+        document.getElementById('review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('review-name').value.trim();
+            const text = document.getElementById('review-text').value.trim();
+
+            if (!name || !text || currentRating === 0) {
+                alert('Нэр, үнэлгээ болон сэтгэгдэл бүрэн оруулна уу.');
+                return;
+            }
+
+            const reviews = JSON.parse(localStorage.getItem('yuka-reviews') || '[]');
+            reviews.unshift({
+                name: name,
+                rating: currentRating,
+                text: text,
+                date: new Date().toLocaleDateString('mn-MN', { year: 'numeric', month: 'long', day: 'numeric' })
+            });
+
+            localStorage.setItem('yuka-reviews', JSON.stringify(reviews));
+            loadReviews();
+
+            // Reset form
+            this.reset();
+            currentRating = 0;
+            document.querySelectorAll('.star-btn').forEach(b => {
+                b.classList.remove('text-amber-400');
+                b.classList.add('text-gray-300');
+            });
+        });
+
+        // Initialize on load
+        window.onload = function() {
+            renderProducts('all');
+            loadReviews();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Yuka Detox Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+/* Layout: ticker strip, hero with spinning sticker + shelf, day timeline, filterable menu, live bundle builder that writes the DM, FAQ, contact band */
+:root{
+  --bg:#F2F6F0; --surface:#FFFFFF; --fg:#13281F; --muted:#51655A; --line:#D5E0D6;
+  --accent:#1F6B4E; --on-accent:#F2F6F0; --citrus:#F0B429; --on-citrus:#2A1F00;
+  --p1:#8CC63F; --p2:#F2994A; --p3:#E26D5C; --p4:#7FB8A4; --p5:#F2C14E; --p6:#D77FA1;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1D17; --surface:#16291F; --fg:#E6F0E8; --muted:#9DB3A5; --line:#25402F;
+  --accent:#5CC49A; --on-accent:#0B1A12; --citrus:#F0B429; --on-citrus:#2A1F00;
+  --p1:#9AD14B; --p2:#F2A25E; --p3:#EA7F70; --p4:#8FC9B5; --p5:#F0C75E; --p6:#E592B2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1D17; --surface:#16291F; --fg:#E6F0E8; --muted:#9DB3A5; --line:#25402F;
+  --accent:#5CC49A; --on-accent:#0B1A12; --citrus:#F0B429; --on-citrus:#2A1F00;
+  --p1:#9AD14B; --p2:#F2A25E; --p3:#EA7F70; --p4:#8FC9B5; --p5:#F0C75E; --p6:#E592B2; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);padding-inline:clamp(16px,4vw,48px);padding-block:0 32px;overflow-x:hidden}
+.wrap{max-width:1120px;margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--citrus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.18;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.bleed{margin-inline:calc(-1*clamp(16px,4vw,48px))}
+
+.draft{background:var(--citrus);color:var(--on-citrus);font:500 13px/1.4 var(--body);padding:8px 16px;text-align:center}
+
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:20px}
+.logo{font:700 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--accent);display:inline-block;transform:rotate(-45deg)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--fg)}
+
+.ticker{background:var(--accent);color:var(--on-accent);overflow:hidden;white-space:nowrap;font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.ticker .track{display:inline-flex;gap:0;padding-block:14px;animation:slide 38s linear infinite}
+.ticker span{padding-inline:22px}
+.ticker span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--citrus);margin-left:44px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:48px 56px}
+.hero h1{font-size:clamp(28px,5vw,54px);margin-block:16px 20px}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--citrus) 58%);color:inherit;padding-inline:4px;margin-inline:-4px}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font:600 15px/1.2 var(--body);text-decoration:none;border:2px solid var(--accent);cursor:pointer;background:transparent;color:var(--fg);transition:transform .15s}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:10px 16px;font-size:14px}
+.stage{position:relative;min-width:0;padding-top:34px}
+.shelf{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 20px 0}
+.shelf .row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,18px)}
+.shelf .plank{height:14px;background:var(--accent);border-radius:0 0 14px 14px;margin-inline:-20px}
+.shelf svg{width:clamp(44px,10vw,76px);height:auto;flex:none;transform-origin:50% 100%;transition:transform .25s}
+.shelf svg:hover{transform:rotate(-6deg) translateY(-6px)}
+.shelf small{display:block;text-align:center;color:var(--muted);font-size:13px;padding-block:14px 12px}
+.sticker{position:absolute;top:0;right:-6px;width:104px;height:104px;border-radius:50%;background:var(--citrus);display:grid;place-items:center;z-index:2}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.sticker b{font:700 15px var(--display);color:var(--on-citrus)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+section{padding-block:60px;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;margin-bottom:32px}
+.head h2{font-size:clamp(22px,3.2vw,34px);margin-top:10px}
+.head p{color:var(--muted);max-width:46ch}
+
+.day{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;padding:0;list-style:none;position:relative}
+.day::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:var(--line)}
+.day li{position:relative;padding:44px 14px 0 0;min-width:0}
+.day li::before{content:"";position:absolute;top:8px;left:0;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid var(--bg)}
+.day time{font:700 18px var(--display);font-variant-numeric:tabular-nums;display:block}
+.day h3{font:600 15px var(--body);margin-top:6px}
+.day p{font-size:14px;color:var(--muted);margin-top:4px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{font:600 14px var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .art{background:var(--bg);border-radius:16px;display:flex;justify-content:center;align-items:flex-end;padding:20px 0 0;height:150px;position:relative;overflow:hidden}
+.card .art::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.22;bottom:-40px}
+.card .art svg{position:relative;height:118px;width:auto}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{font-size:16px}
+.card .size{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--bg)}
+.taste{display:grid;gap:5px;font-size:12.5px;color:var(--muted)}
+.taste div{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px}
+.dots{display:flex;gap:4px}
+.dots i{width:18px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--c)}
+.card .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:6px;font:700 17px var(--display);font-variant-numeric:tabular-nums}
+
+.build{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.bundle{border:1.5px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;background:var(--surface);min-width:0}
+.bundle.pick{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bundle.pick .muted{color:inherit;opacity:.85}
+.bundle.pick .btn{border-color:var(--on-accent);color:var(--on-accent)}
+.bundle h3{font-size:17px}
+.bundle .big{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.bundle s{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.bundle .btn{margin-top:8px;text-align:center}
+.muted{color:var(--muted);font-size:14px}
+.rows{display:grid;gap:0}
+.rows .r{display:grid;grid-template-columns:14px 1fr auto auto;gap:12px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
+.rows .r:first-child{border-top:none}
+.rows .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.rows .n b{font-weight:600}
+.rows .n span{display:block;font-size:12.5px;color:var(--muted)}
+.rows .u{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.step{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.step button{width:30px;height:30px;border-radius:50%;border:none;background:var(--bg);color:var(--fg);font:600 18px/1 var(--body);cursor:pointer}
+.step button:hover{background:var(--citrus);color:var(--on-citrus)}
+.step output{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.sum{display:grid;gap:8px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.sum .total{font:700 22px var(--display);padding-top:12px;border-top:2px solid var(--fg);margin-top:4px}
+.sum .save{color:var(--accent);font-weight:600}
+.next{font-size:13.5px;background:var(--bg);border-radius:12px;padding:10px 14px;margin-top:14px;color:var(--muted)}
+.field{display:grid;gap:6px;margin-top:14px;font-size:13px;font-weight:600}
+.field input,.field textarea{font:400 15px var(--body);padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.field textarea{resize:vertical;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.why div{min-width:0}
+.why h3{font-size:18px;margin-bottom:10px}
+.why p{color:var(--muted)}
+.why .mark{width:40px;height:40px;border-radius:12px;background:var(--citrus);margin-bottom:16px;display:grid;place-items:center;color:var(--on-citrus);font:700 18px var(--display)}
+.promise{margin-top:36px;border:2px dashed var(--line);border-radius:20px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start}
+.promise b{font:700 15px var(--display)}
+.promise p{color:var(--muted);font-size:15px}
+
+details{border-top:1px solid var(--line);padding-block:4px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 17px var(--body);padding-block:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 24px/1 var(--body);color:var(--accent)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:var(--muted);max-width:68ch}
+
+.contact{background:var(--accent);color:var(--on-accent);border-radius:32px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;border-top:none;margin-top:60px}
+.contact h2{font-size:clamp(22px,3.4vw,36px)}
+.contact p{margin-top:12px;opacity:.9;max-width:42ch}
+.handle{background:var(--bg);color:var(--fg);border-radius:20px;padding:20px;display:grid;gap:12px;min-width:0}
+.handle code{font:600 18px var(--body);overflow-wrap:anywhere;user-select:all}
+.handle .btn{text-align:center;border-color:var(--fg)}
+.handle .btn.main{background:var(--fg);color:var(--bg)}
+
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:32px;font-size:13px;color:var(--muted)}
+footer p{max-width:70ch}
+
+@media (max-width:900px){
+  .hero,.contact,.build{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr;gap:20px}
+  .day::before{left:10px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .day li{padding:0 0 0 38px}
+  .day li::before{top:2px;left:0}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .presets{grid-template-columns:1fr}
+  .rows .r{grid-template-columns:14px 1fr auto;}
+  .rows .u{grid-column:2/4;text-align:left}
+  .promise{grid-template-columns:1fr}
+  .sticker{width:88px;height:88px;right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker .track,.sticker svg{animation:none}
+  .ticker{white-space:normal}.ticker .track{flex-wrap:wrap}
+  .btn,.shelf svg{transition:none}.btn:hover,.shelf svg:hover{transform:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bottle" viewBox="0 0 60 130">
+      <rect x="21" y="2" width="18" height="12" rx="3" fill="var(--fg)"/>
+      <path d="M22 14h16v14c0 6 12 10 12 24v66a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V52c0-14 12-18 12-24z" fill="var(--c)"/>
+      <rect x="10" y="62" width="40" height="38" fill="var(--surface)" opacity=".9"/>
+      <circle cx="30" cy="81" r="7" fill="var(--c)"/>
+    </symbol>
+    <symbol id="shot" viewBox="0 0 40 80">
+      <rect x="13" y="2" width="14" height="9" rx="3" fill="var(--fg)"/>
+      <path d="M14 11h12v8c0 4 8 6 8 16v34a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7V35c0-10 8-12 8-16z" fill="var(--c)"/>
+      <rect x="6" y="40" width="28" height="22" fill="var(--surface)" opacity=".9"/>
+    </symbol>
+    <symbol id="jar" viewBox="0 0 70 100">
+      <rect x="10" y="4" width="50" height="14" rx="4" fill="var(--fg)"/>
+      <rect x="6" y="18" width="58" height="76" rx="12" fill="var(--c)"/>
+      <rect x="14" y="40" width="42" height="30" rx="4" fill="var(--surface)" opacity=".9"/>
+    </symbol>
+    <symbol id="bowl" viewBox="0 0 90 70">
+      <path d="M4 26h82a40 40 0 0 1-40 40A40 40 0 0 1 4 26z" fill="var(--c)"/>
+      <ellipse cx="45" cy="26" rx="41" ry="9" fill="var(--surface)" opacity=".9"/>
+      <circle cx="32" cy="22" r="4" fill="var(--fg)"/><circle cx="48" cy="19" r="4" fill="var(--fg)"/><circle cx="62" cy="23" r="4" fill="var(--fg)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="draft bleed">ДРАФТ · Instagram хуудас автоматаар уншигдаагүй тул текст, үнэ, бүтээгдэхүүн бүгд жишээ. Жинхэнэ мэдээллээр солино.</div>
+
+  <header>
+    <a class="logo" href="#top"><i></i>Yuka Detox Store</a>
+    <nav aria-label="Үндсэн цэс">
+      <a href="#day">Өдрийн хуваарь</a>
+      <a href="#menu">Меню</a>
+      <a href="#build">Багц бүрдүүлэх</a>
+      <a href="#faq">Асуулт</a>
+      <a href="#contact">Захиалах</a>
+    </nav>
+  </header>
+
+  <div class="ticker bleed" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Эрүүл өдрийн дэлгүүр</span>
+        <h1>Өглөөгөө <mark>цэвэр</mark> эхлүүл, өдрөө амттай өнгөрүүл</h1>
+        <p class="lead">Захиалгаар шахсан шүүс, жижиг шот, ургамлын цай, чиа пудинг. Найрлага бүр шошго дээр бичигдсэн. Нэг шилээс эсвэл долоо хоногийн багцаар ав.</p>
+        <ul class="facts">
+          <li>6 төрлийн бүтээгдэхүүн</li>
+          <li>Хүргэлт 5,000₮</li>
+          <li>100,000₮-өөс дээш хүргэлт үнэгүй</li>
+        </ul>
+        <div class="cta">
+          <a class="btn main" href="#build">Багцаа бүрдүүлэх</a>
+          <a class="btn" href="#menu">Меню үзэх</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+            <text font-family="Unbounded, sans-serif" font-weight="700" font-size="10.5" fill="var(--on-citrus)"><textPath href="#circ" textLength="272" lengthAdjust="spacing">ШИНЭХЭН • ӨДӨР БҮР • ШИНЭХЭН • ӨДӨР БҮР •</textPath></text>
+          </svg>
+          <b>100%</b>
+        </div>
+        <div class="shelf" aria-hidden="true">
+          <div class="row">
+            <svg viewBox="0 0 60 130" style="--c:var(--p1)"><use href="#bottle"/></svg>
+            <svg viewBox="0 0 40 80" style="--c:var(--p5)"><use href="#shot"/></svg>
+            <svg viewBox="0 0 60 130" style="--c:var(--p2)"><use href="#bottle"/></svg>
+            <svg viewBox="0 0 70 100" style="--c:var(--p4)"><use href="#jar"/></svg>
+            <svg viewBox="0 0 60 130" style="--c:var(--p3)"><use href="#bottle"/></svg>
+          </div>
+          <div class="plank"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="day">
+      <div class="head">
+        <div><span class="eyebrow">Нэг өдөр</span><h2>Хэзээ юу уух вэ</h2></div>
+        <p>Манай багцын өдөр тутмын жишээ дараалал. Өөрийн цагт тааруулж солиорой.</p>
+      </div>
+      <ol class="day">
+        <li style="--c:var(--p5)"><time>07:30</time><h3>Гаа, боргоцой шот</h3><p>Хоосон хоолойд жижиг нэг шил.</p></li>
+        <li style="--c:var(--p1)"><time>10:00</time><h3>Ногоон шүүс</h3><p>Ажлын завсарлагаанд.</p></li>
+        <li style="--c:var(--p6)"><time>13:00</time><h3>Чиа пудинг</h3><p>Хөнгөн өдрийн хоол.</p></li>
+        <li style="--c:var(--p4)"><time>16:00</time><h3>Ургамлын цай</h3><p>Халуун эсвэл мөстэй.</p></li>
+        <li style="--c:var(--p2)"><time>19:00</time><h3>Жүрж, лууван</h3><p>Оройн чихэрлэг сонголт.</p></li>
+      </ol>
+    </section>
+
+    <section id="menu">
+      <div class="head">
+        <div><span class="eyebrow">Меню</span><h2>Өнөөдрийн лангуу</h2></div>
+        <p>Жишээ нэр, найрлага, үнэ. Бодит мэдээллээ оруулахад бэлэн.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Ангилал">
+        <button class="tab" type="button" data-cat="all" aria-pressed="true">Бүгд</button>
+        <button class="tab" type="button" data-cat="juice" aria-pressed="false">Шүүс</button>
+        <button class="tab" type="button" data-cat="shot" aria-pressed="false">Шот</button>
+        <button class="tab" type="button" data-cat="tea" aria-pressed="false">Цай</button>
+        <button class="tab" type="button" data-cat="food" aria-pressed="false">Хоол</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="build">
+      <div class="head">
+        <div><span class="eyebrow">Багц бүрдүүлэх</span><h2>Сагсаа өөрөө зохио</h2></div>
+        <p>Бэлэн багцыг сонгоод тоог нь өөрчил. Хөнгөлөлт, хүргэлт автоматаар бодогдож, Instagram-д илгээх захиалгын мессеж бэлэн болно.</p>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="build">
+        <div class="panel">
+          <div class="rows" id="rows"></div>
+        </div>
+        <div class="panel">
+          <div class="sum" id="sum"></div>
+          <div class="next" id="next"></div>
+          <label class="field" for="addr">Хүргэх хаяг<input id="addr" type="text" placeholder="Дүүрэг, хороо, байр, тоот"></label>
+          <label class="field" for="when">Хүргэх цаг<input id="when" type="text" placeholder="Жишээ: маргааш 08:00-09:00"></label>
+          <label class="field" for="order">Илгээх мессеж<textarea id="order" rows="9" readonly></textarea></label>
+          <div class="actions">
+            <button class="btn main sm" id="copy" type="button">Мессеж хуулах</button>
+            <a class="btn sm" href="https://www.instagram.com/yuka_detoxstore" target="_blank" rel="noopener">Instagram нээх</a>
+          </div>
+          <p class="hint" id="msg" role="status">Хуулаад Instagram мессеж дотор буулгана.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="head">
+        <div><span class="eyebrow">Бидний тухай</span><h2>Энгийн, ил тод, шинэхэн</h2></div>
+      </div>
+      <div class="why">
+        <div><div class="mark">1</div><h3>Найрлагаа хэлнэ</h3><p>Шошго бүр дээр юугаар хийснийг бичнэ. Нууц найрлага, нэмэлт чихэр байхгүй.</p></div>
+        <div><div class="mark">2</div><h3>Захиалгаар бэлддэг</h3><p>Урьдчилж хийгээд лангуунд удаан тавьдаггүй. Шахсанаас хойш 48 цагийн дотор уухыг зөвлөнө.</p></div>
+        <div><div class="mark">3</div><h3>Хаалганд чинь хүргэнэ</h3><p>Хотын дотор хүйтэн хайрцагтай хүргэнэ. Хүргэлтийн бүс, цагийг тодруулж бичнэ.</p></div>
+      </div>
+      <div class="promise">
+        <b>Бидний амлахгүй зүйл</b>
+        <p>Шүүс, цай бол эм биш. Бид өвчин эмгэг эдгээнэ, жин хасна гэж амлахгүй. Эрүүл мэндийн асуудал, жирэмслэлт, эмийн хэрэглээтэй бол эмчтэйгээ зөвлөлдөөд сонгоорой.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="head">
+        <div><span class="eyebrow">Түгээмэл асуулт</span><h2>Захиалахаас өмнө</h2></div>
+      </div>
+      <details><summary>Хэр хурдан хүргэх вэ?</summary><p>Орой 20:00 хүртэл өгсөн захиалгыг маргааш өглөө хүргэнэ. Яаралтай бол Instagram-аар бичиж асуугаарай.</p></details>
+      <details><summary>Хэдэн хоног хадгалж болох вэ?</summary><p>Хөргөгчинд 2°C-4°C-д 48 цаг хүртэл. Нээсэн шилийг тэр өдөртөө уугаарай.</p></details>
+      <details><summary>Хүргэлт хэд вэ?</summary><p>Хотын дотор 5,000₮. Нийт дүн 100,000₮-өөс дээш бол хүргэлт үнэгүй.</p></details>
+      <details><summary>Хэрхэн төлөх вэ?</summary><p>Дансаар шилжүүлэх эсвэл хүлээн авахдаа төлж болно. Дансны мэдээллийг захиалга батлахад илгээнэ.</p></details>
+      <details><summary>Аллерги, онцгой хоолны дэглэм байвал?</summary><p>Захиалга өгөхдөө мессеж дотор бичээрэй. Найрлагын жагсаалтаас шалгаад хариулна.</p></details>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <h2>Захиалгаа Instagram-аар өг</h2>
+        <p>Дээрх сагсны мессежээ илгээгээд, хаяг цагаа баталгаажуулахад л хангалттай.</p>
+      </div>
+      <div class="handle">
+        <span class="eyebrow">Instagram</span>
+        <code id="ig">@yuka_detoxstore</code>
+        <a class="btn main" href="https://www.instagram.com/yuka_detoxstore" target="_blank" rel="noopener">Хуудас руу очих</a>
+        <span class="muted">Утас, хаяг, ажиллах цагийг энд нэмнэ.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Yuka Detox Store. Энэ хуудсан дахь бүтээгдэхүүний тайлбар нь ерөнхий мэдээлэл бөгөөд эмчилгээний зөвлөгөө биш. Бүх үнэ жишээ.</p>
+    <span>Draft v0.2</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var P=[
+    {id:'green',cat:'juice',name:'Ногоон шүүс',size:'300 мл',price:12000,ing:['Өргөст хэмх','Алим','Сэвхэгнүүр','Лайм'],taste:[1,2,3],tag:'Шинэ',c:'--p1',art:'bottle'},
+    {id:'orange',cat:'juice',name:'Жүрж, лууван',size:'300 мл',price:11000,ing:['Жүрж','Лууван','Цагаан гаа'],taste:[3,1,2],tag:'Эрэлттэй',c:'--p2',art:'bottle'},
+    {id:'beet',cat:'juice',name:'Манжин, лимон',size:'300 мл',price:11000,ing:['Манжин','Лимон','Алим'],taste:[2,3,2],tag:'Улирлын',c:'--p3',art:'bottle'},
+    {id:'shot',cat:'shot',name:'Гаа, боргоцой шот',size:'60 мл',price:6000,ing:['Боргоцой','Цагаан гаа','Турмерик'],taste:[2,3,1],tag:'Өглөөний',c:'--p5',art:'shot'},
+    {id:'tea',cat:'tea',name:'Ургамлын цай',size:'5 уут',price:8000,ing:['Нэрс','Гүзээлзгэнэ','Сарнайн дэлбээ'],taste:[1,1,2],tag:'Халуун, хүйтэн',c:'--p4',art:'jar'},
+    {id:'pudding',cat:'food',name:'Чиа пудинг',size:'180 г',price:9000,ing:['Чиа','Кокосын сүү','Чацарганы мөхлөг'],taste:[2,2,1],tag:'Өдрийн хоол',c:'--p6',art:'bowl'}
+  ];
+  var VB={bottle:'0 0 60 130',shot:'0 0 40 80',jar:'0 0 70 100',bowl:'0 0 90 70'};
+  var PRESETS=[
+    {name:'1 өдөр',note:'Туршиж үзэхэд.',q:{green:1,orange:1,beet:1,shot:1,tea:1}},
+    {name:'3 өдөр',note:'Хамгийн их сонгогддог.',q:{green:3,orange:3,beet:3,shot:3,tea:1},pick:true},
+    {name:'7 өдөр',note:'Долоо хоногийн бүрэн багц.',q:{green:7,orange:7,beet:7,shot:7,tea:2,pudding:7}}
+  ];
+  var FREE_SHIP=100000,SHIP=5000;
+  var byId={};P.forEach(function(p){byId[p.id]=p});
+  var qty={};
+  function fmt(n){return n.toLocaleString('en-US')+'₮'}
+  function $(id){return document.getElementById(id)}
+  function calc(q){
+    var items=0,sub=0;
+    P.forEach(function(p){var n=q[p.id]||0;items+=n;sub+=n*p.price});
+    var rate=items>=30?0.15:items>=12?0.10:0;
+    var disc=Math.round(sub*rate/100)*100;
+    var after=sub-disc;
+    var ship=(items===0||after>=FREE_SHIP)?0:SHIP;
+    return {items:items,sub:sub,rate:rate,disc:disc,after:after,ship:ship,total:after+ship};
+  }
+
+  /* ticker */
+  var words=['Шинэхэн шахсан','Найрлага ил тод','Нэмэлт чихэргүй','Хотын дотор хүргэлт','Захиалгаар бэлдэнэ','Багцаар хямд'];
+  var t='';for(var k=0;k<2;k++){words.forEach(function(w){t+='<span>'+w+'</span>'})}
+  $('track').innerHTML=t+t;
+
+  /* menu */
+  function dots(n,label){
+    var h='<div><span>'+label+'</span><span class="dots">';
+    for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';
+    return h+'</span></div>';
+  }
+  function renderMenu(cat){
+    var h='';
+    P.filter(function(p){return cat==='all'||p.cat===cat}).forEach(function(p){
+      h+='<article class="card" style="--c:var('+p.c+')">'+
+        '<div class="art" aria-hidden="true"><svg viewBox="'+VB[p.art]+'"><use href="#'+p.art+'"/></svg></div>'+
+        '<div class="top"><div><h3>'+p.name+'</h3><span class="size">'+p.size+'</span></div><span class="tag">'+p.tag+'</span></div>'+
+        '<ul class="chips">'+p.ing.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+
+        '<div class="taste">'+dots(p.taste[0],'Чихэрлэг')+dots(p.taste[1],'Исгэлэн')+dots(p.taste[2],'Сэрүүн')+'</div>'+
+        '<div class="price"><span>'+fmt(p.price)+'</span><button class="btn sm" type="button" data-add="'+p.id+'">Сагсанд</button></div>'+
+      '</article>';
+    });
+    $('grid').innerHTML=h;
+  }
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');renderMenu(b.getAttribute('data-cat'));
+    });
+  });
+  $('grid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]');if(!b)return;
+    var id=b.getAttribute('data-add');qty[id]=(qty[id]||0)+1;update();
+    var s=$('msg');s.textContent=byId[id].name+' сагсанд нэмэгдлээ.';
+  });
+
+  /* presets */
+  var ph='';
+  PRESETS.forEach(function(pr,i){
+    var c=calc(pr.q);
+    ph+='<div class="bundle'+(pr.pick?' pick':'')+'"><h3>'+pr.name+'</h3>'+
+      '<div class="big">'+fmt(c.after)+'</div>'+
+      (c.disc?'<s>'+fmt(c.sub)+'</s>':'<s>&nbsp;</s>')+
+      '<span class="muted">'+c.items+' ширхэг · '+pr.note+'</span>'+
+      '<button class="btn sm" type="button" data-preset="'+i+'">Сагсанд хийх</button></div>';
+  });
+  $('presets').innerHTML=ph;
+  $('presets').addEventListener('click',function(e){
+    var b=e.target.closest('[data-preset]');if(!b)return;
+    qty={};var q=PRESETS[+b.getAttribute('data-preset')].q;for(var id in q)qty[id]=q[id];
+    update();
+  });
+
+  /* builder */
+  function renderRows(){
+    var h='';
+    P.forEach(function(p){
+      var n=qty[p.id]||0;
+      h+='<div class="r" style="--c:var('+p.c+')"><span class="dot"></span>'+
+        '<div class="n"><b>'+p.name+'</b><span>'+p.size+' · '+fmt(p.price)+'</span></div>'+
+        '<div class="step"><button type="button" data-d="-1" data-id="'+p.id+'" aria-label="'+p.name+' хасах">−</button>'+
+        '<output aria-live="polite">'+n+'</output>'+
+        '<button type="button" data-d="1" data-id="'+p.id+'" aria-label="'+p.name+' нэмэх">+</button></div>'+
+        '<div class="u">'+fmt(n*p.price)+'</div></div>';
+    });
+    $('rows').innerHTML=h;
+  }
+  $('rows').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-id]');if(!b)return;
+    var id=b.getAttribute('data-id'),d=+b.getAttribute('data-d');
+    qty[id]=Math.max(0,Math.min(99,(qty[id]||0)+d));update();
+  });
+  function update(){
+    var c=calc(qty);
+    renderRows();
+    var s='<div><span>Бүтээгдэхүүн ('+c.items+' ш)</span><span>'+fmt(c.sub)+'</span></div>';
+    if(c.disc)s+='<div class="save"><span>Хөнгөлөлт '+Math.round(c.rate*100)+'%</span><span>−'+fmt(c.disc)+'</span></div>';
+    s+='<div><span>Хүргэлт</span><span>'+(c.items===0?'—':c.ship?fmt(c.ship):'Үнэгүй')+'</span></div>';
+    s+='<div class="total"><span>Нийт</span><span>'+fmt(c.total)+'</span></div>';
+    $('sum').innerHTML=s;
+    var nx='';
+    if(c.items===0)nx='Сагс хоосон байна. Дээрээс бэлэн багц сонго.';
+    else if(c.items<12)nx='Дахин '+(12-c.items)+' ширхэг нэмбэл 10% хөнгөлөлт эхэлнэ.';
+    else if(c.items<30)nx='Дахин '+(30-c.items)+' ширхэг нэмбэл хөнгөлөлт 15% болно.';
+    else nx='Хамгийн их хөнгөлөлт (15%) идэвхтэй байна.';
+    if(c.items&&c.ship&&c.after<FREE_SHIP)nx+=' Хүргэлт үнэгүй болоход '+fmt(FREE_SHIP-c.after)+' дутуу.';
+    $('next').textContent=nx;
+    buildMsg(c);
+  }
+  function buildMsg(c){
+    var lines=['Сайн байна уу! Yuka Detox Store-оос захиалах гэсэн юм.',''];
+    P.forEach(function(p){var n=qty[p.id]||0;if(n)lines.push('• '+p.name+' × '+n+' = '+fmt(n*p.price))});
+    if(!c.items)lines.push('(сагс хоосон)');
+    lines.push('');
+    if(c.disc)lines.push('Хөнгөлөлт: −'+fmt(c.disc));
+    lines.push('Хүргэлт: '+(c.ship?fmt(c.ship):'үнэгүй'));
+    lines.push('Нийт: '+fmt(c.total));
+    lines.push('');
+    lines.push('Хаяг: '+($('addr').value||'…'));
+    lines.push('Хүргэх цаг: '+($('when').value||'…'));
+    $('order').value=lines.join('\n');
+  }
+  $('addr').addEventListener('input',function(){buildMsg(calc(qty))});
+  $('when').addEventListener('input',function(){buildMsg(calc(qty))});
+  $('copy').addEventListener('click',function(){
+    var msg=$('msg'),ta=$('order');
+    function ok(){msg.textContent='Хуулагдлаа. Instagram мессеж дотор буулгана уу.'}
+    function fail(){ta.focus();ta.select();msg.textContent='Мессеж сонгогдлоо. Гараар хуулна уу.'}
+    try{navigator.clipboard.writeText(ta.value).then(ok,fail)}catch(e){fail()}
+  });
+
+  /* start state: the 3-day bundle is loaded */
+  var q0=PRESETS[1].q;for(var id in q0)qty[id]=q0[id];
+  renderMenu('all');
+  update();
+})();
+</script>
+
+</body></html>

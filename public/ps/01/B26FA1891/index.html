@@ -1,147 +1,876 @@
-<!doctype html>
-<!-- eaib101:placeholder -->
+
+<!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="eaib101-placeholder">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fa">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1526">
-<link rel="icon" href="data:image/png;base64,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">
-<title>B26FA1891 — Төгс-Эрдэнэ.Т | Бодлого 01 — Salary, Tax and Insurance</title>
-<meta name="description" content="EAIB101 — Төгс-Эрдэнэ.Т (B26FA1891), Бодлого 01 — Salary, Tax and Insurance. Ажил хараахан илгээгдээгүй байна.">
-<style>
-:root {
-  color-scheme: light dark;
-  --bg: #f5f6fa;
-  --panel: #ffffff;
-  --ink: #13182a;
-  --muted: #5a6178;
-  --line: #e2e5ee;
-  --rule: #b6bccc;
-  --accent: #0045e7;
-  --accent-soft: #e5ecff;
-  --ok: #2b6743;
-  --ok-soft: #e3efe7;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --t-1: .75rem;
-  --t-2: .875rem;
-  --t-3: 1rem;
-  --t-4: 1.125rem;
-  --t-5: 1.375rem;
-  --t-6: 1.75rem;
-  --t-7: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
-  --sp-1: .25rem;
-  --sp-2: .5rem;
-  --sp-3: .75rem;
-  --sp-4: 1rem;
-  --sp-5: 1.5rem;
-  --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4rem;
-  --tap: 2.75rem;
-  --radius: 6px;
-  --measure: 40rem;
-  --side: 17rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1526;
-    --panel: #171d31;
-    --ink: #eceff6;
-    --muted: #a6adc2;
-    --line: #2a3350;
-    --rule: #4a5578;
-    --accent: #7fa3ff;
-    --accent-soft: #1b2a55;
-    --ok: #8ccfa4;
-    --ok-soft: #16302a;
-  }
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 var(--t-3)/1.6 var(--sans);
-}
-.mono, code, pre, kbd { font-family: var(--mono); }
-.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-a { color: var(--accent); text-underline-offset: .15em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.eyebrow {
-  margin: 0 0 var(--sp-2);
-  font: 700 var(--t-1)/1.4 var(--sans);
-  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
-  .wrap { max-width: var(--measure); margin: 0 auto; padding: var(--sp-7) var(--sp-4) var(--sp-8); }
-  .badges { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
-  .badge {
-    display: inline-flex; align-items: center;
-    padding: .2rem .6rem; border-radius: var(--radius);
-    border: 1px solid var(--line); background: var(--panel);
-    font-size: var(--t-2); color: var(--muted);
-  }
-  .badge.id { color: var(--accent); letter-spacing: .04em; font-weight: 600; }
-  h1 { font-size: var(--t-7); line-height: 1.1; margin: 0 0 var(--sp-2); }
-  .sub { margin: 0 0 var(--sp-6); color: var(--muted); font-size: var(--t-4); }
-  .notice {
-    padding: var(--sp-4) var(--sp-5);
-    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
-    background: var(--accent-soft);
-  }
-  .notice p { margin: 0 0 var(--sp-3); }
-  .notice p:last-child { margin-bottom: 0; }
-  .path {
-    display: block; margin-top: var(--sp-3);
-    padding: var(--sp-2) var(--sp-3);
-    border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--panel); color: var(--ink);
-    font-size: var(--t-2); line-height: 1.5;
-    white-space: normal; overflow-wrap: anywhere;
-  }
-  footer { margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: 1px solid var(--rule); font-size: var(--t-2); color: var(--muted); }
-  footer a { display: inline-block; min-height: var(--tap); line-height: var(--tap); font-weight: 600; }
-  footer small { display: block; font-size: var(--t-1); color: var(--muted); }
-  footer small a { min-height: 0; line-height: 1.5; color: inherit; }
-  footer a.madeby { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); min-height: var(--tap); line-height: 1.5; font-size: var(--t-1); font-weight: 400; color: var(--muted); text-decoration: none; }
-  .madeby img { display: block; height: 2.25rem; width: auto; border-radius: var(--radius); }
-  .madeby b { font-weight: 600; color: var(--ink); }
-  .madeby:hover b { color: var(--accent); }
-  @media (prefers-color-scheme: dark) { .madeby img { background: #fff; padding: .2rem .35rem; } }
-  .logo { display: block; margin-bottom: var(--sp-5); }
-  .logo img { display: block; height: 2.5rem; width: auto; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол Улсын Цалингийн Тооцоолуур | Visual Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --accent-hover: #1d4ed8;
+            --success: #10b981;
+            --success-soft: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-soft: #fffbeb;
+            --danger: #ef4444;
+            --danger-soft: #fef2f2;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 32px 16px;
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 32px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-tag {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* LAYOUT GRID */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 1080px) {
+            .grid-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: -0.01em;
+        }
+
+        .card-title-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .card-title-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        /* FORMS */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.825rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            background: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input[readonly] {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            border-color: var(--border);
+            cursor: not-allowed;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* BUTTONS */
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-1px);
+        }
+
+        /* HERO STAT CARDS */
+        .hero-net-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1.5px solid #bfdbfe;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-net-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .hero-net-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.03em;
+        }
+
+        .result-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .stat-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* BREAKDOWN LIST */
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+        }
+
+        .detail-row span:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .detail-row span:last-child {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ACCORDION */
+        details {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-top: 20px;
+        }
+
+        summary {
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--primary);
+            outline: none;
+            user-select: none;
+        }
+
+        /* TABLES */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-success { background: var(--success-soft); color: var(--success); }
+        .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+        /* FOOTER & INFO */
+        .legal-box {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        .legal-box p {
+            margin-bottom: 12px;
+        }
+
+        .legal-box strong {
+            color: var(--primary);
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            header, .grid-dashboard, .actions, .no-print { display: none !important; }
+            #payslip-view { display: block !important; border: none; box-shadow: none; padding: 0; }
+        }
+    </style>
 </head>
 <body>
-  <main class="wrap">
-    <article>
-      <header>
-        <picture class="logo"><source srcset="../../../assets/ufe-logo-white.png" media="(prefers-color-scheme: dark)"><img src="../../../assets/ufe-logo.png" alt="Санхүү эдийн засгийн их сургууль — UFE" width="906" height="192"></picture><div class="badges">
-          <span class="badge id mono">B26FA1891</span>
-          <span class="badge set">Бодлого 01 — Salary, Tax and Insurance</span>
-        </div>
-        <h1>Төгс-Эрдэнэ.Т</h1>
-        <p class="sub">EAIB101 — оюутны ажлын хуудас</p>
-      </header>
 
-      <div class="notice">
-        <p><strong>Түр зуурын хуудас.</strong> Энэ оюутан энэ бодлогын ажлаа хараахан илгээгээгүй байна.</p>
-        <p>Өөрийн HTML-ээ байршуулахдаа дараах файлыг бүхэлд нь солино уу:</p>
-        <code class="path">public/ps/01/B26FA1891/index.html</code>
-      </div>
+<div class="container">
+    <header>
+        <div>
+            <h1>Цалингийн Тооцоолуур</h1>
+            <p>Монгол Улсын Хөдөлмөрийн болон Татварын хуулийн дагуу цалингийн бодит бодолт.</p>
+        </div>
+        <div class="header-badges no-print">
+            <span class="header-tag">2026 Хуулийн дагуу</span>
+            <span class="header-tag">Ил тод • Нарийвчлалтай</span>
+        </div>
+    </header>
 
-      <footer><a href="../">← Бодлого 01 — Salary, Tax and Insurance</a><br><small><a class="uni" href="https://www.ufe.edu.mn/" rel="external">Санхүү эдийн засгийн их сургууль</a></small><a class="madeby" href="https://prointel.tech/" rel="external"><img src="../../../assets/process-intelligence.png" alt="Process Intelligence" width="177" height="72"><span>Сайтыг <b lang="en">Process Intelligence LLC</b> бүтээв</span></a></footer>
-    </article>
-  </main>
-</body>
-</html>
+    <div class="grid-dashboard">
+        <!-- LEFT COLUMN: INPUTS -->
+        <div>
+            <!-- Employee Info -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-title-wrapper">
+                        <span class="card-title-icon">1</span>
+                        <span>Ажилтны мэдээлэл</span>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="empName">Ажилтны нэр</label>
+                        <input type="text" id="empName" value="Бат-Эрдэнэ">
+                    </div>
+                    <div class="form-group">
+                        <label for="empCode">Ажилтны код</label>
+                        <input type="text" id="empCode" value="EMP001">
+                    </div>
+                    <div class="form-group">
+                        <label for="calcYear">Жил</label>
+                        <input type="number" id="calcYear" value="2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="calcMonth">Сар</label>
+                        <input type="number" id="calcMonth" value="3" min="1" max="12">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Salary Info -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-title-wrapper">
+                        <span class="card-title-icon">2</span>
+                        <span>Цалингийн мэдээлэл</span>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="baseSalary">Үндсэн сарын цалин</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="baseSalary" value="2,000,000">
+                            <span class="input-suffix">₮</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="allowance">Нэмэгдэл</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="allowance" value="0">
+                            <span class="input-suffix">₮</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bonus">Бонус / Урамшуулал</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="bonus" value="0">
+                            <span class="input-suffix">₮</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="otherIncome">Бусад орлого</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="otherIncome" value="0">
+                            <span class="input-suffix">₮</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Working Time Inputs -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-title-wrapper">
+                        <span class="card-title-icon">3</span>
+                        <span>Ажлын цагийн мэдээлэл</span>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="totalWorkDays">Сарын нийт өдөр</label>
+                        <input type="number" id="totalWorkDays" value="21" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="workedDays">Ажилласан өдөр</label>
+                        <input type="number" id="workedDays" value="21" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="totalWorkHours">Нийт ажлын цаг</label>
+                        <input type="number" id="totalWorkHours" value="168" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="overtimeHours">Илүү цаг</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="overtimeHours" value="0" min="0">
+                            <span class="input-suffix">цаг</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nightHours">Шөнийн цаг (22-06)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="nightHours" value="0" min="0">
+                            <span class="input-suffix">цаг</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="restDayHours">Амралтын өдөр</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="restDayHours" value="0" min="0">
+                            <span class="input-suffix">цаг</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="publicHolidayHours">Баярын өдөр</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="publicHolidayHours" value="0" min="0">
+                            <span class="input-suffix">цаг</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="otherDeductions">Бусад суутгал</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="otherDeductions" value="0">
+                            <span class="input-suffix">₮</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="calculatePayroll()">
+                        <span>Тооцоо хийх</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetCalculator()">Цэвэрлэх</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: RESULTS SUMMARY -->
+        <div>
+            <div class="card">
+                <div class="card-title">Тооцооны үр дүн</div>
+                
+                <!-- Main Net Output -->
+                <div class="hero-net-card">
+                    <div class="hero-net-label">Гар дээр авах цалин (Net)</div>
+                    <div class="hero-net-value" id="resNetSalary">0 ₮</div>
+                </div>
+
+                <!-- Secondary Stats -->
+                <div class="result-summary">
+                    <div class="stat-card">
+                        <div class="stat-label">Бохир цалин (Gross)</div>
+                        <div class="stat-value" id="resGrossSalary">0 ₮</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Нийт суутгал</div>
+                        <div class="stat-value" id="resTotalDeductions" style="color:var(--danger);">0 ₮</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ажилтны НДШ (11.5%)</div>
+                        <div class="stat-value" id="resEmployeeNDSH">0 ₮</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">ХХОАТ (PIT)</div>
+                        <div class="stat-value" id="resIncomeTax">0 ₮</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ажил олгогч НДШ</div>
+                        <div class="stat-value" id="resEmployerNDSH">0 ₮</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ажил олгогч зардал</div>
+                        <div class="stat-value" id="resEmployerCost">0 ₮</div>
+                    </div>
+                </div>
+
+                <div class="card-title" style="font-size: 0.95rem; margin-bottom:12px;">Бохир цалингийн задаргаа</div>
+                <div class="detail-list">
+                    <div class="detail-row"><span>Бодогдсон үндсэн цалин:</span><span id="detCalculatedBase">0 ₮</span></div>
+                    <div class="detail-row"><span>1 цагийн тариф:</span><span id="detHourlyRate">0 ₮</span></div>
+                    <div class="detail-row"><span>Илүү цагийн төлбөр (1.5x):</span><span id="detOvertimePay">0 ₮</span></div>
+                    <div class="detail-row"><span>Шөнийн нэмэгдэл (+20%):</span><span id="detNightPay">0 ₮</span></div>
+                    <div class="detail-row"><span>Амралтын өдөр (1.5x):</span><span id="detRestDayPay">0 ₮</span></div>
+                    <div class="detail-row"><span>Баярын өдөр (2.0x):</span><span id="detPublicHolidayPay">0 ₮</span></div>
+                    <div class="detail-row"><span>Нэмэгдэл + Бонус:</span><span id="detOtherPay">0 ₮</span></div>
+                </div>
+
+                <details class="no-print">
+                    <summary>Тооцооллын алхам (Дэлгэрэнгүй)</summary>
+                    <div id="explanationSteps" style="margin-top:12px; font-size:0.85rem; line-height:1.7;">
+                        <!-- Dynamic -->
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYSLIP PRINT SECTION -->
+    <div class="card" id="payslip-view">
+        <div class="card-title">
+            <span>Цалингийн баримт (Payslip)</span>
+            <button class="btn btn-secondary no-print" onclick="window.print()">Хэвлэх</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:20px; font-size:0.9rem;">
+            <div><strong>Ажилтны нэр:</strong> <span id="psName">-</span></div>
+            <div><strong>Ажилтны код:</strong> <span id="psCode">-</span></div>
+            <div><strong>Хугацаа:</strong> <span id="psPeriod">-</span></div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Орлогын төрөл</th>
+                        <th>Дүн</th>
+                        <th>Суутгалын төрөл</th>
+                        <th>Дүн</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Үндсэн цалин (Бодогдсон)</td>
+                        <td id="psBase">0 ₮</td>
+                        <td>Ажилтны НДШ (11.5%)</td>
+                        <td id="psNDSH">0 ₮</td>
+                    </tr>
+                    <tr>
+                        <td>Илүү цаг & Шөнийн нэмэгдэл</td>
+                        <td id="psOvertime">0 ₮</td>
+                        <td>Татвар ногдох орлого</td>
+                        <td id="psTaxableBase">0 ₮</td>
+                    </tr>
+                    <tr>
+                        <td>Амралт & Баярын нэмэгдэл</td>
+                        <td id="psHolidays">0 ₮</td>
+                        <td>ХХОАТ (Хөнгөлөлт хассан)</td>
+                        <td id="psTax">0 ₮</td>
+                    </tr>
+                    <tr>
+                        <td>Бонус & Бусад нэмэгдэл</td>
+                        <td id="psBonus">0 ₮</td>
+                        <td>Бусад суутгал</td>
+                        <td id="psOtherDeductions">0 ₮</td>
+                    </tr>
+                    <tr style="font-weight:700; background:#f8fafc;">
+                        <td>Нийт бохир цалин (Gross)</td>
+                        <td id="psGross">0 ₮</td>
+                        <td>Нийт суутгал</td>
+                        <td id="psTotalDeductions">0 ₮</td>
+                    </tr>
+                    <tr style="font-weight:800; background:var(--accent-soft); color:var(--accent);">
+                        <td colspan="3" style="text-align:right;">ГАР ДЭЭР АВАХ ЦАЛИН (NET):</td>
+                        <td id="psNet">0 ₮</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MULTI-EMPLOYEE PAYROLL TABLE -->
+    <div class="card no-print">
+        <div class="card-title">
+            <span>Олон ажилтны цалингийн нэгтгэл</span>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-primary" onclick="addCurrentToPayrollTable()">Жагсаалтад нэмэх</button>
+                <button class="btn btn-success" onclick="exportCSV()">CSV экспорт</button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="payrollTable">
+                <thead>
+                    <tr>
+                        <th>Код</th>
+                        <th>Нэр</th>
+                        <th>Үндсэн</th>
+                        <th>Нэмэгдэл</th>
+                        <th>Бонус</th>
+                        <th>Бохир</th>
+                        <th>НДШ</th>
+                        <th>ХХОАТ</th>
+                        <th>Суутгал</th>
+                        <th>Цэвэр цалин</th>
+                        <th>Үйлдэл</th>
+                    </tr>
+                </thead>
+                <tbody id="payrollTableBody">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:24px; padding:20px; background:#f8fafc; border-radius:var(--radius-md); border:1px solid var(--border);">
+            <h4 style="margin-bottom:12px; color:var(--primary); font-size:0.95rem;">Нийт Payroll Summary</h4>
+            <div class="form-grid" style="font-size:0.875rem;">
+                <div>Нийт ажилтан: <strong id="sumEmpCount">0</strong></div>
+                <div>Нийт Gross: <strong id="sumGross">0 ₮</strong></div>
+                <div>Нийт НДШ (Ажилтан): <strong id="sumEmployeeNDSH">0 ₮</strong></div>
+                <div>Нийт ХХОАТ: <strong id="sumPIT">0 ₮</strong></div>
+                <div>Нийт Net: <strong id="sumNet" style="color:var(--accent);">0 ₮</strong></div>
+                <div>Нийт Ажил олгогчийн зардал: <strong id="sumEmployerCost">0 ₮</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VERIFICATION / TEST CASES -->
+    <div class="card no-print">
+        <div class="card-title">Шалгах ба Тест кэйсүүд (Verification)</div>
+        <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:16px;">
+            Монгол Улсын Хөдөлмөрийн тухай болон Татварын хуулийн дагуу гар аргаар тооцоолсон болон системийн тооцооллын харьцуулалт.
+        </p>
+        <button class="btn btn-secondary" onclick="runTests()">Тестүүдийг ажиллуулах</button>
+        <div class="table-responsive" style="margin-top:16px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тест №</th>
+                        <th>Нөхцөл</th>
+                        <th>Бохир (Gross)</th>
+                        <th>НДШ</th>
+                        <th>ХХОАТ</th>
+                        <th>Цэвэр (Net)</th>
+                        <th>Төлөв</th>
+                    </tr>
+                </thead>
+                <tbody id="testResultsBody">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- LEGAL SOURCES & TRANSPARENCY -->
+    <div class="card no-print">
+        <div class="card-title">Тооцооллын үндэслэл ба Хууль зүйн эх сурвалж</div>
+        <div class="legal-box">
+            <p><strong>1. Хувь хэмжээг хаанаас авсан бэ?</strong><br> Нийгмийн даатгалын ерөнхий хууль болон Хувь хүний орлогын албан татварын тухай хуулиас авсан.</p>
+            <p><strong>2. Ямар он, зүйл, заалтад үндэслэсэн бэ?</strong><br>
+            • <em>НДШ:</em> Ажилтны хувь 11.5%, Ажил олгогч 12.5%. НДШ-ийн сарын дээд хязгаар: Хөдөлмөрийн хөлсний доод хэмжээ (792,000 ₮) x 10 = 7,920,000 ₮.<br>
+            • <em>ХХОАТ:</em> ХХОАТ-ын тухай хуулийн 21 дүгээр зүйл. Шаталсан татвар (10%, 15%, 20%).<br>
+            • <em>Хөдөлмөрийн тухай хууль (2021 оны шинэчилсэн найруулга):</em> Илүү цаг (1.5x), Амралтын өдөр (1.5x), Шөнийн цаг (+20%), Баярын өдөр (2.0x).</p>
+        </div>
+
+        <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:16px; font-size:0.85rem;">
+            <strong>Албан ёсны эх сурвалжууд:</strong> 
+            <a href="https://legalinfo.mn" target="_blank" style="color:var(--accent); font-weight:600; text-decoration:none; margin:0 6px;">Legalinfo.mn</a> | 
+            <a href="https://mta.gov.mn" target="_blank" style="color:var(--accent); font-weight:600; text-decoration:none; margin:0 6px;">MTA.gov.mn</a> | 
+            <a href="https://ndaatgal.mn" target="_blank" style="color:var(--accent); font-weight:600; text-decoration:none; margin:0 6px;">Ndaatgal.mn</a>
+        </div>
+    </div>
+
+    <footer style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-bottom:32px;" class="no-print">
+        Энэхүү тооцоолуур нь мэдээллийн болон танилцуулгын зориулалттай.
+    </footer>
+</div>
+
+<script>
+const PAYROLL_CONFIG = {
+    legalVersion: "Labor Law 2021 Rev / PIT Law 2023 / Social Insurance Law 2024-2026",
+    effectiveDate: "2026-01-01",
+    employeeNDSH: { rate: 0.115, minWage: 792000, salaryCap: 7920000 },
+    employerNDSH: { rate: 0.125, salaryCap: 7920000 },
+    incomeTax: {
+        brackets: [
+            { limit: 10000000, rate: 0.10 },
+            { limit: 15000000, rate: 0.15 },
+            { limit: Infinity, rate: 0.20 }
+        ],
+        credits: [
+            { maxIncome: 500000, credit: 20000 },
+            { maxIncome: 1000000, credit: 18000 },
+            { maxIncome: 1500000, credit: 16000 },
+            { maxIncome: 2000000, credit: 14000 },
+            { maxIncome: 2500000, credit: 12000 },
+            { maxIncome: 3000000, credit: 10000 },
+            { maxIncome: Infinity, credit: 0 }
+        ]
+    },
+    labor: {
+        overtimeMultiplier: 1.5,
+        nightMultiplier: 0.20,
+        restDayMultiplier: 1.5,
+        publicHolidayMultiplier: 2.0
+    }
+};
+
+let payrollRecords = [];
+
+function parseMoney(value) {
+    if (typeof value === 'number') return value;
+    if (!value) return 0;
+    const cleanStr = value.toString().replace(/[^0-9.-]/g, '');
+    const parsed = parseFloat(cleanStr);
+    return isNaN(parsed) ? 0 : parsed;
+}
+
+function formatMoney(amount) {
+    const rounded = Math.round(Math.max(0, amount));
+    return rounded.toLocaleString('en-US') + ' ₮';
+}
+
+function autoFormatInput(input) {
+    const val = parseMoney(input.value);
+    input.value = val === 0 ? '0' : val.toLocaleString('en-US');
+}
+
+['baseSalary', 'allowance', 'bonus', 'otherIncome', 'otherDeductions'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+        el.addEventListener('input', function() {
+            autoFormatInput(this); html bolg

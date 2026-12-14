@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-тай CCTV системүүд</title>
+<meta name="claude:search" content="Монгол хэл дээрх 15 slide-тай бүтэн дэлгэцийн HTML танилцуулга: AI-тай видео хяналтын 14 систем (open-source ба арилжааны) -ийн AI боломж, alert, суулгах орчин, үнэ, Монголд байгаа эсэхийг харьцуулна. Алт, саарал өнгөтэй, кодоор зурсан камер, мониторын арын зурагтай, бүлгийн мөр, илтгэгчийн тэмдэглэлтэй. CCTV, NVR, VMS харьцуулалт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.fontshare.com">
+<!-- Ranade: латин үсэг, тоо. Onest: монгол (кирилл) үсэг -->
+<link href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700,301,401,501&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&family=Noto+Sans+Mongolian&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#3EE08F;--sky:#a0d2eb;--gain:#6FCF97;--loss:#EB5757;--pr:31,163,92;--lr:158,245,196;--lav:#9EF5C4;--pur:#1FA35C;--slate:#22302a;--ink:#e5eaf5;--mute:rgba(229,234,245,.72);--line:rgba(158,245,196,.24);--serif:Ranade,Onest,system-ui,"Segoe UI",sans-serif;--sans:Ranade,Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#080b0a;color:var(--ink);font-family:var(--sans);overflow:hidden}
+.stage{position:fixed;inset:0}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 1.1s ease}
+.slide.active{opacity:1;pointer-events:auto;z-index:2}
+.slide.leaving{opacity:0;z-index:3}
+.bgwrap{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 30% 30%,#173a28,#080b0a 70%)}
+.bg{position:absolute;inset:-3%;background-size:cover;background-position:center;transform:scale(1.14);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.6s ease}
+.slide.active .bg{transform:scale(1);animation:kb 22s ease-in-out 1.6s infinite alternate}
+.slide.leaving .bg{transform:scale(1.45);filter:blur(8px) brightness(1.25);animation:none}
+.slide.back .bg{transform:scale(.86)}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,10,.94) 0%,rgba(14,58,36,.45) 38%,rgba(26,36,31,.18) 60%,rgba(8,11,10,.6) 100%)}
+.panel .shade{background:linear-gradient(90deg,rgba(8,11,10,.95) 0%,rgba(12,38,25,.86) 55%,rgba(26,36,31,.66) 100%)}
+.panel .bg{filter:saturate(.85)}
+/* framed cover */
+.framed .bg{inset:9% 28% 46%;box-shadow:0 0 0 10px #22302a,0 0 0 13px var(--pur),0 40px 90px rgba(0,0,0,.6);animation:none!important;transform:scale(1)}
+.framed .bgwrap{background:radial-gradient(ellipse at 50% 30%,#9EF5C4 0%,#1FA35C 30%,#0f3d24 55%,#070a08 100%)}
+.framed .shade{background:linear-gradient(to top,rgba(8,11,10,.92),rgba(8,11,10,0) 45%)}
+/* chrome */
+.top{position:fixed;top:22px;left:0;right:0;text-align:center;z-index:10;font-family:var(--serif);letter-spacing:.32em;font-size:12px;line-height:1.35;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000;pointer-events:none}
+.next{position:fixed;top:22px;right:28px;z-index:10;width:150px;cursor:pointer;opacity:.92;transition:opacity .3s}
+.next:hover{opacity:1}
+.next .im{height:90px;background-size:cover;background-position:center;border:4px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.next small{display:block;margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:right}
+.count{position:fixed;top:24px;left:28px;z-index:10;font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--mute)}
+.count b{color:var(--ink);font-weight:500}
+.prog{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--lav),var(--gold),var(--pur));z-index:11;transition:width .8s ease}
+.chapters{position:fixed;left:28px;right:28px;bottom:18px;z-index:10;display:flex;gap:22px;align-items:flex-end}
+.chap{display:flex;gap:10px;align-items:center;cursor:pointer;opacity:.5;transition:opacity .4s}
+.chap.on,.chap:hover{opacity:1}
+.chap .t{width:56px;height:36px;background-size:cover;background-position:center;border:1px solid var(--line)}
+.chap.on .t{border-color:var(--lav)}
+.chap span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.chap span em{display:block;font-style:normal;color:var(--lav)}
+/* hero content */
+.hero .content{position:absolute;left:5vw;right:5vw;bottom:96px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1,h2{font-family:var(--serif);font-weight:500;text-transform:uppercase;line-height:1;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(42px,6.4vw,108px);max-width:15ch}
+.hero .sub{font-family:var(--serif);font-size:clamp(18px,1.7vw,26px);color:var(--ink);margin-top:14px;font-style:italic;text-transform:none}
+.hero .desc{max-width:330px;font-size:13.5px;line-height:1.65;color:var(--mute);border-left:2px solid var(--lav);padding-left:16px;text-shadow:0 1px 6px #000}
+.reveal>*{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.slide.active .reveal>*{opacity:1;transform:none}
+.slide.active .reveal>*:nth-child(2){transition-delay:.25s}.slide.active .reveal>*:nth-child(3){transition-delay:.4s}.slide.active .reveal>*:nth-child(4){transition-delay:.55s}.slide.active .reveal>*:nth-child(5){transition-delay:.7s}
+/* panel content */
+.panel .content{position:absolute;left:5vw;right:5vw;top:138px;bottom:86px;display:grid;grid-template-columns:minmax(260px,.85fr) 2fr;gap:4.5vw;align-items:start;overflow:auto}
+.panel h2{font-size:clamp(32px,4vw,64px)}
+.panel .lead{margin-top:18px;font-size:14px;line-height:1.7;color:var(--mute)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);border-top:2px solid rgba(var(--pr),.75);background:rgba(26,36,31,.42);backdrop-filter:blur(6px);padding:18px 18px 16px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:6px;color:var(--ink)}
+.card .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);margin-bottom:8px}
+.card p,.card li{font-size:13px;line-height:1.6;color:var(--mute)}
+.card ul{padding-left:16px}
+.big{font-family:var(--serif);font-size:clamp(40px,4.2vw,66px);line-height:1;color:var(--ink)}
+.big small{font-size:.38em;color:var(--mute);font-family:var(--sans);letter-spacing:.04em}
+.up{color:var(--gold);font-size:13px;font-weight:500}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.bar i{display:block;height:14px;background:linear-gradient(90deg,var(--pur),var(--lav));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .6s}
+.bar b{color:var(--ink);font-weight:500;text-align:right}
+.note{font-size:11px;color:rgba(229,234,245,.62);margin-top:8px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+th{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--lav)}
+td:first-child{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;width:16%}
+td{color:var(--mute)}
+.src{columns:2;column-gap:32px;font-size:12px;line-height:1.55;color:var(--mute)}
+.src li{break-inside:avoid;margin:0 0 8px 16px}
+.src a{color:var(--ink)}
+.quote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;border-left:2px solid var(--pur);padding-left:16px;margin-top:22px;color:var(--ink)}
+/* notes */
+.notes{position:fixed;left:50%;bottom:76px;transform:translate(-50%,20px);width:min(760px,90vw);background:rgba(8,11,10,.96);border:1px solid var(--line);padding:16px 20px;font-size:14px;line-height:1.6;z-index:20;opacity:0;pointer-events:none;transition:.3s}
+.notes.on{opacity:1;transform:translate(-50%,0)}
+.notes .h{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.help{position:fixed;right:28px;bottom:22px;z-index:10;font-size:10px;letter-spacing:.14em;color:rgba(229,234,245,.58);text-transform:uppercase}
+@media (max-width:900px){.panel .content{grid-template-columns:1fr;gap:20px}.g3,.g4{grid-template-columns:1fr 1fr}.next,.help{display:none}.hero .content{flex-direction:column;align-items:flex-start}.chap span{display:none}.src{columns:1}}
+/* ==== Дүрслэл ==== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chips span{font-size:12.5px;padding:6px 12px;border:1px solid var(--line);border-radius:40px;background:rgba(var(--pr),.22);color:var(--ink)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .cv{fill:var(--ink);font-size:13px;font-family:var(--sans)}
+.chart .cl{fill:var(--mute);font-size:11px;font-family:var(--sans)}
+.chart .dv{fill:var(--ink);font-size:26px;font-family:var(--serif)}
+.donut{max-width:190px;margin:4px auto 0}
+.gb{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.slide.active .gb{transform:scaleY(1)}
+.dn{stroke-dashoffset:var(--c);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .6s}
+.slide.active .dn{stroke-dashoffset:var(--t)}
+/* wide panel */
+.panel.wide .content{grid-template-columns:1fr;gap:3vh;align-content:start}
+/* big numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5vw;margin-top:4vh}
+.num{border-top:2px solid var(--pur);padding-top:22px}
+.num b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(60px,8vw,140px);line-height:1;color:var(--ink);letter-spacing:-.02em}
+.num b small{font-size:.32em;color:var(--lav);letter-spacing:0}
+.num:nth-child(2) b{color:var(--gold)}
+.num p{margin-top:14px;font-size:15px;line-height:1.55;color:var(--mute);max-width:30ch}
+/* flow */
+.flow .fb rect{fill:rgba(26,36,31,.62);stroke:rgba(var(--lr),.45);stroke-width:1.2}
+.flow .fb.hi rect{fill:rgba(160,210,235,.16);stroke:#a0d2eb;stroke-width:2}
+.flow .fb.pu rect{fill:rgba(var(--pr),.4);stroke:#9EF5C4;stroke-width:2}
+.flow .ft{fill:var(--ink);font-size:17px;font-weight:500;font-family:var(--sans)}
+.flow .fs{fill:var(--mute);font-size:13.5px;font-family:var(--sans)}
+.flow .fl2{fill:var(--lav);font-size:13.5px;font-family:var(--sans);font-style:italic}
+.flow .fq{fill:var(--gold);font-size:18px;font-family:var(--serif);font-style:italic}
+/* timeline */
+.tl{padding:0 70px 0 0}
+.tlrow{display:grid;grid-template-columns:90px 1fr;align-items:center}
+.tln{font-family:var(--serif);font-size:20px;color:var(--lav)}
+.tlt{position:relative;height:150px}
+.tlline{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--pur),var(--lav),var(--gold))}
+.tlgap{position:absolute;top:calc(50% - 13px);height:26px;border:1px dashed rgba(var(--lr),.5);border-radius:4px;background:rgba(8,11,10,.7);display:flex;align-items:center;justify-content:center}
+.tlgap span{font-size:12px;color:var(--lav);letter-spacing:.06em;font-style:italic}
+.ev{position:absolute;top:50%;width:0;opacity:0;transition:opacity .8s ease}
+.slide.active .ev{opacity:1}
+.ev .d{position:absolute;left:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--lav);box-shadow:0 0 0 5px rgba(var(--lr),.2)}
+.ev .x{position:absolute;left:-66px;width:132px;text-align:center;font-size:11.5px;line-height:1.35;color:var(--mute)}
+.ev.l .x{left:-7px;text-align:left}.ev.r .x{left:auto;right:-7px;text-align:right}
+.ev.up .x{bottom:16px}.ev.dn .x{top:18px}
+.ev .x b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;color:var(--ink)}
+.tlaxis{position:relative;height:18px;margin-left:90px;border-top:1px solid var(--line)}
+.tlaxis span{position:absolute;top:4px;transform:translateX(-50%);font-size:10px;color:rgba(229,234,245,.6);letter-spacing:.1em}
+/* compare icons */
+.ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:13px;line-height:1;font-weight:700;margin-right:9px;vertical-align:-4px}
+.ic.y{background:rgba(160,210,235,.22);color:var(--sky)}
+.ic.n{background:rgba(229,234,245,.08);color:rgba(229,234,245,.45)}
+.ic.h{background:linear-gradient(90deg,var(--lav) 50%,rgba(var(--lr),.18) 50%);box-shadow:inset 0 0 0 1.5px var(--lav);width:16px;height:16px;margin:0 11px 0 2px}
+table.cmp td{padding:9px 12px;color:var(--ink)}
+/* hedge */
+.hedge .hleg{display:flex;gap:18px;font-size:11.5px;color:var(--mute);margin:6px 0 0 46px}
+.hedge .hleg i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle}
+.hctl{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
+.hctl label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+.hctl label b{float:right;letter-spacing:0;font-size:14px;color:var(--ink);text-transform:none}
+.hctl input{width:100%;margin-top:10px;accent-color:var(--pur);cursor:pointer}
+.hout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.hout div{border:1px solid var(--line);padding:12px 14px;background:rgba(26,36,31,.42)}
+.hout .tot{grid-column:1/-1;border-color:var(--pur);background:rgba(var(--pr),.3)}
+.hout small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.hout b{font-family:var(--serif);font-weight:500;font-size:28px;color:var(--ink)}
+.hout .tot b{font-size:38px}
+/* steps & quiz */
+ol.steps{padding-left:20px}
+ol.steps li{font-size:14px;line-height:1.5;color:var(--mute);margin-bottom:6px}
+.card ul li{margin-bottom:4px}
+.quiz{grid-template-columns:1fr;gap:12px}
+.q h3{font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{font:inherit;font-size:13px;padding:7px 14px;border-radius:40px;border:1px solid var(--line);background:rgba(229,234,245,.06);color:var(--ink);cursor:pointer;transition:.25s}
+.opt:hover{border-color:var(--lav)}
+.q.done .opt{cursor:default}
+.q.done .opt.ok{background:rgba(160,210,235,.28);border-color:var(--gold)}
+.q.done .opt.bad{background:rgba(var(--pr),.35);border-color:var(--pur);text-decoration:line-through}
+.ans{max-height:0;overflow:hidden;opacity:0;font-size:13px;color:var(--gold)!important;transition:.4s}
+.q.done .ans{max-height:60px;opacity:1;margin-top:10px}
+@media (max-width:900px){.nums{grid-template-columns:1fr}.hctl{grid-template-columns:1fr}.tl{padding:0}}
+
+/* ==== Улс тус бүрийн өнгө ==== */
+.slide.ch1{--lav:#7FE3D0;--pur:#1BA08A;--pr:200,69,45;--lr:127,227,208;--line:rgba(127,227,208,.28)}
+.slide.ch2{--lav:#B8F7D4;--pur:#2BB673;--pr:43,182,115;--lr:184,247,212;--line:rgba(184,247,212,.28)}
+.slide.ch1 .shade,.slide.ch1.panel .shade{background:linear-gradient(90deg,rgba(8,11,10,.95) 0%,rgba(10,48,40,.82) 55%,rgba(24,60,52,.62) 100%)}
+.slide.ch2 .shade,.slide.ch2.panel .shade{background:linear-gradient(90deg,rgba(8,11,10,.95) 0%,rgba(8,36,24,.84) 55%,rgba(26,62,46,.62) 100%)}
+.slide.ch1.hero .shade,.slide.ch2.hero .shade{background:linear-gradient(to top,rgba(8,11,10,.94) 0%,rgba(8,11,10,.35) 45%,rgba(8,11,10,.55) 100%)}
+.slide.ch2.hero .shade{background:linear-gradient(to top,rgba(5,16,11,.97) 0%,rgba(5,16,11,.86) 34%,rgba(5,16,11,.3) 62%,rgba(5,16,11,.55) 100%)}
+.slide.ch2 .bg{filter:saturate(.9) brightness(.95)}
+table.cmp th:nth-child(2){color:#7FE3D0;border-bottom:2px solid #1BA08A}
+table.cmp th:nth-child(3){color:#a0d2eb;border-bottom:2px solid #4F8FC0}
+.tlrow:nth-of-type(1) .tln{color:#7FE3D0}.tlrow:nth-of-type(2) .tln{color:#a0d2eb}
+
+/* ==== v7: проекторт зориулж үсэг томруулсан ==== */
+.eyebrow{font-size:12.5px}
+.panel .lead{font-size:clamp(15px,1.15vw,20px)}
+.hero .desc{font-size:15px;max-width:390px}
+.card{padding:22px 22px 20px}
+.card h3{font-size:clamp(21px,1.6vw,28px)}
+.card .k{font-size:12px}
+.card p,.card li{font-size:clamp(15px,1.12vw,19px)}
+.chips span{font-size:clamp(14px,1vw,17px);padding:7px 14px}
+.note{font-size:13px}
+.bar{font-size:14px;grid-template-columns:128px 1fr 80px}
+table{font-size:clamp(14px,1.05vw,18px)}
+td:first-child{font-size:12.5px}
+.src{font-size:clamp(13.5px,.98vw,16.5px)}
+.quote{font-size:clamp(19px,1.45vw,25px)}
+.num p{font-size:17px}
+.ev .x{font-size:13px}
+.chart .cv{font-size:14.5px}.chart .cl{font-size:12.5px}
+ol.steps li{font-size:clamp(17px,1.3vw,22px);margin-bottom:12px}
+.card ul li{margin-bottom:10px}
+.q h3{font-size:clamp(18px,1.35vw,23px)}
+.opt{font-size:15px;padding:8px 16px}
+.ans{font-size:15px}.q.done .ans{max-height:90px}
+
+@media (max-height:800px){.donut{max-width:150px}}
+.credit{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);width:max-content}
+.cr-by{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg)}
+.cr-mn{writing-mode:vertical-lr;font-family:"Mongolian Baiti","Noto Sans Mongolian","Mongolian White",serif;font-size:32px;line-height:1.4;white-space:nowrap;color:var(--gold);text-shadow:0 0 18px rgba(158,245,196,.35)}
+</style>
+<style>
+/* ==== CCTV нэмэлт ==== */
+.tw{overflow-x:auto}
+table.mx td{text-align:center}table.mx td:first-child{text-align:left}table.mx th{font-size:clamp(14px,1.1vw,17px);text-align:center}table.mx th:first-child{text-align:left}
+table.sys td{font-size:clamp(13px,.95vw,16px)}table.sys th{font-size:clamp(14px,1.1vw,17px);white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:8px}
+.card .pr{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink);font-size:clamp(14px,1vw,17px)}
+.card .env{font-size:13px;color:var(--lav);margin-top:6px}
+.flow2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.flow2 div{border:1px solid var(--line);background:rgba(26,36,31,.42);padding:14px;font-size:clamp(14px,1.05vw,18px);color:var(--mute);position:relative}
+.flow2.ai div{border-color:var(--lav);color:var(--ink);background:rgba(var(--pr),.22)}
+.flow2.ai div:last-child{background:var(--gold);color:#080b0a;font-weight:600}
+.flow2 div:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--lav)}
+.slide.dense .shade{background:linear-gradient(90deg,rgba(8,11,10,.97),rgba(8,11,10,.92))!important}
+.fl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);margin-bottom:8px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g5 .card,.g4 .card{padding:18px}.g5 .card h3{font-size:clamp(18px,1.4vw,24px)}.g5 .card li,.g4 .card li{font-size:clamp(13.5px,1vw,16px)}
+table.sys .tr{color:var(--gold);font-size:.92em}table.sys .dt{font-size:.85em;color:var(--mute)}table.sys a{color:var(--lav)}
+table.sc tr.win td{color:var(--ink)}table.sc tr.win td:first-child{color:var(--gold)}table.sc th small{color:var(--mute);font-family:var(--sans);font-size:12px}
+.calc label{display:flex;justify-content:space-between;font-size:16px;color:var(--mute)}.calc label b{color:var(--gold);font-size:22px}
+.calc input{width:100%;accent-color:#3EE08F;height:44px}
+.calc .bar{grid-template-columns:150px 1fr 120px}.calc .bar b small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.calc .bar i{transition:width .5s ease}
+table.mx td,table.mx th{padding:5px 10px}table.sc td{padding:6px 10px}
+.calc .bar{align-items:center;min-height:34px}
+@media (max-width:900px){.g5,.g4{grid-template-columns:1fr 1fr}.calc .bar{grid-template-columns:100px 1fr 90px}}
+.credit.deco{position:relative;gap:20px;margin-top:22px;padding:26px 40px;border:1px solid rgba(62,224,143,.4);border-top:0;background:radial-gradient(ellipse at 55% 50%,rgba(62,224,143,.16),rgba(8,11,10,0) 72%)}
+.credit.deco::before,.credit.deco::after{content:"";position:absolute;top:10px;bottom:10px;width:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M2 15V2H14V11H6V6H10' fill='none' stroke='%233EE08F' stroke-width='1.6'/%3E%3C/svg%3E") repeat-y;opacity:.85}
+.credit.deco::before{left:10px}.credit.deco::after{right:10px}
+.credit.deco .cr-mn{display:block;height:auto;white-space:normal;font-family:"Mongolian Baiti","Noto Sans Mongolian",serif;font-size:clamp(28px,2.6vw,38px);line-height:1.5;color:#3EE08F;text-shadow:0 0 22px rgba(62,224,143,.55)}
+.credit.deco .cr-by{color:#9EF5C4}
+.slide.ch4 .src{columns:1;font-size:13px;line-height:1.45}.slide.ch4 .src li{margin-bottom:5px}
+.credit.deco{max-width:100%}
+.blank{display:inline-block;min-width:12em;border-bottom:1px solid var(--mute)}
+@media (max-width:900px){.flow2{grid-template-columns:1fr 1fr}.flow2 div::after{display:none}.nums{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="count" id="count"></div>
+<div class="top" id="top">AI-тай<br>видео хяналт</div>
+<div class="next" id="next"><div class="im" id="nextim"></div><small id="nextlbl">Дараах</small></div>
+<div class="stage" id="stage"></div>
+<div class="chapters" id="chapters"></div>
+<div class="notes" id="notes"><div class="h"><span>Илтгэгчийн тэмдэглэл</span><span id="timer">00:00</span></div><div id="notetext"></div></div>
+<div class="help">← → · N тэмдэглэл · F бүтэн дэлгэц</div>
+
+<script>
+/* ==== Багийн мэдээллээ энд засна ==== */
+const TEAM = "<b>Багийн гишүүд</b><br>Д.Энэрэл · Н.Мөнх-Оргил · С.Энхбилэг";
+const TEACHER = "Багш: М.Анхбаяр";
+
+/* ==== CCTV сэдэвт арын зургууд (кодоор зурсан, интернэт шаардахгүй) ==== */
+const ART = (()=>{
+  const enc = s => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s).replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29");
+  let seed = 11; const rnd = ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+  const SANS = "Segoe UI,Arial,sans-serif";
+  const W=1600,H=1000;
+  const defs = `<defs>
+    <radialGradient id="bgA" cx="62%" cy="40%" r="80%"><stop offset="0" stop-color="#1e3a2c"/><stop offset=".55" stop-color="#16231d"/><stop offset="1" stop-color="#050806"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1FA35C"/><stop offset="1" stop-color="#9EF5C4"/></linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EF5C4" stop-opacity=".42"/><stop offset="1" stop-color="#9EF5C4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2b21"/><stop offset="1" stop-color="#0d1611"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101914"/><stop offset="1" stop-color="#070a08"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9EF5C4" stop-opacity=".45"/><stop offset="1" stop-color="#9EF5C4" stop-opacity="0"/></radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e5eaf5" opacity=".05"/></pattern>
+  </defs>`;
+  const svg = b => enc(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${defs}${b}</svg>`);
+  const city = (base,n,col,win) => {let g="",x=-20;for(let i=0;i<n;i++){const w=90+rnd()*150,h=160+rnd()*330;g+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${col}"/>`;
+    if(win)for(let yy=base-h+24;yy<base-30;yy+=38)for(let xx=x+16;xx<x+w-24;xx+=30)if(rnd()<.45)g+=`<rect x="${xx}" y="${yy}" width="14" height="18" fill="#9EF5C4" opacity="${(.12+rnd()*.55).toFixed(2)}"/>`;x+=w+6+rnd()*20}return g};
+  const person = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#cfd5e2"><circle cx="0" cy="-150" r="22"/><path d="M-26 -120 q26-14 52 0 l10 80 h-14 l-6 -50 -6 120 h-16 l-4 -90 -4 90 h-16 l-6 -120 -6 50 h-14z"/></g>`;
+  const car = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-170 0 q4-56 60-62 l58-42 h120 l56 42 q60 6 64 62z" fill="#8fa3b8"/><path d="M-40 -100 h104 l44 36 h-190z" fill="#0d1611"/><circle cx="-100" cy="4" r="30" fill="#050806"/><circle cx="104" cy="4" r="30" fill="#050806"/><rect x="-34" y="-34" width="80" height="24" fill="#e5eaf5"/><text x="6" y="-16" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="17" fill="#080b0a">1234 УБА</text></g>`;
+  const box = (x,y,w,h,lbl,sw=5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#9EF5C4" stroke-width="${sw}"/><rect x="${x-sw/2}" y="${y-40}" width="${lbl.length*15+30}" height="40" fill="#3EE08F"/><text x="${x+12}" y="${y-12}" font-family="${SANS}" font-weight="700" font-size="24" fill="#080b0a">${lbl}</text>`;
+  const cam = (x,y,s,r=0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-8" y="-6" width="16" height="60" fill="#16231d"/><rect x="-70" y="-46" width="120" height="44" rx="8" fill="#e5eaf5"/><rect x="-70" y="-46" width="120" height="12" rx="6" fill="#b9c9c0"/><circle cx="-70" cy="-24" r="18" fill="#080b0a"/><circle cx="-70" cy="-24" r="9" fill="#9EF5C4"/><circle cx="30" cy="-32" r="4" fill="#EB5757"/></g>`;
+
+  /* 1. Камерын дэлгэц: AI хүрээ */
+  seed=11;
+  const FEED = svg(`<rect width="${W}" height="${H}" fill="url(#bgA)"/>
+    <circle cx="1240" cy="190" r="260" fill="url(#glow)"/><circle cx="1240" cy="190" r="56" fill="#9EF5C4" opacity=".85"/>
+    ${city(640,14,"#13201a",1)}
+    <rect y="640" width="${W}" height="${H-640}" fill="url(#road)"/>
+    <path d="M0 800 L1600 760" stroke="#2f5a43" stroke-width="6" stroke-dasharray="70 50"/>
+    ${person(470,860,1.25)}${box(410,640,150,240,"хүн 0.94")}
+    ${car(1050,880,1.35)}${box(805,700,500,200,"машин 0.91")}
+    <rect x="1004" y="823" width="118" height="40" fill="none" stroke="#e5eaf5" stroke-width="3"/>
+    <rect width="${W}" height="${H}" fill="url(#scan)"/>
+    <g stroke="#e5eaf5" stroke-width="5" fill="none" opacity=".7"><path d="M40 110 V40 H110"/><path d="M1490 40 H1560 V110"/><path d="M40 890 V960 H110"/><path d="M1490 960 H1560 V890"/></g>
+    <circle cx="90" cy="88" r="14" fill="#EB5757"/><text x="118" y="98" font-family="${SANS}" font-weight="700" font-size="30" fill="#e5eaf5">REC · CAM 03</text>
+    <text x="1510" y="98" text-anchor="end" font-family="${SANS}" font-size="28" fill="#cfd5e2">2026-12-13 23:12:07</text>`);
+
+  /* 2. Мониторын хана */
+  seed=5;
+  let mons="";const cw=330,ch=200,gx=120,gy=90;
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=gx+c*(cw+40),y=gy+r*(ch+50),hi=(r==1&&c==2);
+    mons+=`<rect x="${x-10}" y="${y-10}" width="${cw+20}" height="${ch+20}" rx="6" fill="#070a08" stroke="#22302a" stroke-width="3"/><rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="url(#scr)"/>`;
+    const hz=y+ch*(.45+rnd()*.2);mons+=`<rect x="${x}" y="${hz}" width="${cw}" height="${y+ch-hz}" fill="#0c140f"/>`;
+    for(let k=0;k<3;k++){const bw=40+rnd()*80,bh=30+rnd()*70,bx=x+rnd()*(cw-bw);mons+=`<rect x="${bx}" y="${hz-bh}" width="${bw}" height="${bh}" fill="#1a2a22"/>`}
+    mons+=`<text x="${x+12}" y="${y+26}" font-family="${SANS}" font-size="17" fill="#cfd5e2" opacity=".75">CAM ${String(r*4+c+1).padStart(2,'0')} · 03:${String(10+Math.floor(rnd()*49))}:${String(10+Math.floor(rnd()*49))}</text>`;
+    if(hi){mons+=`<g transform="translate(${x+150} ${y+ch-14}) scale(.55)" fill="#cfd5e2"><circle cx="0" cy="-150" r="22"/><path d="M-26 -120 q26-14 52 0 l10 80 h-14 l-6 -50 -6 120 h-16 l-4 -90 -4 90 h-16 l-6 -120 -6 50 h-14z"/></g><rect x="${x+128}" y="${y+ch-110}" width="46" height="100" fill="none" stroke="#9EF5C4" stroke-width="4"/><rect x="${x-10}" y="${y-10}" width="${cw+20}" height="${ch+20}" rx="6" fill="none" stroke="#9EF5C4" stroke-width="5"/>`}
+    else if(rnd()<.35)mons+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="#050806" opacity=".55"/>`;
+  }
+  const WALL = svg(`<rect width="${W}" height="${H}" fill="url(#bgA)"/>${mons}
+    <rect y="860" width="${W}" height="140" fill="#050806"/><rect y="852" width="${W}" height="10" fill="#22302a"/>
+    <g fill="#030504"><circle cx="800" cy="800" r="62"/><path d="M660 1000 q0-140 140-150 q140 10 140 150z"/></g>
+    <circle cx="800" cy="900" r="260" fill="url(#glow)" opacity=".35"/>`);
+
+  /* 3. Нейрон сүлжээ: камер → таних → tag */
+  seed=3;
+  const L=[[0,1,2,3,4],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3]],X=[560,780,1000,1200];let net="",pts=[];
+  L.forEach((ly,i)=>{pts[i]=ly.map(j=>[X[i],500+(j-(ly.length-1)/2)*120])});
+  for(let i=0;i<L.length-1;i++)pts[i].forEach(a=>pts[i+1].forEach(b=>{net+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#9EF5C4" stroke-opacity="${(.06+rnd()*.3).toFixed(2)}" stroke-width="2"/>`}));
+  pts.flat().forEach(p=>{net+=`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="#080b0a" stroke="#9EF5C4" stroke-width="4"/><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#9EF5C4" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`});
+  pts[0].forEach(p=>{net+=`<line x1="380" y1="500" x2="${p[0]}" y2="${p[1]}" stroke="#a0d2eb" stroke-opacity=".35" stroke-width="2"/>`});
+  const tags=["хүн 0.94","машин 0.91","1234 УБА","царай: танил"];
+  pts[3].forEach((p,i)=>{net+=`<line x1="${p[0]}" y1="${p[1]}" x2="1290" y2="${p[1]}" stroke="#9EF5C4" stroke-opacity=".5" stroke-width="2"/><rect x="1290" y="${p[1]-30}" width="250" height="60" rx="30" fill="${i==0?'#3EE08F':'rgba(31,163,92,.35)'}" stroke="#9EF5C4" stroke-width="2"/><text x="1415" y="${p[1]+10}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="27" fill="${i==0?'#080b0a':'#e5eaf5'}">${tags[i]}</text>`});
+  const NET = svg(`<rect width="${W}" height="${H}" fill="url(#bgA)"/><circle cx="880" cy="500" r="520" fill="url(#glow)" opacity=".35"/>
+    <rect x="90" y="360" width="290" height="280" fill="#070a08" stroke="#22302a" stroke-width="4"/>
+    <rect x="104" y="374" width="262" height="252" fill="url(#scr)"/>${person(235,615,.85)}<rect x="196" y="455" width="80" height="165" fill="none" stroke="#9EF5C4" stroke-width="4"/>
+    ${net}`);
+
+  /* 4. Шөнийн хот, тулгуур дээрх камерууд */
+  seed=21;
+  let stars="";for(let i=0;i<110;i++)stars+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*420).toFixed(0)}" r="${(1+rnd()*2).toFixed(1)}" fill="#e5eaf5" opacity="${(.2+rnd()*.6).toFixed(2)}"/>`;
+  const CITY = svg(`<rect width="${W}" height="${H}" fill="url(#bgA)"/>${stars}
+    <circle cx="300" cy="170" r="220" fill="url(#glow)"/><circle cx="300" cy="170" r="60" fill="#9EF5C4" opacity=".9"/>
+    <g opacity=".55">${city(700,16,"#1a2a22",0)}</g>${city(760,14,"#0d1611",1)}
+    <rect y="760" width="${W}" height="240" fill="url(#road)"/>
+    <polygon points="420,330 180,1000 760,1000" fill="url(#cone)"/><rect x="412" y="330" width="16" height="670" fill="#16231d"/>${cam(420,330,1.2,-12)}
+    <polygon points="1180,280 900,1000 1500,1000" fill="url(#cone)"/><rect x="1172" y="280" width="16" height="720" fill="#16231d"/>${cam(1180,280,1.2,-8)}
+    ${person(640,950,.9)}<rect x="605" y="790" width="74" height="170" fill="none" stroke="#9EF5C4" stroke-width="4"/>
+    ${car(1150,960,.8)}<rect x="1000" y="860" width="300" height="130" fill="none" stroke="#9EF5C4" stroke-width="4"/>`);
+
+  /* 5. Сервер шүүгээ ба үнийн багана */
+  seed=9;
+  let rack="";for(let k=0;k<2;k++){const rx=170+k*330;rack+=`<rect x="${rx}" y="150" width="280" height="720" rx="10" fill="#070a08" stroke="#22302a" stroke-width="4"/>`;
+    for(let u=0;u<12;u++){const y=175+u*56;rack+=`<rect x="${rx+18}" y="${y}" width="244" height="44" rx="4" fill="#13201a"/>`;for(let l=0;l<4;l++)rack+=`<circle cx="${rx+40+l*22}" cy="${y+22}" r="5" fill="${['#9EF5C4','#6FCF97','#a0d2eb','#9EF5C4'][l]}" opacity="${(.25+rnd()*.75).toFixed(2)}"/>`;rack+=`<rect x="${rx+150}" y="${y+16}" width="96" height="12" rx="3" fill="#16231d"/>`}}
+  let bars="";[90,180,300,450,640].forEach((h,i)=>{bars+=`<rect x="${930+i*120}" y="${860-h}" width="80" height="${h}" rx="3" fill="url(#gold)" opacity="${.45+i*.13}"/>`});
+  const RACK = svg(`<rect width="${W}" height="${H}" fill="url(#bgA)"/><circle cx="1150" cy="500" r="500" fill="url(#glow)" opacity=".4"/>${rack}${bars}
+    <rect x="880" y="860" width="660" height="4" fill="#9EF5C4" opacity=".6"/><rect y="870" width="${W}" height="130" fill="#050806"/>`);
+  return {FEED,WALL,NET,CITY,RACK};
+})();
+
+const IMG = {feed:ART.FEED, wall:ART.WALL, net:ART.NET, city:ART.CITY, rack:ART.RACK};
+const CHAPTERS = [
+  {n:"I", t:"Оршил", img:IMG.feed},
+  {n:"II", t:"Харьцуулалт", img:IMG.net},
+  {n:"III", t:"Системүүд", img:IMG.city},
+  {n:"IV", t:"Үнэ ба сонголт", img:IMG.rack},
+  {n:"V", t:"Асуулт, эх сурвалж", img:IMG.wall}
+];
+
+/* ==== Өгөгдөл: 14 систем ==== */
+const RATE = 3618; /* ₮ / $ — ikon.mn, 2026.12.13 */
+const T = u => '≈' + (Math.round(u*RATE/1000)*1000).toLocaleString('en-US') + '₮';
+const D = '2026.12.13';
+const SYS=[
+{n:'Frigate',g:'os',t:'Open-source · MIT',ai:'Хүн, машин зэрэг объект · царай · улсын дугаар · текстээр хайх · sub-label tag',al:'Суурилуулсан мэдэгдэл, MQTT → Home Assistant; Telegram — Frigate Notify (гуравдагч)',env:'Өөрийн PC/сервер, Docker; Coral/GPU зөвлөнө',pr:`Үнэгүй · Frigate+ $50/жил (${T(50)}), заавал биш`,tr:'Бүрэн үнэгүй',mn:'Онлайн татна',
+ b:['GitHub-т 37.6k од, MIT','0.16-аас царай, дугаар таних','AI хурдасгагчтай бол 100+ илрүүлэлт/сек'],
+ src:[['GitHub','https://github.com/blakeblackshear/frigate'],['Frigate+ үнэ','https://frigate.video/plus'],['Semantic Search','https://docs.frigate.video/configuration/semantic_search'],['Мэдэгдлийн нэмэлтүүд','https://docs.frigate.video/integrations/third_party_extensions']]},
+{n:'Viseron',g:'os',t:'Open-source · MIT',ai:'Объект, хөдөлгөөн · царай · улсын дугаар · зураг ангилал',al:'MQTT, Home Assistant',env:'Өөрийн сервер, Docker; GPU/NPU/TPU',pr:'Үнэгүй',tr:'Бүрэн үнэгүй',mn:'Онлайн татна',
+ b:['Зөвхөн локал ажиллах NVR','Царай: CompreFace, CodeProject.AI, dlib'],
+ src:[['GitHub','https://github.com/roflcoopter/viseron'],['Албан сайт','https://viseron.netlify.app']]},
+{n:'ZoneMinder',g:'os',t:'Open-source · GPL',ai:'Үндсэндээ хөдөлгөөн; ML hook-оор 80 төрлийн объект, царай, дугаар',al:'ML hook-оор push (FCM)',env:'Linux (FreeBSD) сервер',pr:'Үнэгүй',tr:'Бүрэн үнэгүй',mn:'Онлайн татна',
+ b:['2002 оноос, GitHub 5.9k од','AI тусдаа hook-оор — тохиргоо их'],
+ src:[['GitHub','https://github.com/ZoneMinder/zoneminder'],['ML hook баримт','https://zmeventnotificationng.readthedocs.io/en/latest/guides/hooks.html']]},
+{n:'Shinobi',g:'os',t:'Open-source CE + Pro',ai:'TensorFlow/YOLO объект (50+ төрөл) · царай таних plugin',al:'MQTT → Home Assistant',env:'Linux сервер; NVIDIA GPU plugin',pr:`Pro 5 камер $6/сар · 20 камер $175/жил (${T(175)})`,tr:'CE хувилбар үнэгүй',mn:'Онлайн татна',
+ b:['CE нээлттэй (GitLab), Pro лицензтэй','Detector plugin-ээр AI холбоно'],
+ src:[['Объект илрүүлэх plugin','https://docs.shinobi.video/detect/object'],['Pro 5 камер','https://forum.shinobi.video/subscribe/price_1NQaExFck0YUihlnaXB5eK9I'],['Pro 20 камер','https://forum.shinobi.video/subscribe/plan_G46hOkktVGP1I2'],['Pro 100 камер','https://forum.shinobi.video/subscribe/plan_G3LGdNwA8lSmQy']]},
+{n:'Agent DVR',g:'os',t:'Үнэгүй (хувийн) + захиалга',ai:'Built-in AI объект · OpenAI/Claude/Gemini эсвэл локал AI',al:'Push + мобайл апп, имэйл (захиалгатай)',env:'Windows, macOS, Linux, Docker, Raspberry Pi',pr:`Бизнес $7.95/сараас (${T(7.95)}), камер хязгааргүй`,tr:'Хувийн локал хэрэглээнд үнэгүй',mn:'Онлайн татна',
+ b:['Хувийн хэрэглээнд камер хязгааргүй','Port нээхгүй remote — захиалгатай'],
+ src:[['Албан сайт','https://www.ispyconnect.com/'],['Үнэ','https://www.ispyconnect.com/pricing.aspx'],['FAQ','https://www.ispyconnect.com/faq']]},
+{n:'Hikvision',g:'hw',t:'Арилжааны · төхөөрөмж',ai:'Хүн/машин ангилал (AcuSense) · царай · ANPR · хүн тоолох',al:'Мобайл төхөөрөмж рүү шууд',env:'Камер, NVR дотор (edge AI) + HikCentral',pr:`AcuSense 4MP камер $96–132 (${T(96)}–${T(132)}), гадаадын жижиглэн`,tr:'HikCentral Lite 16 суваг үнэгүй; 30 хоногийн туршилт',mn:'Тийм — албан жагсаалтад Монгол бий',
+ b:['AcuSense: хуурамч alert бууруулна','DeepinView: царай, ANPR, хүн тоолох нэг камерт','Монгол дилерийн үнэ нийтлэгдээгүй'],
+ src:[['AcuSense','https://www.hikvision.com/us-en/core-technologies/ai-analytics/acusense/'],['AI бүтээгдэхүүн','https://www.hikvision.com/digital-showroom/product-lineups---ai-products'],['HikCentral Lite брошюр','https://www.hikvision.com/content/dam/hikvision/usa/marketing/materials/brochures/hcl-brochure.pdf'],['HikCentral Lite туршилт','https://www.hikvision.com/us-en/products/software/HikCentral-Professional-series/hikcentral-lite'],['Холбоо барих (Монгол)','https://www.hikvision.com/africa/about-us/contact-us/'],['Камерын үнэ (гуравдагч)','https://www.router-switch.com/ds-2cd2043g2-i.html'],['Камерын үнэ (гуравдагч)','https://www.surveillance-video.com/camera-ds-2cd2043g2-iu-4mm.html']]},
+{n:'Dahua',g:'hw',t:'Арилжааны · төхөөрөмж',ai:'Хүн/машин (WizSense) · царай · ANPR · хууль бус зогсоол (WizMind)',al:'Push мэдэгдэл; blocklist, үл таних хүний alarm',env:'Камер, NVR/IVSS дотор AI чип',pr:'Төхөөрөмжөөр, дилерээс; үнэ нийтлэгдээгүй',tr:'Олдсонгүй',mn:'Тийм — УБ-ын ITS төсөл (2018)',
+ b:['WizSense: тусдаа AI чип, SMD анхдагчаар','ANPR 87+ орон; Монгол дугаарын алгоритм'],
+ src:[['WizSense','https://www.dahuasecurity.com/ea/products/keyTechnologies/922'],['WizMind','https://www.dahuasecurity.com/uk/products/key-technologies/wizmind'],['ANPR 2.0','https://www.dahuasecurity.com/sa/Products/keyTechnologies/742/32'],['Царай таних','https://www.dahuasecurity.com/au/products/keyTechnologies/742/62'],['УБ ITS төсөл','https://traffictechnologytoday.com/news/its/dahua-deploys-camera-based-its-network-in-mongolias-capital-city.html']]},
+{n:'Synology',g:'hw',t:'Арилжааны · NAS програм',ai:'Хүн, машин · халдлага · царай таних · Deep Video Analytics',al:'Шуурхай мэдэгдэл, DS cam апп',env:'Synology NAS/NVR',pr:'Нэмэлт лиценз нэг удаа, дилерээс',tr:'NAS-д 2, NVR-д 4 лиценз үнэгүй, хугацаагүй',mn:'Тийм — VERTEXMON LLC',
+ b:['20,000 IP камер, ONVIF','Нэмэлт лиценз 1/4/8-ын багцаар'],
+ src:[['Лицензийн журам','https://www.synology.com/en-us/store/DEVICE%20LICENSE%20(X%201)'],['Surveillance Station','https://www.synology.com/en-us/dsm/7.3/software_spec/surveillance_station'],['Монгол дахь борлуулагч','https://www.synology.com/wheretobuy/Mongolia']]},
+{n:'Milestone',g:'hw',t:'Арилжааны · VMS',ai:'Хөдөлгөөнөөр хайх; AI нь түнш plugin-ээр (хүн, машин, дугаар)',al:'Smart Client, Mobile апп',env:'Windows сервер/PC',pr:'Express+ 48 камер хүртэл, үнэ дилерээс',tr:'Үнэгүй Essential+ (8 камер) 2025 R2-оос зогссон',mn:'Олдсонгүй',
+ b:['Нээлттэй платформ, 6,000+ төхөөрөмж','AI: visionplatform.ai зэрэг түншээр'],
+ src:[['Бүтээгдэхүүний жагсаалт','https://www.milestonesys.com/video-technology/platform/product-index/'],['Essential+ лиценз','https://doc.milestonesys.com/2025R1/en-US/standard_features/sf_mc_gsg/sysarch_aboutlicenses.htm'],['AI түнш','https://milestonesys.com/technology-partner-finder/visionplatform.ai-b.v/visionplatform.ai-ai-video-analytics-platform']]},
+{n:'Verkada',g:'cl',t:'Cloud · hybrid',ai:'Хүн, машин · царай · дугаар · зураг ба текстээр хайх',al:'Тохируулдаг alert (Command)',env:'Verkada камер + cloud; интернэт заавал',pr:`Лиценз $199/жил (албан PDF), 2026: $249 (${T(249)}) · камер жишээ нь $999`,tr:'Demo хүсэлтээр',mn:'Албан борлуулагч олдсонгүй',
+ b:['Хувцасны өнгө, машины маркаар хайх','Камер бүрт лиценз заавал'],
+ src:[['Үнийн хуудас','https://www.verkada.com/pricing'],['Албан үнийн PDF','https://docs.verkada.com/docs/pricing-overview-fr.pdf'],['AI хайлт','https://www.verkada.com/l/amer-demo-facebook-tco-fy27q3/'],['2026 лиценз (гуравдагч)','https://getsafeandsound.com/blog/verkada-cameras-price/']]},
+{n:'Eagle Eye',g:'cl',t:'Cloud VMS',ai:'Smart Video Search · халдлага, тэнэмэл · LPR · хүн/машин',al:'Хязгааргүй alert, веб ба мобайл',env:'Cloud + газар дээр Bridge/CMVR',pr:'Албан үнэ нийтлэгдээгүй; камер тус бүр/сар (≈$5-аас, 2014)',tr:'Олдсонгүй',mn:'Олдсонгүй',
+ b:['Камерын брэнд үл хамаарна','Үнэ нягтрал, хадгалах хугацаагаар'],
+ src:[['Захиалгын журам','https://www.een.com/product/cloud-vms-subscriptions/'],['Хувилбарууд','https://www.brivo.com/products/video-surveillance/video-management-system/editions'],['$5/камер (гуравдагч, 2014)','https://ipvm.com/reports/cloud-vms-for-$5-per-camera-per-month']]},
+{n:'Ivideon',g:'cl',t:'Cloud · VSaaS',ai:'Царай (хүйс, нас) · хүн тоолох · дараалал · ANPR',al:'Хөдөлгөөн, дуу, төлөвийн мэдэгдэл',env:'Cloud; ихэнх IP камер',pr:`$4–36/камер/сар · 7 хоног $11.5 (${T(11.5)})`,tr:'Faces 14 хоног туршилт (2019)',mn:'Онлайнаар; түнш олдсонгүй',
+ b:['Нэг бүртгэлд 50 хүртэл камер','Царай, хүн тоолох модультай'],
+ src:[['Тарифын төрөл','https://www.ivideon.com/help/start/select-plan/choosing-the-plan/'],['Үнийн жишээ','https://get.ivideon.com/vr-global'],['Царай таних','https://ivideon.com/face-recognition/'],['ANPR','https://iVideon.com/anpr/'],['Faces туршилт','https://ivideon.com/blog/ivideon-out-in-the-world/']]},
+{n:'EZVIZ',g:'cl',t:'Хэрэглэгчийн · cloud',ai:'Хүний дүрс илрүүлэх (AI чип эсвэл cloud)',al:'EZVIZ апп руу мэдэгдэл',env:'EZVIZ Wi-Fi камер + апп',pr:'CloudPlay 7 хоног €7.49/сар (FR); 1 камерт',tr:'Камер бүрт 30 хоног CloudPlay үнэгүй',mn:'Шалгаж чадсангүй',
+ b:['Hikvision-ий гэрийн брэнд','Үнэ улсаас хамаарна — апп дээр'],
+ src:[['CloudPlay (FR)','https://www.ezviz.com/fr/cloudplay'],['CloudPlay FAQ','https://www.ezviz.com/in/en/page/cloudplay'],['AI технологи','https://m-support.ezviz.com/product/H6/47949']]},
+{n:'Imou',g:'cl',t:'Хэрэглэгчийн · cloud',ai:'Хүн, машин, тэжээвэр амьтан, илгээмж илрүүлэх (Imou Protect)',al:'Imou Life апп руу бодит цагт',env:'Imou Wi-Fi камер + апп',pr:'Protect Basic €2.89/сар',tr:'30 хоног cloud үнэгүй',mn:'Шалгаж чадсангүй',
+ b:['Dahua-гийн гэрийн брэнд','Cloud AI хуурамч alert бууруулна'],
+ src:[['Imou Protect','https://store.imoulife.com/en/products/imou-protect-service-license-key'],['Imou дэлгүүр','https://store.imou.com/en-uk']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const by=n=>SYS.find(x=>x.n==n);
+const TBL=g=>`<div class="tw"><table class="sys"><thead><tr><th>Систем</th><th>Төрөл</th><th>AI боломж</th><th>Alert</th><th>Суулгах орчин</th><th>Үнэ · үнэгүй/trial</th><th>Монголд</th><th>Эх сурвалж</th></tr></thead><tbody>${SYS.filter(x=>x.g==g).map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.t)}</td><td>${esc(x.ai)}</td><td>${esc(x.al)}</td><td>${esc(x.env)}</td><td>${esc(x.pr)}<br><span class="tr">${esc(x.tr)}</span></td><td>${esc(x.mn)}</td><td class="sl">${x.src.slice(0,2).map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('<br>')}<br><span class="dt">${D}</span></td></tr>`).join('')}</tbody></table></div>`;
+const CARDS=(names,cls)=>`<div class="grid ${cls} reveal">${names.map(by).map(x=>`<div class="card"><div class="k">${esc(x.t)}</div><h3>${esc(x.n)}</h3><ul>${x.b.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="env">${esc(x.env)}</div><div class="pr">${esc(x.pr)}</div></div>`).join('')}</div>`;
+const Y='<span class="ic y">✓</span>',N='<span class="ic n">✕</span>',P='<span class="ic h"></span>';
+const MX=[['Frigate',Y,Y,Y,Y,Y],['Viseron',Y,Y,Y,N,Y],['ZoneMinder',P,P,P,N,P],['Shinobi',P,P,N,N,Y],['Agent DVR',Y,N,N,N,P],['Hikvision',Y,Y,Y,N,Y],['Dahua',Y,Y,Y,N,Y],['Synology',Y,Y,N,N,Y],['Milestone',P,P,P,N,Y],['Verkada',Y,Y,Y,Y,Y],['Eagle Eye',Y,N,Y,P,Y],['Ivideon',P,Y,Y,N,Y],['EZVIZ',Y,N,N,N,Y],['Imou',P,N,N,N,Y]];
+const MATRIX=`<div class="tw"><table class="mx"><thead><tr><th>Систем</th><th>Хүн, машин</th><th>Царай</th><th>Улсын дугаар</th><th>Текстээр хайх</th><th>Бодит цагийн alert</th></tr></thead><tbody>${MX.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="leg"><span>${Y}Үндсэн боломж</span><span>${P}Нэмэлт/plugin эсвэл захиалгаар</span><span>${N}Албан эх сурвалжид олдсонгүй</span></div>`;
+
+/* ==== Үнийн тооцоолуур: камерын тоо → жилийн програмын зардал ($) ==== */
+const CALC=[
+ ['Frigate',n=>0],['Viseron',n=>0],['ZoneMinder',n=>0],['Agent DVR · хувийн',n=>0],
+ ['HikCentral Lite',n=>n<=16?0:null],['Synology (NAS)',n=>n<=2?0:null],
+ ['Agent DVR · бизнес',n=>7.95*12],
+ ['Shinobi Pro',n=>n<=5?70:n<=20?175:n<=100?900:null],
+ ['Eagle Eye ≈',n=>5*12*n],['Ivideon · 7 хоног',n=>11.5*12*n],['Verkada',n=>249*n]
+];
+const CALCUI=`<div class="calc"><label for="cn">Камерын тоо <b id="cnv">8</b></label><input id="cn" type="range" min="1" max="32" step="1" value="8"><div class="bars" id="cb"></div>
+<p class="note">Ханш $1 ≈ ${RATE.toLocaleString('en-US')}₮ (ikon.mn, ${D}). Зөвхөн програм/үйлчилгээ; камер, компьютер ороогүй. «Дилерээс» — үнэгүй хязгаараас давсан, үнэ нийтлэгдээгүй. Eagle Eye 2014 оны ≈$5/камер/сар, Verkada 2026 оны $249/камер/жил (гуравдагч).</p></div>`;
+function initCalc(){
+  const cn=document.getElementById('cn'),cb=document.getElementById('cb'),cv=document.getElementById('cnv');if(!cn)return;
+  const draw=()=>{const n=+cn.value;cv.textContent=n;const r=CALC.map(c=>[c[0],c[1](n)]);const mx=Math.max(1,...r.map(x=>x[1]||0));
+    cb.innerHTML=r.map(x=>`<div class="bar"><span>${esc(x[0])}</span><i data-w="${x[1]==null?0:Math.max(.6,x[1]/mx*100)}" style="width:${x[1]==null?0:Math.max(.6,x[1]/mx*100)}%"></i><b>${x[1]==null?'дилерээс':'$'+Math.round(x[1]).toLocaleString('en-US')+'<small>'+(x[1]?T(x[1]):'0₮')+'</small>'}</b></div>`).join('')};
+  cn.oninput=draw;draw();
+}
+
+/* ==== Сонголтын оноо: жинтэй шалгуур (багийн үнэлгээ, 1–5) ==== */
+const CR=[['Үнэгүй ажиллах',.30],['AI боломж',.25],['Суулгахад хялбар',.20],['Энгийн PC-д ажиллах',.15],['Баримт бичиг, community',.10]];
+const SC=[['Frigate',5,5,3,4,5],['Agent DVR',4,3,5,5,4],['Viseron',5,4,3,4,2],['Shinobi CE',5,3,3,4,3],['ZoneMinder',5,2,2,4,4],['Synology',3,4,4,1,4],['HikCentral Lite',3,4,3,2,3]]
+ .map(r=>[...r,r.slice(1).reduce((a,v,i)=>a+v*CR[i][1],0)]).sort((a,b)=>b[6]-a[6]);
+const SCORE=`<div class="tw"><table class="mx sc"><thead><tr><th>Систем</th>${CR.map(c=>`<th>${c[0]}<br><small>${c[1]*100}%</small></th>`).join('')}<th>Нийт</th></tr></thead><tbody>${SC.map((r,i)=>`<tr class="${i<2?'win':''}"><td>${r[0]}</td>${r.slice(1,6).map(v=>`<td>${v}</td>`).join('')}<td><b>${r[6].toFixed(2)}</b></td></tr>`).join('')}</tbody></table></div>
+<p class="note">Зөвхөн үнэгүй ажиллуулж болох 7 системийг харьцуулав. Оноо нь дээрх эх сурвалжид тулгуурласан багийн үнэлгээ.</p>`;
+
+const SRC=`<ul class="src reveal">${SYS.map(x=>x.src.map(s=>`<li><b style="color:var(--gold)">${esc(x.n)}</b> — ${esc(s[0])}: <a href="${esc(s[1])}">${esc(s[1])}</a></li>`).join('')).join('')}
+<li><b style="color:var(--gold)">Ерөнхий</b> — Улаанбаатарын теле камер: <a href="https://ikon.mn/n/3lgk">https://ikon.mn/n/3lgk</a></li>
+<li><b style="color:var(--gold)">Ерөнхий</b> — Ухаалаг камер ба гар тооллого: <a href="https://ikon.mn/n/3l33">https://ikon.mn/n/3l33</a></li>
+<li><b style="color:var(--gold)">Ерөнхий</b> — Валютын ханш: <a href="https://ikon.mn/xrates/CAD">https://ikon.mn/xrates/CAD</a></li></ul>`;
+
+const S = [
+/* 0 — Нүүр */
+{ch:0, type:"hero framed", img:IMG.feed, pos:"50% 50%",
+ html:`<div class="reveal"><div class="eyebrow">Бие даалтын ажил · Судалгаа · 14 систем</div>
+ <h1>AI-тай видео хяналт</h1><div class="sub">Open-source ба арилжааны системүүдийн харьцуулалт</div></div>
+ <div class="desc reveal"><p>${TEAM}<br>${TEACHER}<br>2026 · Мэдээллийг ${D}-нд шалгав</p></div>`,
+ notes:"Сайн байцгаана уу. Манай сэдэв: хиймэл оюун ухаантай видео хяналтын системүүд. Зах зээлд байгаа болон open-source 14 системийг судалж, боломж, үнийг нь харьцуулж, Problem set 09-д ажиллуулах 2 системээ сонголоо."},
+
+/* 1 — Асуудал */
+{ch:0, type:"panel wide", img:IMG.wall, pos:"50% 40%",
+ html:`<div class="reveal"><div class="eyebrow">I — Асуудал</div><h2>Гараар үзэхэд хэтэрхий их бичлэг</h2></div>
+ <div class="nums reveal">
+  <div class="num"><b>6,377</b><p>Улаанбаатарт гэмт хэргээс сэргийлэх зорилгоор ажилладаг теле камер (ЦЕГ, ikon.mn).</p></div>
+  <div class="num"><b>240<small> цаг</small></b><p>10 камертай жижиг дэлгүүр хоногт үүсгэх бичлэг. Хүн бүгдийг нь үзэх боломжгүй.</p></div>
+  <div class="num"><b>44</b><p>AI-гүй үед Замын хөдөлгөөний төв бичлэгийг нь гараар шүүж, тооллогоо жилд нэг л удаа хийдэг байсан камер (ikon.mn).</p></div>
+ </div>`,
+ notes:"Асуудлыг гурван тоогоор харуулна. Нийслэлд 6,377 теле камер ажилладаг, 4,113 нь нэгдсэн төвд холбогдсон. Өмнө нь цагдаа ААН-үүдийн камерын бичлэгийг гараар шүүдэг, машины дугаар таних маш хүндрэлтэй байсан. Нэг камер өдөрт 24 цагийн бичлэг үүсгэдэг тул 10 камертай дэлгүүр хоногт 240 цагийн бичлэгтэй болно. Ухаалаг камераас өмнө Замын хөдөлгөөний удирдлагын төв 44 камерын бичлэг шүүж, тооллогыг гар аргаар жилд нэг удаа хийдэг байжээ."},
+
+/* 2 — Ялгаа */
+{ch:0, type:"panel wide", img:IMG.net, pos:"50% 50%",
+ html:`<div class="reveal"><div class="eyebrow">I — CCTV ба AI систем</div><h2>Ялгаа нь бичлэгийг хэн үздэгт</h2>
+ <p class="lead">Энгийн CCTV хүний нүдэнд найддаг. AI систем кадр бүрийг загвараар шалгаж, үр дүнг tag болгон хадгална.</p></div>
+ <div class="reveal">
+  <div class="fl">Энгийн CCTV</div>
+  <div class="flow2"><div>Камер бичнэ</div><div>Диск/DVR-д хадгална</div><div>Хүн олон цаг гараар үзнэ</div><div>Хэрэг болсны дараа олно — эсвэл олохгүй</div></div>
+  <div class="fl" style="color:var(--gold)">AI-тай систем</div>
+  <div class="flow2 ai"><div>Камер бичнэ</div><div>Загвар хүн, машин, царай, дугаар таньна</div><div>Бодит цагт alert: апп, имэйл, Telegram</div><div>«Улаан машин» гэж бичээд секундэд олно</div></div>
+ </div>
+ <div class="grid g3 reveal">
+  <div class="card"><div class="k">Edge</div><h3>Камер, NVR дотор</h3><p>AI чип төхөөрөмжид — Hikvision, Dahua</p></div>
+  <div class="card"><div class="k">Өөрийн сервер</div><h3>PC эсвэл сервер</h3><p>Open-source — Frigate, Viseron</p></div>
+  <div class="card"><div class="k">Cloud</div><h3>Үйлчилгээ үзүүлэгч</h3><p>Сар бүр төлнө — Verkada, Ivideon, Imou</p></div>
+ </div>`,
+ notes:"Энгийн системд бүх ажлыг хүн хийнэ. AI системд загвар кадр бүрээс хүн, машин, царай, улсын дугаарыг таниад tag болгож хадгалдаг тул бодит цагт мэдэгдэл илгээж, бичлэгээс текстээр хайх боломжтой. AI хаана ажиллахаас хамаарч гурван төрөл: камер дотроо, өөрийн сервер дээр, эсвэл cloud-д."},
+
+/* 3 — AI матриц */
+{ch:1, type:"panel wide dense", img:IMG.net, pos:"60% 50%",
+ html:`<div class="reveal"><div class="eyebrow">II — Харьцуулах хүснэгт</div><h2>AI боломжийн матриц · 14 систем</h2></div>
+ <div class="reveal">${MATRIX}</div>`,
+ notes:"14 системийн AI боломжийг таван шалгуураар харьцуулав. Frigate ба Verkada таван боломжийг бүгдийг агуулна: нэг нь үнэгүй open-source, нөгөө нь хамгийн үнэтэй cloud. Хагас дугуй нь plugin, нэмэлт hook эсвэл захиалгаар нэмэгддэгийг харуулна. Загалмай нь боломжгүй гэсэн үг биш, албан эх сурвалжаас баталгаажуулж чадаагүй гэсэн үг."},
+
+/* 4–6 — Хүснэгтүүд */
+{ch:1, type:"panel wide dense", img:IMG.net, pos:"40% 50%",
+ html:`<div class="reveal"><div class="eyebrow">II — Харьцуулах хүснэгт · 1/3</div><h2>Open-source ба үнэгүй</h2></div>
+ <div class="reveal">${TBL('os')}<p class="note">Frigate, Viseron, ZoneMinder нь GitHub repository-тэй. Shinobi CE GitLab-т байршдаг.</p></div>`,
+ notes:"Таван open-source болон үнэгүй систем. Гурав нь GitHub дээр нээлттэй кодтой. Бүгд өөрийн компьютер дээр ажилладаг тул бичлэг гадагш гардаггүй. Монголд худалдагч хэрэггүй, онлайнаар татна."},
+{ch:1, type:"panel wide dense", img:IMG.net, pos:"55% 50%",
+ html:`<div class="reveal"><div class="eyebrow">II — Харьцуулах хүснэгт · 2/3</div><h2>Төхөөрөмж ба VMS</h2></div>
+ <div class="reveal">${TBL('hw')}<p class="note">Hikvision, Dahua үнээ нийтэлдэггүй. Hikvision камерын үнэ нь АНУ-ын жижиглэн худалдааных — Монголын дилерээс үнийн санал авах хэрэгтэй.</p></div>`,
+ notes:"Тоног төхөөрөмжид суурилсан дөрвөн арилжааны систем. Hikvision, Dahua, Synology Монголд албан ёсоор байгаа: Synology-ийн борлуулагч VERTEXMON LLC, Dahua 2018 онд Улаанбаатарын замын хөдөлгөөнд Монгол дугаар таних алгоритм хамтран хийсэн. Milestone-ийн үнэгүй Essential+ хувилбар 2025 R2-оос зогссоныг анхаарах."},
+{ch:1, type:"panel wide dense", img:IMG.net, pos:"70% 50%",
+ html:`<div class="reveal"><div class="eyebrow">II — Харьцуулах хүснэгт · 3/3</div><h2>Cloud ба гэрийн камер</h2></div>
+ <div class="reveal">${TBL('cl')}<p class="note">EZVIZ, Imou-ийн үнэ Европын сайтынх (€) — улсаас хамаарч өөр байж болно.</p></div>`,
+ notes:"Cloud систем таван. Verkada-гийн албан үнийн PDF-д камерын лиценз жилд 199 доллар гэсэн ч 2026 оны мэдээгээр 249 доллар болсон. Eagle Eye албан үнээ нийтэлдэггүй. EZVIZ нь Hikvision-ий, Imou нь Dahua-гийн гэрийн брэнд — хоёулаа 30 хоногийн үнэгүй cloud-той."},
+
+/* 7–9 — Товч */
+{ch:2, type:"panel wide", img:IMG.city, pos:"30% 50%",
+ html:`<div class="reveal"><div class="eyebrow">III — Систем бүрийн товч</div><h2>Open-source: AI-г өөрийн сервер дээр</h2></div>
+ ${CARDS(['Frigate','Viseron','ZoneMinder','Shinobi','Agent DVR'],'g5')}`,
+ notes:"Frigate хамгийн алдартай open-source NVR. Viseron ижил төстэй жижиг төсөл. ZoneMinder хамгийн ахмад, AI-г тусдаа hook-оор нэмнэ. Shinobi-ийн CE хувилбар нээлттэй, Pro нь лицензтэй. Agent DVR хувийн хэрэглээнд үнэгүй, бизнест захиалгатай."},
+{ch:2, type:"panel wide", img:IMG.city, pos:"55% 50%",
+ html:`<div class="reveal"><div class="eyebrow">III — Систем бүрийн товч</div><h2>Төхөөрөмжид шингэсэн AI ба VMS</h2></div>
+ ${CARDS(['Hikvision','Dahua','Synology','Milestone'],'g4')}`,
+ notes:"Hikvision AcuSense хүн, машиныг ангилж хуурамч alert бууруулна. Dahua WizSense тусдаа AI чиптэй. Synology NAS-д 2 үнэгүй лиценз өгнө. Milestone нээлттэй платформ, AI-г түншийн plugin-ээр нэмдэг."},
+{ch:2, type:"panel wide", img:IMG.city, pos:"70% 60%",
+ html:`<div class="reveal"><div class="eyebrow">III — Систем бүрийн товч</div><h2>Cloud ба гэрийн камер</h2></div>
+ ${CARDS(['Verkada','Eagle Eye','Ivideon','EZVIZ','Imou'],'g5')}`,
+ notes:"Verkada хувцасны өнгө, машины маркаар хайдаг ч камер бүрт лиценз заавал. Eagle Eye камерын брэнд үл хамаарна. Ivideon царай, хүн тоолох модультай. EZVIZ, Imou гэрийн хэрэглээнд хямд, апп-аар удирдана."},
+
+/* 10 — Тооцоолуур */
+{ch:3, type:"panel dense", img:IMG.rack, pos:"60% 50%",
+ html:`<div class="reveal"><div class="eyebrow">IV — Үнийн харьцуулалт</div><h2>Камерын тоогоор жилийн зардал</h2>
+ <p class="lead">Гулсуулагчийг хөдөлгөөд 1–32 камерын програмын жилийн зардлыг $ ба ₮-өөр харна.</p>
+ <div class="quote">8 камерт: open-source $0 — Verkada ≈$2,000 (${T(1992)}), камерын үнэ тусдаа.</div></div>
+ <div class="reveal">${CALCUI}</div>`,
+ notes:"Камерын тоог гулсуулагчаар өөрчилж үзүүлнэ. Open-source системүүд ямар ч тооны камерт үнэгүй. HikCentral Lite 16 камер хүртэл, Synology NAS 2 камер хүртэл үнэгүй, түүнээс дээш дилерээс. Agent DVR-ийн бизнес захиалга камерын тооноос үл хамаарч сард 7.95 доллар. Cloud системүүд камер бүрт төлдөг тул камер нэмэгдэх тусам хамгийн хурдан өснө. Ханшийг ikon.mn-ээс 2026.12.13-нд авсан."},
+
+/* 11 — Хэнд юу */
+{ch:3, type:"panel", img:IMG.city, pos:"50% 50%",
+ html:`<div class="reveal"><div class="eyebrow">IV — Хэрэгцээгээр сонгох</div><h2>Хэнд юу тохирох вэ</h2>
+ <p class="lead">Нэг шилдэг систем гэж байхгүй — хэмжээ, төсөв, техникийн чадвараас хамаарна.</p></div>
+ <div class="grid g2 reveal">
+  <div class="card"><div class="k">Гэр · 1–3 камер</div><h3>EZVIZ, Imou эсвэл Agent DVR</h3><p>Апп-аар тохируулна, 30 хоногийн үнэгүй cloud. Компьютер байвал Agent DVR үнэгүй.</p></div>
+  <div class="card"><div class="k">Жижиг дэлгүүр, оффис · 4–16</div><h3>Hikvision / Dahua AI NVR</h3><p>Сарын төлбөргүй, HikCentral Lite 16 суваг үнэгүй, Монголд дилертэй.</p></div>
+  <div class="card"><div class="k">IT чадвартай баг, лаб</div><h3>Frigate</h3><p>Үнэгүй, бүх AI боломжтой, бичлэг гадагш гарахгүй.</p></div>
+  <div class="card"><div class="k">Олон салбартай компани</div><h3>Verkada, Eagle Eye, Milestone</h3><p>Төвлөрсөн удирдлага, AI хайлт — гэхдээ камер бүрт жил бүр төлнө.</p></div>
+  <div class="card" style="grid-column:1/-1"><div class="k">Зогсоол, хаалга</div><h3>Dahua / Hikvision ANPR камер</h3><p>Улсын дугаар таньж хаалт нээнэ; Dahua УБ-д Монгол дугаарын алгоритмтай.</p></div>
+ </div>`,
+ notes:"Судалгааны дүгнэлт: хэрэглэгчийн төрлөөр өөр систем тохирно. Гэрт хямд cloud камер, жижиг бизнест сарын төлбөргүй Hikvision эсвэл Dahua, IT чадвартай бол Frigate, том компанид cloud VMS. Зогсоол, хаалганд ANPR камер."},
+
+/* 12 — Сонголт + Demo */
+{ch:3, type:"panel wide dense", img:IMG.rack, pos:"40% 50%",
+ html:`<div class="reveal"><div class="eyebrow">IV — Demo хийх 2 систем · Problem set 09</div><h2>Frigate ба Agent DVR</h2></div>
+ <div class="reveal">${SCORE}</div>
+ <div class="grid g2 reveal">
+  <div class="card"><div class="k">1-р байр · AI-ийн боломжоор хамгийн бүрэн</div><h3>Frigate</h3><p>Demo: Docker Compose → камер → zone → Explore</p></div>
+  <div class="card"><div class="k">2-р байр · суулгахад хамгийн хялбар</div><h3>Agent DVR</h3><p>Demo: суулгах → ижил камер → AI → trigger</p></div>
+ </div>`,
+ notes:"Сонголтыг таван жинтэй шалгуураар хийсэн. Үнэгүй ажиллах нь 30 хувь, AI боломж 25, суулгахад хялбар 20, энгийн компьютерт ажиллах 15, баримт бичиг 10 хувь. Frigate, Agent DVR хоёр хамгийн өндөр оноо авсан. Хоёр өөр замыг харуулна: тохиргоогоор удирддаг Docker систем ба товчоор суудаг Windows програм. Хоёуланд нь ижил камер холбож үр дүнг харьцуулна. Frigate-ийн текст хайлтад 16GB RAM, GPU зөвлөдөг тул demo-д объект илрүүлэлтэд төвлөрнө."},
+
+/* 13 — Quiz */
+{ch:4, type:"panel", img:IMG.feed, pos:"40% 50%",
+ html:`<div class="reveal"><div class="eyebrow">V — Шалгаад үзье</div><h2>Гурван асуулт</h2>
+ <p class="lead">Хариултаа сонгоно уу.</p></div>
+ <div class="grid reveal quiz">
+  <div class="q card"><div class="k">01</div><h3>Hikvision, Dahua-гийн AI хаана ажилладаг вэ?</h3>
+   <div class="opts"><button class="opt">Cloud сервер дээр</button><button class="opt" data-ok="1">Камер, NVR доторх AI чипэд</button><button class="opt">Хэрэглэгчийн утсанд</button></div>
+   <p class="ans">Edge AI — камер, NVR дотор ажилладаг тул сарын төлбөргүй.</p></div>
+  <div class="q card"><div class="k">02</div><h3>8 камерт жилийн програмын зардал хамгийн их нь аль вэ?</h3>
+   <div class="opts"><button class="opt">Frigate</button><button class="opt">Agent DVR</button><button class="opt" data-ok="1">Verkada</button></div>
+   <p class="ans">Verkada — камер бүрт жилд $249 орчим лиценз, нийт ≈$2,000.</p></div>
+  <div class="q card"><div class="k">03</div><h3>Frigate-д «улаан машин» гэж бичээд хайх боломжийг юу гэдэг вэ?</h3>
+   <div class="opts"><button class="opt" data-ok="1">Semantic Search</button><button class="opt">ANPR</button><button class="opt">AcuSense</button></div>
+   <p class="ans">Semantic Search — AI загвар зураг ба текстийг харьцуулж хайна.</p></div>
+ </div>`,
+ notes:"Танхимаас хариулт авч, товчлуур дээр дарж зөв хариултыг үзүүлнэ. Хугацаа давчуу бол алгасна."},
+
+/* 14 — Эх сурвалж */
+{ch:4, type:"panel dense", img:IMG.wall, pos:"50% 50%",
+ html:`<div class="reveal"><div class="eyebrow">V — Эх сурвалж · ${D}-нд шалгав</div><h2>Баярлалаа</h2>
+ <p class="lead">Үнэ, боломж бүрийг албан сайт эсвэл GitHub-аас шалгасан. «гуравдагч» гэсэн нь албан үнэ нийтлэгдээгүй үед ашигласан эх сурвалж.</p>
+ <div class="credit deco"><span class="cr-by">HTML by</span><span class="cr-mn" lang="mn-Mong">᠒᠘</span></div></div>${SRC}`,
+ notes:"Бүх үнэ, боломжийг албан ёсны вэбсайт эсвэл GitHub дээрээс шалгасан. Албан үнэ нийтлэгдээгүй тохиолдолд гуравдагч эх сурвалжийг тэмдэглэсэн. Анхаарал тавьсанд баярлалаа."}
+];
+
+/* ==== Engine ==== */
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{
+  const el=document.createElement('section');
+  el.className='slide '+s.type+' ch'+s.ch;
+  el.innerHTML=`<div class="bgwrap"><div class="bg" style="background-image:url('${s.img}');background-position:${s.pos||'center'}"></div></div><div class="shade"></div><div class="content">${s.html}</div>`;
+  stage.appendChild(el);
+});
+const slides=[...stage.children];
+initCalc();
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const q=o.closest('.q');if(q.classList.contains('done'))return;q.classList.add('done');q.querySelectorAll('.opt').forEach(x=>{if(x.dataset.ok)x.classList.add('ok')});if(!o.dataset.ok)o.classList.add('bad')});
+const chEl=document.getElementById('chapters');
+CHAPTERS.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='chap';
+  d.innerHTML=`<div class="t" style="background-image:url('${c.img}')"></div><span><em>${c.n}</em>${c.t}</span>`;
+  d.onclick=()=>go(S.findIndex(s=>s.ch===i));
+  chEl.appendChild(d);
+});
+let cur=-1,busy=false;
+function go(n){
+  if(n<0||n>=S.length||n===cur||busy)return;
+  busy=true;setTimeout(()=>busy=false,900);
+  const fwd=n>cur;
+  if(cur>=0){const o=slides[cur];o.classList.remove('active');if(fwd){o.classList.add('leaving');setTimeout(()=>o.classList.remove('leaving'),1600)}}
+  const e=slides[n];e.classList.toggle('back',!fwd);
+  requestAnimationFrame(()=>{e.classList.add('active');e.classList.remove('back')});
+  e.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=b.dataset.w+'%',50)});
+  cur=n;
+  document.getElementById('count').innerHTML=`<b>${String(n+1).padStart(2,'0')}</b> / ${String(S.length).padStart(2,'0')}`;
+  document.getElementById('prog').style.width=((n+1)/S.length*100)+'%';
+  [...chEl.children].forEach((c,i)=>c.classList.toggle('on',i===S[n].ch));
+  const nx=S[n+1];
+  document.getElementById('next').style.visibility=nx?'visible':'hidden';
+  if(nx){document.getElementById('nextim').style.backgroundImage=`url('${nx.img}')`;document.getElementById('nextlbl').textContent='Дараах · '+CHAPTERS[nx.ch].n+' '+CHAPTERS[nx.ch].t}
+  document.getElementById('notetext').textContent=S[n].notes||'';
+  try{history.replaceState(null,'','#'+(n+1))}catch(_){}
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,button'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key.toLowerCase()==='n')document.getElementById('notes').classList.toggle('on');
+  else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+});
+let wl=0;addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.tw,.content')&&e.target.closest('.content').scrollHeight>e.target.closest('.content').clientHeight+4)return;const t=Date.now();if(t-wl<1100||Math.abs(e.deltaY)<25)return;wl=t;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('input')?null:e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+const t0=Date.now();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+go(Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+</body>
+</html>

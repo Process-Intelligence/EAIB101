@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoffeeBay — Маркетингийн төлөвлөгөө</title>
+<style>
+:root{--bg:#faf5ee;--card:#fff;--ink:#2b1d14;--mute:#7a6555;--acc:#8b5a2b;--acc2:#d9b38c;--line:#e8dccd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b130e;--card:#2a1e16;--ink:#f5ebdd;--mute:#b9a591;--acc:#d9a066;--acc2:#6b4a2e;--line:#3d2d21}}
+:root[data-theme="dark"]{--bg:#1b130e;--card:#2a1e16;--ink:#f5ebdd;--mute:#b9a591;--acc:#d9a066;--acc2:#6b4a2e;--line:#3d2d21}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(18px,4vw,56px);overflow-y:auto;display:none;animation:in .3s ease}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,7vw,72px);margin:0 0 12px;color:var(--acc)}
+h2{font-size:clamp(22px,3.6vw,38px);margin:0 0 18px}
+h3{font-size:clamp(15px,1.8vw,19px);margin:0 0 10px;color:var(--acc)}
+p{line-height:1.5;margin:0 0 10px}
+.lead{font-size:clamp(16px,2.2vw,24px);color:var(--mute);max-width:820px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card ul{margin:0;padding-left:18px}.card li{margin:6px 0;line-height:1.4;font-size:15px}
+.stat{font-size:clamp(36px,6vw,60px);font-weight:700;color:var(--acc)}
+.stat+div{color:var(--mute);font-size:15px}
+.banner{background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:14px;line-height:1.45}
+:root[data-theme="dark"] .banner{color:#1b130e}
+.days{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:6px}
+.day{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc2);border-radius:10px;padding:10px}
+.day b{display:block;color:var(--acc);font-size:14px}.day span{font-size:14px}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+.nav button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+:root[data-theme="dark"] .nav button{color:#1b130e}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+#cnt{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section class="slide on"><div class="cover">
+<h1>☕ CoffeeBay</h1>
+<h2>Танилцуулга: маркетингийн төлөвлөгөө</h2>
+<p class="lead"><b>Зорилго:</b> орчин тойрныхоо өдөр тутмын кофены газар болж, сошиал медиа болон урамшууллын хөтөлбөрөөр дамжуулан сарын борлуулалтаа 20 хувиар өсгөх.</p>
+</div></section>
+
+<section class="slide">
+<h2>Зорилтот хэрэглэгч ба өрсөлдөгчид</h2>
+<div class="grid">
+<div class="card"><h3>Бид хэнд үйлчилдэг вэ</h3><ul><li>Оюутан, залуучууд (16–30 нас)</li><li>Өглөө кофе авдаг оффисын ажилтнууд</li><li>Зайнаас болон чөлөөт ажилладаг хүмүүс</li></ul></div>
+<div class="card"><h3>Тэдний хүсэж буй зүйл</h3><ul><li>Сайхан амттай, боломжийн үнэтэй</li><li>Шуурхай үйлчилгээ</li><li>Wi-Fi болон тухтай суудал</li></ul></div>
+<div class="card"><h3>Бид яаж онцгойрох вэ</h3><ul><li>Ойролцоох 2–3 кафе, сүлжээ газартай үнэ, чанар, орчин, байршлаар нь харьцуулах</li><li>Олон нийттэй холбоо, онцлог ундаа, урамшуулалаараа давуу байх</li></ul></div>
+</div></section>
+
+<section class="slide">
+<h2>Маркетингийн зорилтууд</h2>
+<div class="grid">
+<div class="card"><div class="stat">+20%</div><div>сарын борлуулалтын өсөлт</div></div>
+<div class="card"><div class="stat">1,000</div><div>сошиал сүлжээний шинэ дагагч</div></div>
+<div class="card"><div class="stat">300</div><div>урамшууллын хөтөлбөрийн гишүүн</div></div>
+<div class="card"><div class="stat">50</div><div>долоо хоног бүр шинэ хэрэглэгч</div></div>
+</div></section>
+
+<section class="slide">
+<h2>Маркетингийн стратеги</h2>
+<div class="banner"><b>Үндсэн стратеги:</b> масс үйлдвэрлэл — өдөр бүр олон тооны богино бичлэг үйлдвэрлэж, хүмүүсийн анхаарлыг татна</div>
+<div class="banner" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><b>Байршуулалт:</b> "Таны өдөр тутмын кофены газар" — дулаахан, чанартай, олон нийтэд ээлтэй</div>
+<div class="grid">
+<div class="card"><h3>Бүтээгдэхүүн</h3><ul><li>Чанартай кофе, цай, нарийн боов</li><li>Онцлог ундаанууд</li><li>Улирлын цэс</li></ul></div>
+<div class="card"><h3>Үнэ</h3><ul><li>Оюутан, орон нутгийн иргэдэд тохирсон үнэ</li><li>Урамшууллын хөтөлбөр</li><li>Оюутны хөнгөлөлт</li></ul></div>
+<div class="card"><h3>Байршил</h3><ul><li>Тухтай суудалтай танхим</li><li>Авч явах болон хүргэлтийн үйлчилгээ</li><li>Онлайнаар хялбар олдох</li></ul></div>
+<div class="card"><h3>Сурталчилгаа</h3><ul><li>Масс контент үйлдвэрлэл</li><li>Хүмүүсийн анхаарлыг татах контент</li><li>Арга хэмжээ, тусгай санал</li></ul></div>
+</div></section>
+
+<section class="slide">
+<h2>Контент төлөвлөгөө</h2>
+<div class="grid">
+<div class="card"><h3>Тааламжтай бичлэг</h3><ul><li>Харахад тайван, амар бичлэгүүд</li><li>Үзэгчид тайвширч, сэтгэл амрана</li></ul></div>
+<div class="card"><h3>Дотоод засал оруулсан бичлэг</h3><ul><li>Кафены дотоод орчныг бичлэгт тусгах</li><li>Тухтай суудал, чимэглэл</li></ul></div>
+<div class="card"><h3>Хөшигний ард контент</h3><ul><li>Өдөр тутмын бэлтгэл ажил</li><li>Ажилчдын түүх, арга хэмжээний тойм</li></ul></div>
+<div class="card"><h3>Кофе хэрхэн бэлддэг вэ</h3><ul><li>Кофе бэлтгэх үйл явцын жижиг бичлэгүүд</li><li>Хүмүүсийн анхаарлыг татах контент</li></ul></div>
+</div>
+<h3 style="margin-top:20px">Долоо хоногийн постын төлөвлөгөө · 4–5 пост + өдөр бүр сториз</h3>
+<div class="days">
+<div class="day"><b>Даваа</b><span>Кофе хэрхэн бэлддэг</span></div>
+<div class="day"><b>Мягмар</b><span>Дотоод орчны бичлэг</span></div>
+<div class="day"><b>Лхагва</b><span>Хөшигний ард</span></div>
+<div class="day"><b>Пүрэв</b><span>Тайвшруулах бичлэг</span></div>
+<div class="day"><b>Баасан</b><span>Анхаарал татах бичлэг</span></div>
+<div class="day"><b>Бямба</b><span>Амралтын тусгай санал</span></div>
+<div class="day"><b>Ням</b><span>Хуваалцах, талархал</span></div>
+</div></section>
+
+<section class="slide">
+<h2>Маркетингийн сувгууд</h2>
+<div class="grid">
+<div class="card"><h3>Instagram ба TikTok</h3><ul><li>Залуу хэрэглэгчдэд хүрэх үндсэн суваг</li><li>Богино бичлэг, рийлс, сториз</li><li>Зорилго: 1,000 дагагч</li></ul></div>
+<div class="card"><h3>Facebook ба Google Maps</h3><ul><li>Орон нутгийн иргэд, оффисын ажилтнуудад хүрэх</li><li>Цагийн хуваарь, цэс, зургаа шинэчилж байх</li><li>Хэрэглэгчдийг сэтгэгдэл бичихэд уриалах</li></ul></div>
+<div class="card"><h3>Дотоод орчин</h3><ul><li>Урамшууллын карт эсвэл апп</li><li>Цэсийн самбар, мэдээллийн хаяг</li><li>Хэрэглэгчдээс манай газрыг тэмдэглэхийг хүсэх</li></ul></div>
+<div class="card"><h3>Түншлэл ба и-мэйл</h3><ul><li>Сургууль, оффис, фитнесстэй хамтарсан хөнгөлөлт</li><li>Орон нутгийн контент бүтээгчидтэй хамтрах</li><li>Сар бүр мэдээллийн товхимол илгээх</li></ul></div>
+</div></section>
+
+</div>
+<div class="nav">
+<button id="prev">← Өмнөх</button>
+<div class="dots" id="dots"></div>
+<span id="cnt"></span>
+<button id="next">Дараах →</button>
+</div>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),i=0,d=document.getElementById('dots');
+s.forEach(function(){d.appendChild(document.createElement('i'))});
+function show(n){i=Math.max(0,Math.min(s.length-1,n));
+s.forEach(function(e,k){e.classList.toggle('on',k===i);d.children[k].classList.toggle('on',k===i)});
+document.getElementById('cnt').textContent=(i+1)+' / '+s.length;
+document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===s.length-1}
+document.getElementById('prev').onclick=function(){show(i-1)};
+document.getElementById('next').onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(0)})();
+</script>
+</body>
+</html>

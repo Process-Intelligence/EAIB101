@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI камер, видео шинжилгээний системүүдийн судалгаа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--ink:#1e1b4b;--mute:#5b5f7a;--line:#e4e6f0;--card:#f6f7fc;
+  --os:#059669;--os-bg:#d1fae5;
+  --com:#7c3aed;--com-bg:#ede9fe;
+  --mn:#ea580c;--mn-bg:#ffedd5;
+  --cloud:#0284c7;--cloud-bg:#e0f2fe;
+  --vms:#db2777;--vms-bg:#fce7f3;
+  --rec:#ef4444;--amber:#d97706;--amber-bg:#fef3c7;
+  --rainbow:linear-gradient(90deg,#10b981,#06b6d4,#6366f1,#a855f7,#ec4899,#f97316);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,42px);margin-bottom:22px;font-weight:800}
+h3{font-size:20px;margin-bottom:6px}
+a{color:var(--com)}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#deck{display:flex;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100vh;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vw,64px) clamp(18px,6vw,88px) 96px;display:flex;flex-direction:column;justify-content:safe center;
+  background:radial-gradient(circle at 100% 0%,var(--t1,#ede9fe) 0,transparent 38%),radial-gradient(circle at 0% 100%,var(--t2,#d1fae5) 0,transparent 34%),#fff}
+.in{width:100%;max-width:1240px;margin:0 auto}
+.kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 12px;border-radius:99px;background:var(--kb,var(--com-bg));color:var(--kc,var(--com));margin-bottom:12px}
+.card{background:var(--card);border-radius:16px;padding:20px 22px}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:10px}
+.tag.os{background:var(--os-bg);color:var(--os)}.tag.com{background:var(--com-bg);color:var(--com)}
+.tag.mn{background:var(--mn-bg);color:var(--mn)}.tag.cloud{background:var(--cloud-bg);color:var(--cloud)}.tag.vms{background:var(--vms-bg);color:var(--vms)}
+.note{background:var(--amber-bg);border-left:5px solid #f59e0b;border-radius:10px;padding:13px 18px;font-size:16px;color:#78350f}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:5px;background:var(--rainbow);width:0;transition:width .3s;z-index:9}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;pointer-events:none;z-index:9}
+nav *{pointer-events:auto}
+nav button{min-width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 18px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(30,27,75,.08)}
+nav button:hover{color:var(--com);border-color:#c4b5fd}
+nav button:focus-visible{outline:3px solid var(--com);outline-offset:2px}
+#count{font-size:14px;color:var(--mute);min-width:64px;text-align:center;background:#fff;border-radius:99px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4e8eb"/><stop offset="1" stop-color="#aeb7be"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a444d"/><stop offset="1" stop-color="#14191d"/></linearGradient>
+<radialGradient id="gL" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".45" stop-color="#6d28d9"/><stop offset="1" stop-color="#1e0a3c"/></radialGradient>
+<radialGradient id="gG" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5b6872" stop-opacity=".9"/><stop offset="1" stop-color="#0c1013" stop-opacity=".95"/></radialGradient>
+</defs>
+<symbol id="lens" viewBox="-14 -14 28 28"><circle r="14" fill="#0b0f12"/><circle r="10" fill="#1d252b"/><circle r="7" fill="url(#gL)"/><circle cx="-3" cy="-3" r="2" fill="#fff" opacity=".8"/></symbol>
+<symbol id="i-bullet" viewBox="0 0 220 130">
+<ellipse cx="110" cy="118" rx="80" ry="6" fill="#000" opacity=".25"/>
+<rect x="176" y="26" width="26" height="70" rx="8" fill="url(#gB)"/>
+<path d="M178 60 L150 72 L150 82 L178 72 Z" fill="#c3cbd1"/>
+<rect x="46" y="44" width="122" height="44" rx="20" fill="url(#gB)"/>
+<rect x="36" y="34" width="140" height="14" rx="7" fill="#f6f8f9"/>
+<rect x="38" y="47" width="22" height="38" rx="10" fill="url(#gD)"/>
+<use href="#lens" x="34" y="52" width="30" height="30"/>
+<circle cx="66" cy="54" r="2.4" fill="#ef4444" opacity=".85"/><circle cx="66" cy="78" r="2.4" fill="#ef4444" opacity=".85"/>
+<rect x="120" y="76" width="34" height="4" rx="2" fill="#aeb7be"/>
+<circle cx="150" cy="60" r="3" fill="#10b981"/>
+</symbol>
+<symbol id="i-dome" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="76" ry="6" fill="#000" opacity=".25"/>
+<rect x="36" y="22" width="148" height="18" rx="9" fill="url(#gB)"/>
+<path d="M46 40 h128 a64 64 0 0 1 -128 0 Z" fill="url(#gG)"/>
+<circle cx="110" cy="62" r="30" fill="url(#gD)"/>
+<use href="#lens" x="94" y="48" width="32" height="32"/>
+<path d="M62 46 a54 54 0 0 0 18 30" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-turret" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="70" ry="6" fill="#000" opacity=".25"/>
+<ellipse cx="110" cy="104" rx="66" ry="14" fill="url(#gB)"/>
+<path d="M58 98 a52 52 0 0 1 104 0" fill="#d5dbe0"/>
+<circle cx="110" cy="64" r="42" fill="url(#gB)"/>
+<circle cx="100" cy="66" r="25" fill="url(#gD)"/>
+<use href="#lens" x="84" y="50" width="32" height="32"/>
+<circle cx="126" cy="50" r="3" fill="#ef4444"/>
+<path d="M82 36 a42 42 0 0 1 40 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+</symbol>
+<symbol id="i-server" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="80" ry="6" fill="#000" opacity=".25"/>
+<rect x="38" y="30" width="144" height="34" rx="7" fill="url(#gD)"/>
+<rect x="38" y="70" width="144" height="34" rx="7" fill="url(#gD)"/>
+<g fill="#10b981"><circle cx="54" cy="47" r="4"/><circle cx="54" cy="87" r="4"/></g>
+<circle cx="68" cy="47" r="4" fill="#f97316"/><circle cx="68" cy="87" r="4" fill="#a855f7"/>
+<g fill="#5b6872"><rect x="96" y="40" width="74" height="4" rx="2"/><rect x="96" y="50" width="74" height="4" rx="2"/><rect x="96" y="80" width="74" height="4" rx="2"/><rect x="96" y="90" width="74" height="4" rx="2"/></g>
+</symbol>
+<symbol id="i-pc" viewBox="0 0 220 130">
+<ellipse cx="110" cy="122" rx="60" ry="5" fill="#000" opacity=".25"/>
+<rect x="34" y="12" width="152" height="94" rx="8" fill="url(#gB)"/>
+<rect x="42" y="20" width="136" height="76" rx="3" fill="#0e1114"/>
+<g fill="#1f2a32"><rect x="46" y="24" width="63" height="33"/><rect x="111" y="24" width="63" height="33"/><rect x="46" y="59" width="63" height="33"/><rect x="111" y="59" width="63" height="33"/></g>
+<rect x="64" y="30" width="18" height="24" fill="none" stroke="#10b981" stroke-width="2"/>
+<rect x="126" y="70" width="34" height="16" fill="none" stroke="#ec4899" stroke-width="2"/>
+<path d="M96 106 h28 l6 12 h-40 Z" fill="#c3cbd1"/>
+</symbol>
+<symbol id="i-cloud" viewBox="0 0 220 130">
+<path d="M70 70 a24 24 0 0 1 8 -46 a32 32 0 0 1 60 6 a22 22 0 0 1 14 40 Z" fill="url(#gB)"/>
+<path d="M92 56 l12 10 l22 -20" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 72 v14" stroke="#aeb7be" stroke-width="4" stroke-dasharray="3 4"/>
+<rect x="76" y="88" width="68" height="10" rx="5" fill="url(#gB)"/>
+<path d="M84 98 h52 a26 26 0 0 1 -52 0 Z" fill="url(#gG)"/>
+<use href="#lens" x="100" y="96" width="20" height="20"/>
+</symbol>
+<symbol id="i-pi" viewBox="0 0 220 130">
+<ellipse cx="110" cy="118" rx="70" ry="6" fill="#000" opacity=".25"/>
+<rect x="46" y="34" width="128" height="76" rx="8" fill="#15803d"/>
+<rect x="60" y="48" width="38" height="38" rx="3" fill="#1f2a32"/>
+<rect x="110" y="48" width="22" height="16" rx="2" fill="#c3cbd1"/><rect x="138" y="48" width="22" height="16" rx="2" fill="#c3cbd1"/>
+<rect x="110" y="72" width="50" height="22" rx="2" fill="#c3cbd1"/>
+<g fill="#facc15"><rect x="56" y="38" width="4" height="4"/><rect x="64" y="38" width="4" height="4"/><rect x="72" y="38" width="4" height="4"/><rect x="80" y="38" width="4" height="4"/><rect x="88" y="38" width="4" height="4"/><rect x="96" y="38" width="4" height="4"/><rect x="104" y="38" width="4" height="4"/></g>
+</symbol>
+</svg>
+
+<div id="deck">
+
+<!-- 1 Cover -->
+<style>
+.cover{background:#1a1033;color:#fff;justify-content:space-between;padding-top:clamp(70px,9vh,100px);padding-bottom:100px}
+.cover .screen{position:absolute;inset:0;z-index:0}
+.cover .screen svg{width:100%;height:100%;display:block}
+.cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(20,8,40,.85) 0%,rgba(20,8,40,.35) 34%,rgba(20,8,40,0) 55%),linear-gradient(to top,rgba(20,8,40,.8) 0%,rgba(20,8,40,0) 30%)}
+.hud{position:absolute;z-index:2;top:clamp(18px,3vw,34px);left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;justify-content:space-between;font:500 14px Inter,sans-serif;color:#e9d5ff;letter-spacing:.02em}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+.live::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--rec);animation:blink 1.4s infinite}
+.vf{position:absolute;inset:clamp(10px,2vw,22px);z-index:2;pointer-events:none}
+.vf i{position:absolute;width:34px;height:34px;border:2px solid rgba(255,255,255,.6)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.cover .over{position:relative;z-index:2}
+.cover h1{font-size:clamp(30px,4.4vw,62px);margin:12px 0 0;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.cover h1 em{font-style:normal;background:linear-gradient(90deg,#34d399,#38bdf8,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .sub{font-size:clamp(16px,1.6vw,21px);color:#e9d5ff;margin-top:14px}
+.cover .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.cover .tags span{font-size:14px;font-weight:700;padding:5px 14px;border-radius:99px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#6ee7b7}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#34d399}
+.cover .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;background:rgba(20,8,40,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 22px}
+.cover .bot small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd;margin-bottom:4px}
+.cover .bot p{font-size:clamp(15px,1.4vw,19px);font-weight:600}
+@keyframes blink{50%{opacity:.25}}
+.walker{animation:walk 14s linear infinite}
+.bob{animation:bob .5s ease-in-out infinite}
+.legA,.legB{transform-box:fill-box;transform-origin:50% 0}
+.legA{animation:leg .5s ease-in-out infinite alternate}
+.legB{animation:leg .5s ease-in-out infinite alternate-reverse}
+.driver{animation:drive 8s linear infinite;animation-delay:-3s}
+.twinkle{animation:blink 3s ease-in-out infinite}
+@keyframes walk{from{transform:translateX(-220px)}to{transform:translateX(560px)}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes leg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes drive{from{transform:translateX(460px)}to{transform:translateX(-320px)}}
+.ts{font-variant-numeric:tabular-nums}
+</style>
+<section class="slide cover">
+  <div class="screen" aria-label="AI камерын бичлэг: явж буй хүн, машиныг өнгөт хүрээгээр тэмдэглэнэ">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1145"/><stop offset=".45" stop-color="#5b21b6"/><stop offset=".75" stop-color="#db2777"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset="1" stop-color="#140a26"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1240" cy="560" r="90" fill="#fdba74" opacity=".55"/>
+      <g fill="#2a1650"><rect x="60" y="300" width="300" height="350"/><rect x="420" y="380" width="200" height="270"/><rect x="980" y="240" width="360" height="410"/><rect x="1380" y="340" width="220" height="310"/><rect x="680" y="430" width="160" height="220"/></g>
+      <g fill="#fbbf24"><rect x="100" y="340" width="60" height="60" opacity=".85"/><rect x="200" y="440" width="60" height="60" opacity=".7"/><rect x="540" y="420" width="50" height="50" opacity=".8"/><rect x="1140" y="290" width="70" height="70" opacity=".75"/><rect x="1030" y="400" width="70" height="70" opacity=".8"/><rect x="1510" y="380" width="60" height="60" opacity=".75"/><rect x="720" y="470" width="40" height="40" opacity=".7"/></g>
+      <g fill="#3b2470"><rect x="200" y="340" width="60" height="60"/><rect x="100" y="440" width="60" height="60"/><rect x="460" y="420" width="50" height="50"/><rect x="1030" y="290" width="70" height="70"/><rect x="1250" y="290" width="60" height="70"/><rect x="1140" y="400" width="70" height="70"/><rect x="1420" y="380" width="60" height="60"/><rect x="780" y="470" width="40" height="40"/></g>
+      <g fill="#fff" class="twinkle"><circle cx="300" cy="120" r="2"/><circle cx="620" cy="80" r="1.6"/><circle cx="900" cy="150" r="2"/><circle cx="1450" cy="110" r="1.6"/><circle cx="140" cy="200" r="1.4"/></g>
+      <rect y="650" width="1600" height="250" fill="url(#road)"/>
+      <rect y="648" width="1600" height="4" fill="#7c3aed"/>
+      <g fill="#facc15" opacity=".6"><rect x="80" y="770" width="120" height="8"/><rect x="380" y="770" width="120" height="8"/><rect x="680" y="770" width="120" height="8"/><rect x="980" y="770" width="120" height="8"/><rect x="1280" y="770" width="120" height="8"/></g>
+      <g transform="translate(0 170) scale(2.4)">
+      <g class="walker"><g class="bob">
+      <circle cx="168" cy="140" r="9" fill="#fde68a"/><rect x="158" y="150" width="20" height="34" rx="6" fill="#38bdf8"/><rect class="legA" x="160" y="183" width="6" height="22" fill="#1e3a8a"/><rect class="legB" x="170" y="183" width="6" height="22" fill="#1e3a8a"/>
+      </g>
+      <rect x="148" y="124" width="40" height="86" fill="none" stroke="#34d399" stroke-width="2.5"/>
+      <rect x="148" y="110" width="74" height="15" fill="#34d399"/><text x="152" y="121" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#052e16">хүн 0.94</text>
+      </g>
+      </g>
+      <g transform="translate(0 240) scale(2.4)">
+      <g class="driver">
+      <rect x="236" y="182" width="110" height="30" rx="8" fill="#f43f5e"/><rect x="256" y="168" width="64" height="20" rx="6" fill="#fb7185"/><rect x="264" y="172" width="22" height="12" rx="3" fill="#bae6fd"/><rect x="290" y="172" width="22" height="12" rx="3" fill="#bae6fd"/><circle cx="260" cy="214" r="9" fill="#11161a"/><circle cx="324" cy="214" r="9" fill="#11161a"/>
+      <rect x="228" y="160" width="126" height="64" fill="none" stroke="#facc15" stroke-width="2.5"/>
+      <rect x="228" y="146" width="88" height="15" fill="#facc15"/><text x="232" y="157" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#422006">машин 0.91</text>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <div class="hud"><span class="ts" id="ts">CAM-01  2026-12-14  19:28:04</span><span class="live">REC</span></div>
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="in over">
+    <span class="rec">Судалгааны ажил · AI бодит цагийн илрүүлэлт</span>
+    <h1>AI камер, <em>видео шинжилгээний</em><br>системүүдийн судалгаа</h1>
+    <p class="sub">12 системийн боломж, үнийн харьцуулалт</p>
+    <div class="tags"><span style="background:#34d399;color:#052e16">5 open-source</span><span style="background:#c084fc;color:#2e1065">7 арилжааны</span></div>
+  </div>
+  <div class="in over bot">
+    <div><small>Багийн гишүүд</small><p>Б.Алтансоёмбо · Б.Мөнхбилгүүн · Г.Тэнгис · М.Нарангэрэл</p></div>
+    <div style="text-align:right"><small>СЭЗИС · Энтрепренершип институт</small><p>2026.12.14</p></div>
+  </div>
+</section>
+
+<!-- 2 Problem -->
+<style>
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.prob .card{padding:14px 16px 18px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c)}
+.prob .pic{height:120px;border-radius:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 70%,var(--g1) 0%,var(--g2) 72%)}
+.prob .pic svg{width:170px;height:118px}
+.prob h3{font-size:19px;color:var(--c)}
+.prob p{color:var(--mute);font-size:15px}
+.stat{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:18px;padding:18px 26px;color:#fff;background:linear-gradient(100deg,#7c3aed,#db2777 60%,#f97316)}
+.stat .eq{font-size:clamp(18px,1.8vw,24px);font-weight:600}
+.stat .n{font-family:"Inter Tight",sans-serif;font-size:clamp(40px,5vw,66px);font-weight:800;line-height:1}
+.spin{transform-origin:128px 40px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{animation:ring 1.6s ease-in-out infinite;transform-origin:90px 30px}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(12deg)}80%{transform:rotate(-12deg)}90%{transform:rotate(6deg)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.zz{animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+</style>
+<section class="slide" style="--t1:#fce7f3;--t2:#ffedd5"><div class="in">
+  <span class="kicker" style="--kb:#fce7f3;--kc:#db2777">Асуудал</span>
+  <h2>Бичлэгийг гараар шалгах яагаад хэцүү вэ?</h2>
+  <div class="prob">
+    <div class="card" style="--c:#7c3aed;--g1:#8b5cf6;--g2:#1e1145">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <g fill="#4c3a7a"><rect x="20" y="78" width="140" height="14" rx="3"/><rect x="26" y="62" width="128" height="14" rx="3"/><rect x="32" y="46" width="116" height="14" rx="3"/></g>
+        <circle cx="128" cy="40" r="28" fill="#1e1145" stroke="#facc15" stroke-width="4"/>
+        <path class="spin" d="M128 40 V22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M128 40 L140 48" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <text x="90" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e9d5ff">▶ 00:00 / 24:00:00</text>
+      </svg></div>
+      <h3>Цаг их зарцуулна</h3>
+      <p>1 камер өдөрт 24 цаг бичнэ</p>
+    </div>
+    <div class="card" style="--c:#0284c7;--g1:#38bdf8;--g2:#0c2a4a">
+      <div class="pic"><svg viewBox="0 0 220 130" aria-hidden="true">
+        <use href="#i-pc" x="10" y="6" width="200" height="118"/>
+        <g font-family="Inter,sans-serif" font-weight="800" fill="#fde68a"><text class="zz" x="170" y="30" font-size="20">Z</text><text class="zz" x="188" y="18" font-size="14" style="animation-delay:.8s">z</text><text class="zz" x="200" y="10" font-size="11" style="animation-delay:1.6s">z</text></g>
+      </svg></div>
+      <h3>Анхаарал сулрана</h3>
+      <p>Удаан харахад жижиг үйл явдлыг алгасна</p>
+    </div>
+    <div class="card" style="--c:#059669;--g1:#34d399;--g2:#06281e">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <rect x="60" y="72" width="10" height="40" fill="#78350f"/><circle cx="65" cy="58" r="26" fill="#16a34a"/><circle cx="50" cy="66" r="16" fill="#22c55e"/><circle cx="80" cy="66" r="16" fill="#22c55e"/>
+        <g stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M110 16 l-4 10"/><path d="M130 20 l-4 10"/><path d="M150 14 l-4 10"/><path d="M120 38 l-4 10"/><path d="M142 40 l-4 10"/></g>
+        <path d="M112 112 c0 -14 8 -22 18 -22 c10 0 16 8 16 18 v4 Z" fill="#fb923c"/><circle cx="140" cy="86" r="9" fill="#fb923c"/><path d="M134 80 l2 -8 l4 6 Z M146 80 l-2 -8 l-4 6 Z" fill="#fb923c"/>
+        <g class="pulse"><rect x="30" y="26" width="72" height="90" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="106" y="70" width="52" height="46" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="6 4"/></g>
+        <text x="32" y="20" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fda4af">ХӨДӨЛГӨӨН!</text>
+      </svg></div>
+      <h3>Хуурамч дохио</h3>
+      <p>Бороо, мөчир, амьтанд ч дохио өгнө</p>
+    </div>
+    <div class="card" style="--c:#ea580c;--g1:#fb923c;--g2:#3b1206">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <g class="ring"><path d="M90 22 c-20 0 -32 16 -32 36 v22 l-10 12 h84 l-10 -12 v-22 c0 -20 -12 -36 -32 -36 Z" fill="#fde68a"/><circle cx="90" cy="100" r="9" fill="#fcd34d"/><rect x="86" y="14" width="8" height="10" rx="4" fill="#fcd34d"/></g>
+        <path d="M40 112 L140 18" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
+        <rect x="118" y="86" width="52" height="22" rx="11" fill="#f43f5e"/><text x="144" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">хожуу</text>
+      </svg></div>
+      <h3>Хоцорч мэдэнэ</h3>
+      <p>Юм болсны дараа л бичлэг ухаж олно</p>
+    </div>
+  </div>
+  <div class="stat"><span class="eq">8 камер × 24 цаг =</span><span class="n">192 цаг</span><span class="eq">нэг өдрийн бичлэг</span></div>
+</div></section>
+
+<!-- 3 CCTV vs AI -->
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.vs .card{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#fff;border:1px solid var(--line)}
+.vs .card.ai{background:linear-gradient(135deg,#ede9fe,#e0f2fe);border-color:#c4b5fd}
+.vs ul{margin:6px 0 0;padding-left:18px}.vs li{margin:3px 0}
+.pic{position:relative;height:110px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 75%,var(--g1,#a78bfa) 0%,var(--g2,#2e1065) 70%)}
+.pic svg{width:190px;height:112px}
+.pic svg+svg{width:80px;margin-left:-14px}
+.pic.old{--g1:#94a3b8;--g2:#1e293b;filter:saturate(.5)}
+.pic.os{--g1:#34d399;--g2:#064e3b}.pic.com{--g1:#a78bfa;--g2:#2e1065}.pic.mn{--g1:#fb923c;--g2:#7c2d12}.pic.cloud{--g1:#38bdf8;--g2:#0c4a6e}.pic.vms{--g1:#f472b6;--g2:#831843}
+.badge{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;color:#fff;background:#64748b;border-radius:6px;padding:2px 8px}
+.badge.ok{background:#7c3aed}
+.scan{position:absolute;left:0;right:0;height:2px;background:#34d399;box-shadow:0 0 12px #34d399;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:12%}to{top:88%}}
+.pipe{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.pipe li{position:relative;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--b);border-top:4px solid var(--c)}
+.pipe li b{font-size:17px;color:var(--c)}
+.pipe li span:last-child{color:var(--mute);font-size:14px}
+.pipe li:not(:last-child)::after{content:"";position:absolute;right:-22px;top:34px;border:8px solid transparent;border-left:11px solid var(--c)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center}
+.ico svg{width:34px;height:34px}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe li:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-22px;border:8px solid transparent;border-top:11px solid var(--c)}.vs .card{grid-template-columns:1fr}}
+</style>
+<section class="slide" style="--t1:#e0f2fe;--t2:#ede9fe"><div class="in">
+  <span class="kicker" style="--kb:#e0f2fe;--kc:#0284c7">Ялгаа</span>
+  <h2>Энгийн CCTV ба AI-тай систем</h2>
+  <div class="vs">
+    <div class="card"><div class="pic old"><svg><use href="#i-bullet"/></svg><span class="badge">REC</span></div>
+      <div><h3>Энгийн CCTV</h3><ul><li>Бичлэгээ хадгална</li><li>Хүн олон цагийн бичлэгийг гараар үзнэ</li><li>Огноо, цагаар л хайна</li></ul></div></div>
+    <div class="card ai"><div class="pic com"><svg><use href="#i-bullet"/></svg><span class="scan"></span><span class="badge ok">AI</span></div>
+      <div><h3 style="color:var(--com)">AI-тай систем</h3><ul><li>Хүн, машин, үйлдлийг өөрөө танина</li><li>Бодит цагт alert илгээнэ</li><li>Tag-аар секундэд хайна</li></ul></div></div>
+  </div>
+  <ol class="pipe">
+    <li style="--c:#0284c7;--b:#e0f2fe"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="30" height="16" rx="7" fill="#fff"/><circle cx="10" cy="22" r="5" fill="#0e1114"/><circle cx="10" cy="22" r="2.5" fill="#38bdf8"/><rect x="34" y="10" width="6" height="24" rx="3" fill="#e0f2fe"/></svg></span><b>Камер</b><span>RTSP / ONVIF</span></li>
+    <li style="--c:#7c3aed;--b:#ede9fe"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="22" height="34" fill="none" stroke="#fff" stroke-width="3"/><circle cx="23" cy="15" r="4" fill="#fff"/><rect x="19" y="20" width="8" height="12" rx="3" fill="#fff"/></svg></span><b>AI загвар</b><span>хүн, машин, царай</span></li>
+    <li style="--c:#059669;--b:#d1fae5"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="28" height="22" rx="3" fill="#fff"/><path d="M8 26 l8 -8 l6 6 l5 -5 l9 9" stroke="#059669" stroke-width="2" fill="none"/><rect x="24" y="30" width="18" height="10" rx="5" fill="#fde68a"/></svg></span><b>Tag + бичлэг</b><span>хайлтад бэлэн</span></li>
+    <li style="--c:#ea580c;--b:#ffedd5"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 c-8 0 -12 6 -12 14 v8 l-4 5 h32 l-4 -5 v-8 c0 -8 -4 -14 -12 -14 Z" fill="#fff"/><circle cx="24" cy="39" r="4" fill="#fff"/><circle cx="36" cy="10" r="6" fill="#facc15"/></svg></span><b>Alert</b><span>апп, имэйл, MQTT</span></li>
+  </ol>
+</div></section>
+
+<!-- 4-6 Tables -->
+<style>
+.scroll{overflow-x:auto}
+.tb{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:15.5px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tb th{background:var(--hc);color:#fff;text-align:left;padding:12px 14px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.tb td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.35}
+.tb tr:last-child td{border-bottom:0}
+.tb tbody tr:nth-child(even) td{background:var(--rb)}
+.tb td:first-child{font-weight:700;white-space:nowrap}
+.tb td:first-child::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--hc);margin-right:9px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-weight:700;font-size:13.5px;background:var(--card)}
+.pill.g{background:var(--os-bg);color:var(--os)}.pill.a{background:var(--amber-bg);color:var(--amber)}
+.pill.r{background:#ffe4e6;color:#be123c}.pill.o{background:var(--mn-bg);color:var(--mn)}
+</style>
+<section class="slide" style="--t1:#d1fae5;--t2:#e0f2fe"><div class="in">
+  <span class="kicker" style="--kb:var(--os-bg);--kc:var(--os)">Харьцуулах хүснэгт · 1/3</span>
+  <h2>Open-source системүүд</h2>
+  <div class="scroll"><table class="tb" style="--hc:#059669;--rb:#f0fdf9">
+    <thead><tr><th style="width:15%">Систем</th><th style="width:30%">AI боломж</th><th style="width:18%">Alert</th><th style="width:18%">Суулгах орчин</th><th>Үнэ</th></tr></thead>
+    <tbody>
+    <tr><td>Frigate</td><td>Объект, царай, улсын дугаар</td><td>MQTT, Home Assistant</td><td>Docker, өөрийн PC</td><td><span class="pill g">Үнэгүй (MIT)</span></td></tr>
+    <tr><td>ZoneMinder</td><td>Нэмэлт модулиар: объект, царай, дугаар</td><td>Push, MQTT</td><td>Linux сервер</td><td><span class="pill g">Үнэгүй (GPL)</span></td></tr>
+    <tr><td>Shinobi</td><td>Plugin: YOLO, TensorFlow, царай</td><td>Апп, имэйл</td><td>Node.js, Linux</td><td><span class="pill a">Хувийн хэрэглээнд үнэгүй</span></td></tr>
+    <tr><td>Viseron</td><td>Объект, царай, улсын дугаар</td><td>MQTT, Home Assistant</td><td>Docker, локал</td><td><span class="pill g">Үнэгүй (MIT)</span></td></tr>
+    <tr><td>Kerberos.io</td><td>Хөдөлгөөн; ML нь Hub-д</td><td>Hub-аар</td><td>Docker, Raspberry Pi</td><td><span class="pill a">Agent үнэгүй, Hub лицензтэй</span></td></tr>
+    </tbody></table></div>
+  <div class="note" style="margin-top:16px;background:var(--os-bg);border-color:var(--os);color:#064e3b">Монголд: бүгдийг интернэтээс үнэгүй татаж суулгана.</div>
+  <p class="src">Эх сурвалж: GitHub, албан ёсны баримт бичиг</p>
+</div></section>
+
+<section class="slide" style="--t1:#ede9fe;--t2:#ffedd5"><div class="in">
+  <span class="kicker">Харьцуулах хүснэгт · 2/3</span>
+  <h2>Арилжааны системүүд (1)</h2>
+  <div class="scroll"><table class="tb" style="--hc:#7c3aed;--rb:#faf7ff">
+    <thead><tr><th style="width:17%">Систем</th><th style="width:25%">AI боломж</th><th style="width:15%">Alert</th><th style="width:14%">Орчин</th><th style="width:17%">Үнэ</th><th>Монголд</th></tr></thead>
+    <tbody>
+    <tr><td>Hikvision AcuSense</td><td>Хүн/машин ангилал, хуурамч дохио шүүх</td><td>Камер, NVR</td><td>Камер + NVR</td><td>6MP камер 379,900₮</td><td><span class="pill o">Тийм</span></td></tr>
+    <tr><td>Dahua WizSense</td><td>Хүн/машин, өнгөөр хайх</td><td>Утсанд push, сирен</td><td>Камер + NVR</td><td>4MP камер 395,200₮</td><td><span class="pill o">Тийм</span></td></tr>
+    <tr><td>Verkada</td><td>Текстээр хайх, царай, дугаар</td><td>SMS, Slack, имэйл</td><td>Cloud</td><td>Камер $699 + лиценз</td><td><span class="pill r">Олдсонгүй</span></td></tr>
+    <tr><td>Milestone XProtect</td><td>Plugin-аар нэмнэ</td><td>Alarm менежер</td><td>Windows</td><td>8 камер хүртэл үнэгүй</td><td><span class="pill r">Олдсонгүй</span></td></tr>
+    </tbody></table></div>
+  <p class="src">Эх сурвалж: үйлдвэрлэгчийн сайт, bestcomputers.mn, dahua.mn</p>
+</div></section>
+
+<section class="slide" style="--t1:#fce7f3;--t2:#ede9fe"><div class="in">
+  <span class="kicker" style="--kb:var(--vms-bg);--kc:var(--vms)">Харьцуулах хүснэгт · 3/3</span>
+  <h2>Арилжааны системүүд (2)</h2>
+  <div class="scroll"><table class="tb" style="--hc:#db2777;--rb:#fff5fa">
+    <thead><tr><th style="width:17%">Систем</th><th style="width:25%">AI боломж</th><th style="width:15%">Alert</th><th style="width:14%">Орчин</th><th style="width:17%">Үнэ</th><th>Монголд</th></tr></thead>
+    <tbody>
+    <tr><td>Blue Iris</td><td>AI суусан (v6)</td><td>Push, имэйл</td><td>Windows PC</td><td>$99.95 нэг удаа</td><td><span class="pill r">Олдсонгүй</span></td></tr>
+    <tr><td>UniFi Protect</td><td>Хүн/машин, царай, дугаар</td><td>Апп push</td><td>UniFi NVR</td><td>Лицензгүй</td><td><span class="pill r">Олдсонгүй</span></td></tr>
+    <tr><td>Synology</td><td>Царай, хүн тоолох, дугаар</td><td>Апп, имэйл</td><td>DVA NVR</td><td>8 лиценз багтсан</td><td><span class="pill r">Олдсонгүй</span></td></tr>
+    </tbody></table></div>
+  <div class="note" style="margin-top:22px">«Олдсонгүй» — Монголын албан борлуулагч бидний хайлтаар гараагүй. Захиалгаар оруулж болно.</div>
+  <p class="src">Эх сурвалж: blueirissoftware.com, help.ui.com, synology.com</p>
+</div></section>
+
+<!-- 7-10 System cards -->
+<style>
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.sys .card{display:flex;flex-direction:column;padding:14px 16px 18px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);transition:transform .2s,box-shadow .2s}
+.sys .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,27,75,.12)}
+.sys .pic{margin-bottom:14px;height:120px}
+.sys .tag{align-self:flex-start}
+.sys h3{font-size:22px;margin:0 0 12px}
+.kv{font-size:16px;line-height:1.4;margin-bottom:10px}
+.kv b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1px}
+.price{margin-top:auto;font-weight:700;font-size:16px;border-top:1px dashed var(--line);padding-top:10px;color:var(--c)}
+.price b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.c-os{--c:var(--os)}.c-com{--c:var(--com)}.c-mn{--c:var(--mn)}.c-cloud{--c:var(--cloud)}.c-vms{--c:var(--vms)}
+</style>
+<section class="slide" style="--t1:#d1fae5;--t2:#ccfbf1"><div class="in">
+  <span class="kicker" style="--kb:var(--os-bg);--kc:var(--os)">Систем бүрийн товч · 1/4</span>
+  <h2>Frigate · ZoneMinder · Viseron</h2>
+  <div class="sys">
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg></div><span class="tag os">Open-source</span><h3>Frigate</h3>
+      <div class="kv"><b>Онцлог</b>Хамгийн алдартай (≈37.6k од)</div><div class="kv"><b>AI</b>Объект, царай, дугаар</div>
+      <div class="price"><b>Үнэ</b>Үнэгүй; Frigate+ $50/жил</div></div>
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-bullet"/></svg><svg><use href="#i-server"/></svg></div><span class="tag os">Open-source</span><h3>ZoneMinder</h3>
+      <div class="kv"><b>Онцлог</b>2002 оноос хойш хөгжсөн</div><div class="kv"><b>AI</b>Нэмэлт модулиар</div>
+      <div class="price"><b>Үнэ</b>Үнэгүй</div></div>
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-dome"/></svg><svg><use href="#i-server"/></svg></div><span class="tag os">Open-source</span><h3>Viseron</h3>
+      <div class="kv"><b>Онцлог</b>Зөвхөн локал ажиллана</div><div class="kv"><b>AI</b>Объект, царай, дугаар</div>
+      <div class="price"><b>Үнэ</b>Үнэгүй</div></div>
+  </div>
+</div></section>
+
+<section class="slide" style="--t1:#ccfbf1;--t2:#fce7f3"><div class="in">
+  <span class="kicker" style="--kb:var(--os-bg);--kc:var(--os)">Систем бүрийн товч · 2/4</span>
+  <h2>Shinobi · Kerberos.io · Blue Iris</h2>
+  <div class="sys">
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-bullet"/></svg><svg><use href="#i-pc"/></svg></div><span class="tag os">Open-source</span><h3>Shinobi</h3>
+      <div class="kv"><b>Онцлог</b>Хөтөч дээр шууд харна</div><div class="kv"><b>AI</b>YOLO, TensorFlow plugin</div>
+      <div class="price"><b>Үнэ</b>Бизнест 20 камер $175/жил</div></div>
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-dome"/></svg><svg><use href="#i-pi"/></svg></div><span class="tag os">Open-source</span><h3>Kerberos.io</h3>
+      <div class="kv"><b>Онцлог</b>Мянган камерт өргөжинө</div><div class="kv"><b>AI</b>Hub-ын ML pipeline</div>
+      <div class="price"><b>Үнэ</b>Agent үнэгүй</div></div>
+    <div class="card c-vms"><div class="pic vms"><svg><use href="#i-pc"/></svg></div><span class="tag vms">Арилжааны</span><h3>Blue Iris</h3>
+      <div class="kv"><b>Онцлог</b>Windows-д хялбар</div><div class="kv"><b>AI</b>Программд суусан</div>
+      <div class="price"><b>Үнэ</b>$99.95; 15 хоног үнэгүй</div></div>
+  </div>
+</div></section>
+
+<section class="slide" style="--t1:#ffedd5;--t2:#e0f2fe"><div class="in">
+  <span class="kicker" style="--kb:var(--mn-bg);--kc:var(--mn)">Систем бүрийн товч · 3/4</span>
+  <h2>Hikvision · Dahua · Verkada</h2>
+  <div class="sys">
+    <div class="card c-mn"><div class="pic mn"><svg><use href="#i-bullet"/></svg></div><span class="tag mn">Монголд бий</span><h3>Hikvision</h3>
+      <div class="kv"><b>Онцлог</b>AI нь камер дотор</div><div class="kv"><b>AI</b>Хүн/машин, хуурамч дохио шүүх</div>
+      <div class="price"><b>Үнэ</b>379,900₮-өөс</div></div>
+    <div class="card c-mn"><div class="pic mn"><svg><use href="#i-dome"/></svg></div><span class="tag mn">Монголд бий</span><h3>Dahua</h3>
+      <div class="kv"><b>Онцлог</b>Тусдаа AI чип</div><div class="kv"><b>AI</b>Хүн/машин, өнгөөр хайх</div>
+      <div class="price"><b>Үнэ</b>395,200₮-өөс</div></div>
+    <div class="card c-cloud"><div class="pic cloud"><svg><use href="#i-dome"/></svg><svg><use href="#i-cloud"/></svg></div><span class="tag cloud">Cloud</span><h3>Verkada</h3>
+      <div class="kv"><b>Онцлог</b>Энгийн үгээр хайна</div><div class="kv"><b>AI</b>Хайлт, царай, AI alert</div>
+      <div class="price"><b>Үнэ</b>Камер $699 + лиценз</div></div>
+  </div>
+</div></section>
+
+<section class="slide" style="--t1:#ede9fe;--t2:#fce7f3"><div class="in">
+  <span class="kicker">Систем бүрийн товч · 4/4</span>
+  <h2>Milestone · UniFi · Synology</h2>
+  <div class="sys">
+    <div class="card c-com"><div class="pic com"><svg><use href="#i-pc"/></svg><svg><use href="#i-server"/></svg></div><span class="tag com">VMS</span><h3>Milestone</h3>
+      <div class="kv"><b>Онцлог</b>Нээлттэй платформ</div><div class="kv"><b>AI</b>Гуравдагч plugin</div>
+      <div class="price"><b>Үнэ</b>8 камер хүртэл үнэгүй</div></div>
+    <div class="card c-cloud"><div class="pic cloud"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg></div><span class="tag cloud">Локал</span><h3>UniFi Protect</h3>
+      <div class="kv"><b>Онцлог</b>Захиалгын төлбөргүй</div><div class="kv"><b>AI</b>Царай, дугаар, хайлт</div>
+      <div class="price"><b>Үнэ</b>AI Key $799</div></div>
+    <div class="card c-vms"><div class="pic vms"><svg><use href="#i-bullet"/></svg><svg><use href="#i-server"/></svg></div><span class="tag vms">Локал</span><h3>Synology</h3>
+      <div class="kv"><b>Онцлог</b>10,000 царайны профайл</div><div class="kv"><b>AI</b>Царай, хүн тоолох</div>
+      <div class="price"><b>Үнэ</b>Лиценз сунгахгүй</div></div>
+  </div>
+</div></section>
+
+<!-- 11 Price -->
+<style>
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 210px;gap:14px;align-items:center;font-size:15px}
+.bar>span:first-child{font-weight:600}
+.bar .tr{background:var(--card);border-radius:8px;height:26px;overflow:hidden;position:relative}
+.bar .f{display:block;height:100%;border-radius:8px;background:var(--fc)}
+.bar .free{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:var(--os)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fc)}
+.bar .v small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.concl{margin-top:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-radius:18px;padding:16px 24px;background:linear-gradient(100deg,#d1fae5,#e0f2fe 55%,#ede9fe)}
+.concl .n{font-family:"Inter Tight",sans-serif;font-size:clamp(36px,4vw,54px);font-weight:800;line-height:1;background:linear-gradient(90deg,#059669,#0284c7,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.concl p{font-size:18px;max-width:60ch}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr) 120px}.bar .tr{grid-column:1/-1;order:3}}
+</style>
+<section class="slide" style="--t1:#fef3c7;--t2:#d1fae5"><div class="in">
+  <span class="kicker" style="--kb:var(--amber-bg);--kc:var(--amber)">Үнийн харьцуулалт</span>
+  <h2>8 камерт програмын лицензийн зардал</h2>
+  <div class="bars">
+    <div class="bar" style="--fc:#059669"><span>Frigate, ZoneMinder, Viseron, Kerberos</span><span class="tr"><span class="free">● $0</span></span><span class="v">$0<small>Үнэгүй</small></span></div>
+    <div class="bar" style="--fc:#059669"><span>Hikvision, Dahua, UniFi, Synology</span><span class="tr"><span class="free">● $0</span></span><span class="v">$0<small>Тоног төхөөрөмжид багтсан</small></span></div>
+    <div class="bar" style="--fc:#059669"><span>Milestone Essential+</span><span class="tr"><span class="free">● $0</span></span><span class="v">$0<small>8 камер хүртэл үнэгүй</small></span></div>
+    <div class="bar" style="--fc:#d97706"><span>Blue Iris</span><span class="tr"><span class="f" style="width:2%"></span></span><span class="v">$99.95<small>Нэг удаа</small></span></div>
+    <div class="bar" style="--fc:#db2777"><span>Shinobi (бизнес)</span><span class="tr"><span class="f" style="width:3%"></span></span><span class="v">$175 / жил<small>Жилийн захиалга</small></span></div>
+    <div class="bar" style="--fc:#e11d48"><span>Verkada</span><span class="tr"><span class="f" style="width:100%;background:linear-gradient(90deg,#f97316,#e11d48)"></span></span><span class="v">≈ $6,312 / 5 жил<small>Заавал захиалга</small></span></div>
+  </div>
+  <div class="concl"><span class="n">9 / 12</span><p><b>Дүгнэлт:</b> 12-оос 9 системд лицензийн зардал $0 — гол зардал нь тоног төхөөрөмж.</p></div>
+</div></section>
+
+<!-- 12 Demo -->
+<style>
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.demo .card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);padding:16px 20px 20px}
+.demo .pic{height:130px;margin-bottom:14px}
+.demo h3{font-size:30px;margin:2px 0 10px}
+.demo h3 span{color:var(--c)}
+.demo ul{list-style:none;margin:0;padding:0}
+.demo li{position:relative;padding-left:26px;margin:7px 0;font-size:17px}
+.demo li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+</style>
+<section class="slide" style="--t1:#d1fae5;--t2:#fce7f3"><div class="in">
+  <span class="kicker" style="--kb:#fce7f3;--kc:#db2777">Problem set 09</span>
+  <h2>Demo хийх 2 систем</h2>
+  <div class="demo">
+    <div class="card c-os"><div class="pic os"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg><span class="scan"></span></div><span class="tag os">Open-source</span><h3><span>1.</span> Frigate</h3>
+      <ul><li>Хамгийн олон хэрэглэгчтэй</li><li>Docker-оор хурдан суулгана</li><li>Хүн/машин илрүүлэх, alert</li></ul></div>
+    <div class="card c-vms"><div class="pic vms"><svg><use href="#i-pc"/></svg><span class="scan"></span></div><span class="tag vms">Арилжааны</span><h3><span>2.</span> Blue Iris</h3>
+      <ul><li>Open-source-той харьцуулна</li><li>Windows дээр хялбар</li><li>15 хоног үнэгүй trial</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:20px">Нөөц хувилбар: <b>Viseron</b> (үнэгүй, Docker)</div>
+</div></section>
+
+<!-- 13 Conclusion -->
+<style>
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.fit .card{background:linear-gradient(160deg,var(--b) 0%,#fff 85%);border:1px solid var(--line);padding:22px 24px}
+.fit .em{width:52px;height:52px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#fff;font:800 24px "Inter Tight",sans-serif}
+.fit h3{font-size:23px;color:var(--c);margin-bottom:8px}
+.fit p{font-size:17px}
+</style>
+<section class="slide" style="--t1:#ede9fe;--t2:#ffedd5"><div class="in">
+  <span class="kicker">Дүгнэлт</span>
+  <h2>Ямар нөхцөлд аль нь тохирох вэ?</h2>
+  <div class="fit">
+    <div class="card" style="--c:#059669;--b:#d1fae5"><div class="em">$0</div><h3>Бага төсөв</h3><p>Frigate, Viseron — программ үнэгүй, өгөгдөл локал</p></div>
+    <div class="card" style="--c:#ea580c;--b:#ffedd5"><div class="em">₮</div><h3>Монголд хурдан</h3><p>Hikvision, Dahua — дотоодын борлуулагч, ₮-ийн үнэ</p></div>
+    <div class="card" style="--c:#7c3aed;--b:#ede9fe"><div class="em">★</div><h3>Том байгууллага</h3><p>Verkada, Milestone — төвлөрсөн удирдлага, үнэтэй</p></div>
+  </div>
+  <div class="note" style="margin-top:22px">Царай таних, улсын дугаар унших нь хувийн мэдээллийн асуудал дагуулна — ашиглахын өмнө бодлогоо тодорхойлох хэрэгтэй.</div>
+</div></section>
+
+<!-- 14-15 Sources -->
+<style>
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n var(--start,0)}
+.srcs li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.srcs li::before{content:counter(n);width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.srcs li b{color:var(--ink)}
+.srcs a{color:var(--c);text-decoration:none;word-break:break-all;font-weight:500}
+.srcs a:hover{text-decoration:underline}
+</style>
+<section class="slide" style="--t1:#d1fae5;--t2:#e0f2fe"><div class="in">
+  <span class="kicker" style="--kb:var(--os-bg);--kc:var(--os)">Эх сурвалж · 1/2 · шалгасан огноо 2026.12.14</span>
+  <h2>Эх сурвалж — Open-source</h2>
+  <ol class="srcs" style="--c:#059669">
+    <li><span><b>Frigate</b> — <a href="https://github.com/blakeblackshear/frigate">github.com/blakeblackshear/frigate</a>; <a href="https://docs.frigate.video/frigate/hardware">docs.frigate.video</a>; Frigate+ — <a href="https://frigate.video/plus">frigate.video/plus</a></span></li>
+    <li><span><b>ZoneMinder</b> — <a href="https://github.com/ZoneMinder/zoneminder">github.com/ZoneMinder/zoneminder</a>; AI — <a href="https://zmeventnotificationng.readthedocs.io/en/latest/guides/hooks.html">zmeventnotificationng.readthedocs.io</a></span></li>
+    <li><span><b>Shinobi</b> — <a href="https://gitlab.com/Shinobi-Systems/Shinobi">gitlab.com/Shinobi-Systems/Shinobi</a>; үнэ — <a href="https://forum.shinobi.video/">forum.shinobi.video</a></span></li>
+    <li><span><b>Viseron</b> — <a href="https://github.com/roflcoopter/viseron">github.com/roflcoopter/viseron</a></span></li>
+    <li><span><b>Kerberos.io</b> — <a href="https://github.com/kerberos-io/agent">github.com/kerberos-io/agent</a>; <a href="https://kerberos.io/">kerberos.io</a></span></li>
+  </ol>
+</div></section>
+
+<section class="slide" style="--t1:#ede9fe;--t2:#fce7f3"><div class="in">
+  <span class="kicker">Эх сурвалж · 2/2 · шалгасан огноо 2026.12.14</span>
+  <h2>Эх сурвалж — Арилжааны</h2>
+  <ol class="srcs" style="--c:#7c3aed;--start:5">
+    <li><span><b>Hikvision</b> — <a href="https://www.hikvision.com/id/products/core-technologies/intelligent-technologies/acusense">hikvision.com</a>; үнэ — <a href="https://bestcomputers.mn/products/18780">bestcomputers.mn/products/18780</a></span></li>
+    <li><span><b>Dahua</b> — <a href="https://www.dahuasecurity.com/products/key-technologies/wizsense">dahuasecurity.com</a>; үнэ — <a href="https://dahua.mn/index.php/site/product/101">dahua.mn</a></span></li>
+    <li><span><b>Verkada</b> — <a href="https://www.verkada.com/pricing">verkada.com/pricing</a>; лиценз — <a href="https://www.cdw.com/product/verkada-video-security-cloud-license-camera-license-5-years-1-license/7808460">cdw.com</a></span></li>
+    <li><span><b>Milestone</b> — <a href="https://doc.milestonesys.com/2025R1/en-US/standard_features/sf_mc_gsg/sysarch_aboutlicenses.htm">doc.milestonesys.com</a></span></li>
+    <li><span><b>Blue Iris</b> — <a href="https://blueirissoftware.com/">blueirissoftware.com</a></span></li>
+    <li><span><b>UniFi Protect</b> — <a href="https://help.ui.com/hc/en-us/articles/360058867233">help.ui.com</a>; AI Key — <a href="https://store.ui.com/us/en/products/ai-key">store.ui.com</a></span></li>
+    <li><span><b>Synology</b> — <a href="https://www.synology.com/en-us/surveillance/feature/intelligent_analytics">synology.com</a></span></li>
+  </ol>
+</div></section>
+
+</div>
+
+<nav><button id="prev" aria-label="Өмнөх слайд">‹</button><span id="count">1 / 15</span><button id="next" aria-label="Дараагийн слайд">›</button><button id="fs" aria-label="Бүтэн дэлгэц" title="Бүтэн дэлгэц (F)">⛶</button></nav>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],count=document.getElementById('count'),prog=document.getElementById('prog');
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+const upd=()=>{const c=cur();count.textContent=(c+1)+' / '+slides.length;prog.style.width=((c+1)/slides.length*100)+'%'};
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+deck.addEventListener('scroll',upd,{passive:true});
+document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+document.getElementById('next').addEventListener('click',()=>go(cur()+1));
+document.getElementById('fs').addEventListener('click',fs);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur()+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}
+  if(e.key==='f'||e.key==='F')fs();
+});
+upd();
+const ts=document.getElementById('ts');let t=new Date(2026,11,14,19,28,4);
+setInterval(()=>{t=new Date(t.getTime()+1000);const p=n=>String(n).padStart(2,'0');ts.textContent='CAM-01  2026-12-14  '+p(t.getHours())+':'+p(t.getMinutes())+':'+p(t.getSeconds())},1000);
+}
+</script>
+</body>
+</html>
