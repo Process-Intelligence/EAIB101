@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI камер ба видео шинжилгээний системүүд — Problem Set 08</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c32;--panel2:#1a2744;--ink:#eef3ff;--muted:#a8b5d2;--blue:#82a8ff;--green:#70d6ad;--line:#2b3a5c;--gold:#ffd27a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+body{overflow:hidden}.deck{height:100vh;width:100vw;position:relative}
+.slide{display:none;position:absolute;inset:0;padding:5.5vh 7vw 8vh;overflow:auto;background:radial-gradient(ellipse at 85% 5%,#1b2c50 0,transparent 40%),var(--bg)}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:in .25s ease}
+@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--blue);font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(38px,5.2vw,76px);line-height:1.04;margin:0 0 24px;max-width:1050px}
+h2{font-size:clamp(28px,3vw,46px);margin:0 0 24px}h3{font-size:22px;margin:0 0 12px}
+p,li{font-size:clamp(16px,1.45vw,21px);line-height:1.55;color:#d9e3f8}
+.lead{font-size:clamp(20px,2vw,28px);color:var(--muted);max-width:950px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,var(--panel),#111a2e);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p,.card li{font-size:16px;margin:6px 0;color:#d2def4}.tag{display:inline-block;border:1px solid #40577f;border-radius:99px;padding:5px 10px;color:var(--blue);font-size:12px;font-weight:700;margin:3px}
+.metric{font-size:34px;font-weight:800;color:var(--green)}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#121b30;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--blue);background:#192541}td{color:#dce5f8}tr:last-child td{border-bottom:0}
+a{color:#9bbaff;text-decoration:none}a:hover{text-decoration:underline}.small{font-size:13px;color:var(--muted);line-height:1.45}
+.callout{border-left:4px solid var(--green);background:#102b2b;padding:16px 20px;border-radius:0 12px 12px 0;margin-top:18px}
+.warn{border-left-color:var(--gold);background:#302719}
+ul{padding-left:22px}.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.footer{position:fixed;bottom:18px;left:7vw;right:7vw;display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px;z-index:10}
+.track{height:4px;background:#263653;flex:1;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);width:0}
+.controls{position:fixed;right:7vw;bottom:38px;display:flex;gap:8px;z-index:11}
+button{background:#1a2947;border:1px solid #40577f;color:white;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:14px}button:hover{background:#263d68}
+.num{font-variant-numeric:tabular-nums;min-width:45px}
+@media(max-width:800px){.slide{padding:5vh 6vw 12vh}.grid,.grid.three,.cols{grid-template-columns:1fr}.slide.active{justify-content:flex-start;padding-top:7vh}table{font-size:12px}th,td{padding:7px}.footer{left:6vw;right:6vw}.controls{right:6vw}}
+@media print{body{overflow:visible}.slide{display:flex!important;position:relative;page-break-after:always;height:100vh}.footer,.controls{display:none}}
+</style></head>
+<body><main class="deck">
+<section class="slide active">
+<div class="kicker">Problem Set 08 · Судалгааны тайлан</div>
+<h1>AI камер, видео шинжилгээний системүүд</h1>
+<p class="lead">Энгийн CCTV бичлэгийг хүн, машин, үйл явдлыг автоматаар илрүүлдэг бодит цагийн мэдээллийн систем болгох боломж, үнэ, суурилуулалтын нөхцөлийг харьцуулсан судалгаа.</p>
+<div style="margin-top:34px"><span class="tag">10 систем</span><span class="tag">3 open-source / нээлттэй эх</span><span class="tag">Үүлэн + локал</span><span class="tag">Монголын хэрэглээний үнэлгээ</span></div>
+<p class="small" style="margin-top:48px">Багийн гишүүд: Мөнхзолбоо · Очир-Эрдэнэ · Алтанбилэг<br>Мэдээлэл шалгасан огноо: 2026.12.13<br>Илгээх хугацаа: 2026.12.14 · 10:00 (L115)</p>
+</section>
+<section class="slide">
+<div class="kicker">01 · Асуудал</div><h2>Яагаад AI видео шинжилгээ хэрэгтэй вэ?</h2>
+<div class="cols"><div><p>Энгийн CCTV нь бичлэг хадгалдаг боловч оператор олон цагийн дүрсийг гараар үзэж байж хэрэгтэй мөчийг олдог.</p><p>AI систем хөдөлгөөнөөс цаашилж дүрсэн дэх объект, хүний үйлдэл, тээврийн хэрэгслийг таньж, зөвхөн чухал үйл явдлыг шүүн харуулна.</p></div>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><div class="metric">24/7</div><p>Бичлэг тасралтгүй хянах боломж</p></div><div class="card"><div class="metric">AI</div><p>Хүн, машин, объект илрүүлэх</p></div><div class="card"><div class="metric">Alert</div><p>Үйл явдалд тулгуурласан мэдэгдэл</p></div><div class="card"><div class="metric">Search</div><p>Бичлэгээс үйл явдал хайх</p></div></div></div>
+<div class="callout"><b>Гол санаа:</b> AI нь хамгаалалтын ажилтныг бүрэн орлохгүй. Харин олон цагийн бичлэгээс чухал хэсгийг хурдан олж, анхаарлыг зөв үйл явдалд төвлөрүүлнэ.</div>
+</section>
+<section class="slide">
+<div class="kicker">02 · Аргачлал</div><h2>Судалгааны хамрах хүрээ ба үнэлгээ</h2>
+<div class="grid three">
+<div class="card"><h3>Нээлттэй эх</h3><p>Frigate, ZoneMinder, OpenNVR. Өөрийн сервер дээр ажиллуулах, тохируулах боломжтой.</p></div>
+<div class="card"><h3>Арилжааны / freemium</h3><p>Agent DVR, Verkada, Genetec, Milestone, Axis, Vaidio, Avigilon.</p></div>
+<div class="card"><h3>Харьцуулалтын үзүүлэлт</h3><p>AI боломж, alert, суулгах орчин, үнэ, Монголд нэвтрүүлэх нөхцөл, эх сурвалж.</p></div>
+</div>
+<p class="small" style="margin-top:24px">Сонголтын зарчим: үйлдвэрлэгчийн албан ёсны бүтээгдэхүүний хуудас, баримт бичиг, үнийн хуудас болон төслийн албан ёсны repository-г ашиглав. Үнийн мэдээлэл нийтэд ил биш бол “үнийн санал авна” гэж тэмдэглэв.</p>
+</section>
+<section class="slide">
+<div class="kicker">03 · Нээлттэй эх 1/3</div><h2>Frigate NVR</h2>
+<div class="cols"><div><span class="tag">MIT лиценз</span><span class="tag">Self-hosted</span><span class="tag">Realtime object detection</span>
+<p>IP камерын дүрсийг өөрийн сүлжээнд боловсруулж, хүн, машин, амьтан зэрэг объектыг илрүүлэн үйл явдлыг хянадаг NVR.</p>
+<ul><li>Объект илрүүлэлт, хөдөлгөөнд тулгуурласан AI боловсруулалт</li><li>MQTT интеграц, бичлэг хадгалалт, live stream</li><li>Intel OpenVINO, NVIDIA, Coral зэрэг детекторын сонголт</li></ul></div>
+<div class="card"><h3>Нэвтрүүлэх нөхцөл</h3><p><b>Орчин:</b> Linux / Docker сервер, IP камер (RTSP).</p><p><b>Үнэ:</b> Үндсэн программ үнэгүй; сервер, хадгалалт, AI accelerator-ийн зардал гарна.</p><p><b>Alert:</b> MQTT event-ээр илрүүлэлтийг дамжуулна; утасны push / Telegram зэрэг мэдэгдэлд Home Assistant эсвэл тусгай notification automation холбох шаардлагатай.</p><p><b>Монгол:</b> Локал серверт суулгаж ашиглаж болно; дотоод техник, тохиргооны мэдлэг шаардлагатай.</p><a href="https://frigate.video/" target="_blank">Албан ёсны сайт ↗</a> · <a href="https://docs.frigate.video/configuration/object_detectors/" target="_blank">AI detector баримт ↗</a> · <a href="https://docs.frigate.video/integrations/mqtt/" target="_blank">MQTT ↗</a></div></div>
+<p class="small">Анхаарах зүйл: объект илрүүлэлт CPU-д ачаалалтай. Frigate-ийн баримт бичиг AI accelerator эсвэл GPU ашиглахыг зөвлөсөн.</p>
+</section>
+<section class="slide">
+<div class="kicker">04 · Нээлттэй эх 2/3</div><h2>ZoneMinder</h2>
+<div class="cols"><div><span class="tag">GPL-2.0</span><span class="tag">Linux</span><span class="tag">Open-source VMS</span>
+<p>Linux дээр ажилладаг CCTV программ. IP, USB болон аналог камерын дүрсийг хүлээн авч, бичлэг хийх, хянах, үйл явдлыг удирдах боломжтой.</p>
+<ul><li>Олон камерын бичлэг, мониторинг</li><li>Үндсэндээ хөдөлгөөн / үйл явдлын анализ</li><li>AI object/person/face/LPR танилтыг Event Notification Server, zmDetect зэрэг нэмэлт интеграцаар холбож болно</li></ul></div>
+<div class="card"><h3>Нэвтрүүлэх нөхцөл</h3><p><b>Орчин:</b> Linux сервер, камерын capture төхөөрөмж / IP stream.</p><p><b>Үнэ:</b> Программ үнэгүй; сервер, хадгалалт болон нэмэлт AI үйлчилгээний зардал тусдаа.</p><p><b>Alert:</b> Нэмэлт Event Notification Server ашиглавал MQTT, WebSocket, push notification зэрэг боломжтой; AI мэдэгдэл нь нэмэлт тохиргоо шаарддаг.</p><p><b>Монгол:</b> Өөрийн серверт байршуулж болно. AI нь үндсэн ZoneMinder цөмд бүрэн суусан гэж үзэхгүй. Event Server / ML detection нэмэлтээр тохируулна.</p><a href="https://zoneminder.com/" target="_blank">Албан ёсны сайт ↗</a> · <a href="https://github.com/ZoneMinder/zoneminder" target="_blank">GitHub ↗</a> · <a href="https://zmeventnotificationng.readthedocs.io/en/stable/guides/installation.html" target="_blank">AI detection & notification ↗</a></div></div>
+</section>
+<section class="slide">
+<div class="kicker">05 · Нээлттэй эх 3/3</div><h2>OpenNVR</h2>
+<div class="cols"><div><span class="tag">AGPLv3 core</span><span class="tag">Offline-first</span><span class="tag">Self-hosted</span>
+<p>Өөрийн эзэмшлийн төхөөрөмж дээр видео бичлэг, AI загвар, үйл явдлын бүртгэлийг ажиллуулах нээлттэй видео платформ.</p>
+<ul><li>Person / vehicle илрүүлэлт, дугаар уншилт (LPR)</li><li>Өөрийн AI model сонгох, өөрийн төхөөрөмж дээр ажиллуулах</li><li>RTSP / ONVIF суурьтай камер ашиглах</li></ul></div>
+<div class="card"><h3>Нэвтрүүлэх нөхцөл</h3><p><b>Орчин:</b> Raspberry Pi 5, компьютер эсвэл сервер; өөрийн hardware.</p><p><b>Үнэ:</b> Core нь AGPLv3 нээлттэй эх; төхөөрөмж, нэмэлт model болон дэмжлэгийн зардал тусдаа.</p><p><b>Alert:</b> AI event үүсгэх боломжтой. Email / Telegram / push зэрэг сувгийг шууд бэлэн гэж батлах албан ёсны мэдээлэл хангалтгүй; adapter/API интеграцын demo-оор шалгана.</p><p><b>Монгол:</b> Локал байршуулалт боломжтой; төслийн залуу экосистем тул бодит камер дээр туршиж тогтвортой байдал, alert-ийн сувгийг бодит туршилтаар батлах хэрэгтэй.</p><a href="https://www.opennvr.org/" target="_blank">Албан ёсны сайт ↗</a> · <a href="https://github.com/open-nvr/open-nvr" target="_blank">GitHub ↗</a></div></div>
+</section>
+<section class="slide">
+<div class="kicker">06 · Арилжааны / freemium 1/7</div><h2>Agent DVR</h2>
+<div class="cols"><div><span class="tag">Freemium</span><span class="tag">Windows / Linux / macOS / Docker</span>
+<p>IP болон ONVIF камерын дүрсийг бичиж, motion detection, object recognition, face recognition, license plate recognition зэрэг AI боломжийг санал болгодог программ.</p>
+<ul><li>Дотоод AI болон CodeProject.AI зэрэг гаднын AI сервер холбох</li><li>Хүн, машин илрүүлэх, alert үүсгэх</li><li>Home Assistant, MQTT зэрэг интеграц</li></ul></div>
+<div class="card"><h3>Албан ёсны үнэ</h3><div class="metric">$7.95<span style="font-size:16px"> / сар</span></div><p>Basic төлөвлөгөөний эхлэх үнэ; Standard $14.95, Professional $19.95 / сар.</p><p><b>Үнэгүй:</b> Хувийн локал хэрэглээ, бичлэг ба motion detection. Built-in real-time AI, remote access болон бизнес хэрэглээнд лиценз / subscription шаардлагатай. Гуравдагч талын AI холболт нь тусдаа тохиргоо шаарддаг.</p><p><b>Монгол:</b> Программыг интернэтээр татаж локал суулгах боломжтой; төлбөр, валют болон үйлчилгээний нөхцөл шалгана.</p><a href="https://www.ispyconnect.com/buy" target="_blank">Үнийн хуудас ↗</a> · <a href="https://www.ispyconnect.com/docs/agent/ai-config" target="_blank">AI баримт ↗</a></div></div>
+</section>
+<section class="slide">
+<div class="kicker">07 · Арилжааны 2/7</div><h2>Verkada Command</h2>
+<div class="cols"><div><span class="tag">Cloud-managed</span><span class="tag">AI included</span>
+<p>Камер, бичлэг, төхөөрөмжийн удирдлагыг нэг cloud платформд нэгтгэсэн физик хамгаалалтын шийдэл.</p>
+<ul><li>AI-based analytics, хүн/тээврийн хэрэгслийн үйл явдлын хайлт</li><li>Камерын cloud удирдлага, автомат шинэчлэлт</li><li>Багцад 24/7 техникийн дэмжлэг дурдсан</li></ul></div>
+<div class="card"><h3>Нийтэд ил үнэ</h3><div class="metric">$799</div><p>CD22 дотор камерын MSRP; hardware үнэ бөгөөд нэмэлт лиценз шаардлагатай.</p><p>CD32 $999, CD43 $1,199 MSRP. Загвар, хадгалалтын хоног болон лицензээс нийт өртөг өөрчлөгдөнө.</p><p><b>Alert:</b> AI event нь Command платформд харагдана; мэдэгдлийн сувгийн боломж, тохиргоог борлуулагчаас баталгаажуулна.</p><p><b>Монгол:</b> Үйлдвэрлэгчийн борлуулалтын баг / бүсийн түншээс хүргэлт, лицензийн боломжийг лавлах шаардлагатай.</p><a href="https://www.verkada.com/pricing/" target="_blank">Албан ёсны үнэ ↗</a></div></div>
+</section>
+<section class="slide">
+<div class="kicker">08 · Арилжааны 3/7</div><h2>Genetec Security Center SaaS</h2>
+<div class="cols"><div><span class="tag">Cloud SaaS</span><span class="tag">Enterprise</span>
+<p>Видео, нэвтрэх хяналт, дохиолол зэрэг хамгаалалтын дэд системийг нэг платформоор удирдах шийдэл.</p>
+<ul><li>Smart investigations буюу бичлэгийн үйл явдлыг хайх, шинжлэх</li><li>Event management болон automation engine</li><li>Web, mobile, desktop интерфейс</li></ul></div>
+<div class="card"><h3>Албан ёсны subscription үнэ</h3><div class="metric">$149<span style="font-size:16px"> / камер / жил</span></div><p>Standard video connection. Premium нь $199 / камер / жил.</p><p>Hardware тусдаа; хадгалалт, камерын төрөл болон сонгосон багцаас нийт өртөг хамаарна.</p><p><b>Alert:</b> Event management / automation.</p><p><b>Монгол:</b> Certified channel partner-аас бүсийн үнэ, суурилуулалтын санал авна.</p><a href="https://www.genetec.com/products/unified-security/security-center-saas/saas-pricing" target="_blank">Албан ёсны үнэ ↗</a></div></div>
+</section>
+<section class="slide">
+<div class="kicker">09 · Арилжааны 4–7/7</div><h2>Milestone XProtect · AXIS · Vaidio · Avigilon</h2>
+<div class="grid">
+<div class="card"><h3>Milestone XProtect</h3><span class="tag">On-prem / VMS</span><p>Олон үйлдвэрлэгчийн камертай ажиллах VMS. Видео analytics болон нэмэлт plugin-уудыг нэгтгэнэ.</p><p><b>Үнэ:</b> Камер / төхөөрөмжийн тоо, хувилбар, нэмэлт өргөтгөлөөс хамаарч reseller quote.</p><a href="https://www.milestonesys.com/pricing/xprotect" target="_blank">Үнийн мэдээлэл ↗</a></div>
+<div class="card"><h3>AXIS Object Analytics</h3><span class="tag">Edge AI</span><p>Хүн, тээврийн хэрэгсэл илрүүлэх, ангилах, мөрдөх, тоолох; олон scenario зэрэг ажиллуулах боломжтой.</p><p><b>Alert:</b> Бодит цагийн event notification болон автомат response / action.</p><p><b>Үнэ:</b> Зөвхөн нийцтэй Axis камер дээр урьдчилан суулгасан, нэмэлт analytics төлбөргүй. Камерын hardware тусдаа.</p><a href="https://www.axis.com/products/axis-object-analytics" target="_blank">Бүтээгдэхүүн ↗</a></div>
+<div class="card"><h3>Vaidio AI Vision</h3><span class="tag">AI analytics platform</span><p>30+ төрлийн analytics: intrusion, crowd, fall, loitering, PPE, face / ID / license plate зэрэг.</p><p><b>Alert:</b> Шуурхай event alert; хүргэх суваг нь deployment / integration-оос хамаарна.</p><p><b>Монгол:</b> IZI Support Mongolia-ийн бүтээгдэхүүний мэдээллийн хуудас олдсон; албан ёсны борлуулагчийн эрх, хүргэлт, үнийг шууд баталгаажуулна.</p><p><b>Үнэ:</b> Нийтэд ил стандарт үнэ олдоогүй; үнийн санал авна.</p><a href="https://www.vaidio.ai/platform" target="_blank">Платформ ↗</a></div>
+<div class="card"><h3>Avigilon Alta Video</h3><span class="tag">Cloud VMS</span><p>Хүн, тээврийн хэрэгслийн AI timeline, smart alerts, appearance / image search, олон камерын мөрдөн шалгалт.</p><p><b>Үнэ:</b> Нийтэд ил биш; үйлдвэрлэгчээс үнийн санал авна.</p><a href="https://www.avigilon.com/vms/cloud" target="_blank">Бүтээгдэхүүн ↗</a></div>
+</div>
+</section>
+<section class="slide">
+<div class="kicker">10 · Нэгдсэн харьцуулалт</div><h2>10 системийн боломж ба өртгийн тойм</h2>
+<table><thead><tr><th>Систем</th><th>Төрөл</th><th>AI / гол боломж</th><th>Үнэ</th><th>Байршуулалт</th></tr></thead><tbody>
+<tr><td>Frigate</td><td>Open-source</td><td>Объект илрүүлэлт, event</td><td>Үнэгүй + hardware</td><td>Локал</td></tr>
+<tr><td>ZoneMinder</td><td>Open-source</td><td>CCTV event; AI нэмэлтээр</td><td>Үнэгүй + hardware</td><td>Linux локал</td></tr>
+<tr><td>OpenNVR</td><td>Open-source</td><td>Person, vehicle, LPR</td><td>Core үнэгүй + hardware</td><td>Локал / offline</td></tr>
+<tr><td>Agent DVR</td><td>Freemium</td><td>Object, face, LPR</td><td>Free local; $7.95+/сар</td><td>Локал / remote</td></tr>
+<tr><td>Verkada</td><td>Арилжааны</td><td>AI analytics, cloud search</td><td>$799+ камер + лиценз</td><td>Cloud</td></tr>
+<tr><td>Genetec SaaS</td><td>Арилжааны</td><td>Smart investigations</td><td>$149–199/кам/жил</td><td>Cloud</td></tr>
+<tr><td>Milestone</td><td>Арилжааны</td><td>VMS + analytics plugins</td><td>Үнийн санал</td><td>On-prem / hybrid</td></tr>
+<tr><td>AXIS</td><td>Арилжааны</td><td>Хүн/машин detect, track, count</td><td>Дэмжигдсэн камерт included</td><td>Edge</td></tr>
+<tr><td>Vaidio</td><td>Арилжааны</td><td>30+ төрлийн AI analytics</td><td>Үнийн санал</td><td>Deployment-оос хамаарна</td></tr>
+<tr><td>Avigilon Alta</td><td>Арилжааны</td><td>Smart alerts, appearance search</td><td>Үнийн санал</td><td>Cloud</td></tr>
+</tbody></table>
+<p class="small">Үнэ нь үйлдвэрлэгчийн нийтэд нээлттэй эх сурвалжид дурдсан суурь үнэ / лицензийн нөхцөл. Татвар, тээвэр, суурилуулалт, сервер, хадгалалт, валютын ханш ороогүй. “Үнийн санал” гэдэг нь үнэгүй гэсэн үг биш. Үнийн мэдээллийг 2026.12.13-нд шалгав.</p>
+</section>
+<section class="slide">
+<div class="kicker">11 · Alert ба Монгол дахь хүртээмж</div><h2>Мэдэгдлийн суваг, Монголд авах боломж</h2>
+<table><thead><tr><th>Систем</th><th>Alert / мэдэгдлийн бодит хэлбэр</th><th>Монгол дахь борлуулалт / ашиглалт</th></tr></thead><tbody>
+<tr><td>Frigate</td><td>MQTT event; push мэдэгдэлд Home Assistant / automation холбоно.</td><td>Локал суулгаж ашиглах боломжтой; албан ёсны Монгол борлуулагч баталгаажаагүй.</td></tr>
+<tr><td>ZoneMinder</td><td>Event Server нэмбэл MQTT, WebSocket, push; AI detection нэмэлтээр.</td><td>Локал Linux серверт суулгаж болно; Монгол борлуулагч баталгаажаагүй.</td></tr>
+<tr><td>OpenNVR</td><td>Event / AI detection; notification сувгийг adapter/API-аар туршиж батлах.</td><td>Өөрийн hardware дээр self-host хийх боломжтой; Монгол түнш баталгаажаагүй.</td></tr>
+<tr><td>Agent DVR</td><td>SMTP email, browser/iOS/Android push, Telegram, IFTTT, Discord, Slack, Microsoft Teams зэрэг webhook интеграц.</td><td>Онлайнаар татаж, локал суулгана; Монголын reseller баталгаажаагүй.</td></tr>
+<tr><td>Verkada</td><td>Command cloud platform дахь AI analytics / event. Тодорхой сувгийг борлуулагчаас лавлана.</td><td>Монгол дахь нийлүүлэлт, лицензийг албан ёсны борлуулагчаас баталгаажуулах шаардлагатай.</td></tr>
+<tr><td>Genetec SaaS</td><td>Event management & automation engine; notification workflow нь тохиргооноос хамаарна.</td><td>Certified channel partner-аас бүсийн үнэ, хүргэлт лавлана.</td></tr>
+<tr><td>Milestone XProtect</td><td>Event / alarm rules; email болон бусад action нь тохиргоо, интеграцаас хамаарна.</td><td>Authorized reseller-ээр дамжина; Монгол дахь нийлүүлэлтийг лавлана.</td></tr>
+<tr><td>AXIS Object Analytics</td><td>Бодит цагийн event notification, automatic response / action.</td><td>Нийцтэй Axis камерын загвар болон Монголын дистрибьютерийг шалгана.</td></tr>
+<tr><td>Vaidio</td><td>Үйл явдлын шуурхай alert; сувгийг deployment / integration-оос хамааруулна.</td><td>IZI Support Mongolia-ийн хуудсанд Vaidio бүтээгдэхүүн жагсаасан; эрх, үнэ баталгаажуулна.</td></tr>
+<tr><td>Avigilon Alta</td><td>Thumbnail, цаг, байршилтай smart alert; web / mobile удирдлага.</td><td>Монгол дахь борлуулалт, cloud үйлчилгээний нөхцөлийг лавлана.</td></tr>
+</tbody></table>
+<div class="callout warn"><b>Чухал:</b> “Монголд ашиглаж болно” гэдэг нь заавал Монголд албан ёсны борлуулагчтай гэсэн үг биш. Энэ судалгаанд локал суурилуулалт, бүсийн борлуулалт, баталгаат дэмжлэг гэсэн гурван ойлголтыг ялгав.</div>
+<p class="small">Эх сурвалж: Frigate docs; ZoneMinder Event Notification Server docs; Agent DVR Notifications; Axis Object Analytics; Vaidio official platform; IZI Support Mongolia. Бусад системийн Монгол дахь албан ёсны борлуулагчийг нийтэд нээлттэй эх сурвалжаар баталгаажуулаагүй.</p>
+</section>
+<section class="slide">
+<div class="kicker">12 · Сонголт</div><h2>Problem Set 09-д турших 2 систем</h2>
+<div class="grid">
+<div class="card"><span class="tag">Сонголт 1 · Frigate</span><h3>Нээлттэй эхийн туршилт</h3><p><b>Яагаад?</b> Программ үнэгүй, локал ажиллана, бодит IP камерын stream дээр object detection хийх боломжтой. Нууцлал, өгөгдлийн хяналт сайтай.</p><p><b>Demo:</b> RTSP камер / бичлэг нэмэх → хүн, машин илрүүлэх → event timeline шалгах → MQTT notification турших.</p><p><b>Сул тал:</b> Серверийн хүчин чадал болон detector тохиргоо шаардана.</p></div>
+<div class="card"><span class="tag">Сонголт 2 · Agent DVR</span><h3>Суулгалт, ашиглалтын хялбар байдал</h3><p><b>Яагаад?</b> Windows / Docker зэрэг орчинд туршихад харьцангуй хялбар; AI object recognition, alert болон олон интеграцтай.</p><p><b>Demo:</b> Камер нэмэх → AI model сонгох → object recognition асаах → alert / event үүсгэх.</p><p><b>Сул тал:</b> Built-in AI болон бизнес хэрэглээнд лицензийн төлбөр шаардагдана.</p></div>
+</div>
+<div class="callout"><b>Сонголтын үндэслэл:</b> Frigate нь өртөг багатай, локал нээлттэй эхийн хувилбарыг; Agent DVR нь хэрэглэгчид ойлгомжтой интерфейс, freemium бизнес загварыг төлөөлнө. Хоёуланг нь нэг ижил бичлэгээр туршиж илрүүлэлтийн үр дүнг харьцуулж болно.</div>
+</section>
+<section class="slide">
+<div class="kicker">13 · Demo</div>
+<div style="display:flex;gap:3vw;align-items:center;justify-content:center;flex-wrap:nowrap">
+<div style="width:56vw;min-height:20vh;display:flex;align-items:center;justify-content:center;border:1px dashed currentColor;padding:2vh 2vw;text-align:center">Видео нийтлэгдээгүй (хувийн нууцлал)</div><video id="demo" hidden muted></video>
+<div style="max-width:28vw;flex:1"><h2 style="font-size:30px">Notebook авах үеийн анхааруулга</h2>
+<ul><li>Хүнийг таньж, хүрээлнэ</li><li>Notebook-ийн байрыг хамгаалах бүсээр тэмдэглэнэ</li><li>Notebook-ийг өргөхөд улаан анхааруулга гарна</li><li>Үйл явдлыг цагтай нь бүртгэнэ</li></ul>
+<div class="callout warn small">Өөрсдийн бичлэгийг YOLOX загвараар боловсруулсан demo. Хамгаалах бүс, анхааруулгын дүрмийг гараар тохируулсан. Frigate, Agent DVR-ийн туршилт биш.</div></div>
+</div>
+</section>
+<section class="slide">
+<div class="kicker">14 · Монголд хэрэгжүүлэх ба дүгнэлт</div><h2>Хэрэгжүүлэх зөвлөмж</h2>
+<div class="grid three">
+<div class="card"><h3>Жижиг байгууллага</h3><p>2–8 камер: Frigate эсвэл Agent DVR-ийг локал компьютер дээр туршиж, эхлээд бага өртгөөр баталгаажуулах.</p></div>
+<div class="card"><h3>Дунд / том байгууллага</h3><p>Олон салбар, өндөр найдвартай ажиллагаа шаардвал Genetec, Milestone, Avigilon зэрэг enterprise шийдлийн санал авах.</p></div>
+<div class="card"><h3>Шинэ камер сонгох</h3><p>Edge AI чухал бол AXIS Object Analytics-тай нийцэх камерын загвар, лицензийн нөхцөлийг шалгах.</p></div>
+</div>
+<p>Монголд нэвтрүүлэхдээ камерын RTSP / ONVIF нийцэл, интернэтийн хурд, серверийн GPU, хадгалах багтаамж, цахилгаан тасралт, мэдээллийн нууцлал болон техникийн дэмжлэгийг урьдчилан тооцох хэрэгтэй.</p>
+<div class="callout"><b>Дүгнэлт:</b> AI видео шинжилгээ нь CCTV бичлэгийг зүгээр хадгалахаас илүүтэйгээр хайлт, ангилал, бодит цагийн анхааруулга бүхий систем болгодог. Сонголтыг зөвхөн AI функцээр бус нийт өртөг, суурилуулалтын төвөгшил, өгөгдлийн хяналт, өргөтгөх боломжид тулгуурлан хийх нь зүйтэй.</div>
+</section>
+<section class="slide">
+<div class="kicker">15 · Эх сурвалж</div><h2>Албан ёсны эх сурвалж ба шалгасан огноо</h2>
+<p class="small">Үйлдвэрлэгч / төслийн албан ёсны сайт, баримт бичиг, үнийн хуудас болон Монгол дахь бүтээгдэхүүний мэдээллийн хуудсыг ашиглав. Үнэ, лиценз өөрчлөгдөж болох тул худалдан авалтын өмнө дахин шалгана.</p>
+<div class="grid">
+<div class="card"><h3>Нээлттэй эх</h3>
+<p><a href="https://frigate.video/" target="_blank">Frigate — Official site</a></p>
+<p><a href="https://docs.frigate.video/configuration/object_detectors/" target="_blank">Frigate — Object detectors</a></p>
+<p><a href="https://docs.frigate.video/integrations/mqtt/" target="_blank">Frigate — MQTT integration</a></p>
+<p><a href="https://zoneminder.com/" target="_blank">ZoneMinder — Official site</a></p>
+<p><a href="https://github.com/ZoneMinder/zoneminder" target="_blank">ZoneMinder — GitHub / GPL-2.0</a></p>
+<p><a href="https://zmeventnotificationng.readthedocs.io/en/stable/" target="_blank">ZoneMinder — Event Notification Server</a></p>
+<p><a href="https://www.opennvr.org/" target="_blank">OpenNVR — Official site / AGPLv3</a></p>
+<p><a href="https://github.com/open-nvr/open-nvr" target="_blank">OpenNVR — GitHub</a></p></div>
+<div class="card"><h3>Арилжааны системүүд</h3>
+<p><a href="https://www.ispyconnect.com/buy" target="_blank">Agent DVR — Pricing & licensing</a></p>
+<p><a href="https://www.ispyconnect.com/docs/agent/notifications" target="_blank">Agent DVR — Notifications</a></p>
+<p><a href="https://www.ispyconnect.com/" target="_blank">Agent DVR — Features / integrations</a></p>
+<p><a href="https://www.verkada.com/pricing/" target="_blank">Verkada — Pricing</a></p>
+<p><a href="https://www.genetec.com/products/unified-security/security-center-saas/saas-pricing" target="_blank">Genetec — SaaS pricing</a></p>
+<p><a href="https://www.milestonesys.com/pricing/xprotect" target="_blank">Milestone — XProtect pricing</a></p>
+<p><a href="https://www.axis.com/products/axis-object-analytics" target="_blank">AXIS — Object Analytics</a></p>
+<p><a href="https://www.vaidio.ai/platform" target="_blank">Vaidio — Official platform</a></p>
+<p><a href="https://www.izisupport.mn/en/products/vaidio/" target="_blank">IZI Support Mongolia — Vaidio listing</a></p>
+<p><a href="https://www.avigilon.com/vms/cloud" target="_blank">Avigilon — Alta Video</a></p></div>
+</div>
+<div class="callout warn"><b>Судалгааны хязгаарлалт:</b> Монгол дахь борлуулалтын албан ёсны эрх, бодит нийлүүлэлт, төгрөгөөрх үнэ бүх систем дээр нийтэд ил биш. Тиймээс баталгаагүй тохиолдолд “үнийн санал авах / борлуулагчтай баталгаажуулах” гэж тэмдэглэсэн.</div>
+<p class="small" style="margin-top:14px">Шалгасан огноо: 2026.12.13. Вэб эх сурвалжийн линк бүрийг танилцуулгаас шууд нээж шалгаж болно.</p>
+</section>
+</main>
+<div class="controls"><button id="prev">← Өмнөх</button><button id="next">Дараах →</button></div>
+<div class="footer"><span class="num" id="count">01 / 14</span><div class="track"><div class="bar" id="bar"></div></div><span>← → товчоор удирдана · F бүтэн дэлгэц</span></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));const d=document.getElementById('demo');if(slides[i].contains(d)){d.currentTime=0;d.play().catch(()=>{})}else d.pause();document.getElementById('count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}});
+show(0);
+</script></body></html>
