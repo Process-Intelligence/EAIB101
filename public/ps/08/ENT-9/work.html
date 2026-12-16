@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-тай CCTV системийн судалгаа</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2639;--line:#2a3550;--text:#e8ecf4;--muted:#9aa6bf;--accent:#4cc9f0;--ok:#5ee3a1;--warn:#ffb454;--bad:#ff7a7a;--oss:#5ee3a1;--com:#8f9bff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:var(--accent);text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.deck{min-height:100vh}
+.slide{display:none;min-height:100vh;padding:36px 52px 84px;flex-direction:column}
+.slide.active{display:flex}
+h1{font-size:40px;line-height:1.2;margin:0 0 14px}
+h2{font-size:28px;margin:0 0 6px}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:20px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:5px 0;font-size:14.5px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin-right:6px;vertical-align:middle}
+.tag.oss{color:var(--oss);border-color:#2d6b52}
+.tag.com{color:var(--com);border-color:#4a53a8}
+.tag.fm{color:var(--warn);border-color:#8a6a2f}
+.w{color:var(--warn);font-size:12px}
+.src{font-size:12px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--accent);position:sticky;top:0}
+tr:nth-child(even) td{background:#131a29}
+.cover{justify-content:center}
+.cover h1{font-size:46px;max-width:980px}
+.big{font-size:44px;font-weight:700;color:var(--accent)}
+.note{background:#241d12;border:1px solid #6b5224;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#ffd9a0;margin-top:14px}
+.bars .row{display:grid;grid-template-columns:230px 1fr 190px;gap:12px;align-items:center;margin:7px 0;font-size:13.5px}
+.track{position:relative;height:18px;background:#121a2a;border:1px solid var(--line);border-radius:6px}
+.fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#4cc9f0,#8f9bff);border-radius:5px;min-width:5px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:rgba(15,20,32,.92);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:5}
+.nav button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 16px;font-size:14px;cursor:pointer}
+.nav button:hover{border-color:var(--accent)}
+.bar{flex:1;margin:0 18px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.count{color:var(--muted);font-size:13px;min-width:70px;text-align:center}
+.pick{border-color:#2d6b52}
+.srclist{columns:2;column-gap:28px;font-size:12.5px}
+.srclist h4{margin:12px 0 4px;font-size:13.5px;color:var(--accent);break-after:avoid}
+.srclist ul{margin:0;padding-left:16px}
+.srclist li{margin:3px 0;break-inside:avoid}
+@media(max-width:900px){.slide{padding:24px 18px 84px}.g2,.g3{grid-template-columns:1fr}.srclist{columns:1}.bars .row{grid-template-columns:1fr}h1,.cover h1{font-size:30px}}
+@media print{.nav{display:none}.slide{display:flex!important;min-height:auto;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1. Нүүр -->
+<section class="slide cover active">
+  <div class="kicker">AI Prompting · Task 02</div>
+  <h1>AI-тай CCTV систем: хүн, машин, үйлдлийг өөрөө таньж, бодит цагт alert илгээдэг 12 системийн судалгаа</h1>
+  <p class="sub">Open-source болон арилжааны системийн боломж, alert, суулгах орчин, үнэ, Монгол дахь байдлыг харьцуулав.</p>
+  <div class="card" style="max-width:560px">
+    <div style="color:var(--muted);font-size:13px">Багийн гишүүд</div>
+    <div style="font-size:18px;margin-top:4px">G.Ganerdene · M.Amarbat · E.Garid</div>
+    <div style="color:var(--muted);font-size:14px;margin-top:2px">Бүлэг: ENT 1-39</div>
+    <div style="color:var(--muted);font-size:13px;margin-top:10px">Эх сурвалж шалгасан огноо: 2026-12-15</div>
+  </div>
+</section>
+
+<!-- 2. Асуудал -->
+<section class="slide">
+  <div class="kicker">Асуудал</div>
+  <h2>Бичлэгийг гараар шалгах яагаад хэцүү вэ</h2>
+  <p class="sub">Энгийн CCTV бичлэгээ хадгална. Юу болсныг мэдэхийн тулд хүн бичлэгийг үзэх хэрэгтэй болдог.</p>
+  <div class="grid g3">
+    <div class="card"><div class="big">240 цаг</div><h3>Өдөрт цуглах бичлэг</h3><p style="font-size:14.5px">Жишээ тооцоо: 10 камер × 24 цаг = 240 цагийн бичлэг. Нэг хүн бүгдийг нь үзэж чадахгүй.</p></div>
+    <div class="card"><div class="big">Удаан</div><h3>Хайлт гараар хийгдэнэ</h3><p style="font-size:14.5px">Бичлэгийн ихэнх нь юу ч болоогүй хэсэг. Хүн цаг, огнооны дагуу гүйлгэж хайх ёстой.</p></div>
+    <div class="card"><div class="big">Хоцрогдол</div><h3>Үйл явдлын дараа мэднэ</h3><p style="font-size:14.5px">Энгийн систем юу болсныг өөрөө хэлэхгүй. Хэн нэгэн бичлэгийг нээж үзэх хүртэл мэдэгдэхгүй.</p></div>
+  </div>
+  <div class="note">Энэ слайдын тооцоо нь бидний жишээ тооцоо. Статистик эх сурвалжтай тоо биш.</div>
+</section>
+
+<!-- 3. Ялгаа -->
+<section class="slide">
+  <div class="kicker">Ялгаа</div>
+  <h2>Энгийн CCTV ба AI-тай систем</h2>
+  <p class="sub">AI-тай систем хүн, машин, үйлдлийг өөрөө таньж, бодит цагт alert илгээнэ. Бичлэгийг tag-аар хайна.</p>
+  <table>
+    <tr><th style="width:18%">Шалгуур</th><th>Энгийн CCTV</th><th>AI-тай систем</th></tr>
+    <tr><td>Үүрэг</td><td>Бичлэг хадгална</td><td>Бичлэгийг ойлгож, үйл явдал тэмдэглэнэ</td></tr>
+    <tr><td>Таних зүйл</td><td>Зөвхөн хөдөлгөөн (motion)</td><td>Хүн, машин, амьтан; зарим систем царай, улсын дугаар таньдаг</td></tr>
+    <tr><td>Хуурамч дохио</td><td>Навч, бороо, амьтан зэрэгт дохио өгнө</td><td>Hikvision AcuSense ба Dahua WizSense нь хүн/машинд төвлөрч хуурамч дохиог бууруулна</td></tr>
+    <tr><td>Хайлт</td><td>Цаг, огноогоор</td><td>Object, tag, улсын дугаар, текстээр. Жишээ нь Frigate semantic search, UniFi Natural Language Search, Verkada</td></tr>
+    <tr><td>Alert</td><td>Байхгүй эсвэл motion-ээр</td><td>Бодит цагт: апп, MQTT, push зэргээр</td></tr>
+  </table>
+  <div class="src">Эх сурвалж: <a href="https://www.hikvision.com/uk/core-technologies/ai-analytics/acusense" target="_blank">Hikvision AcuSense</a> · <a href="https://www.dahuasecurity.com/products/key-technologies/wizsense" target="_blank">Dahua WizSense</a> · <a href="https://help.ui.com/hc/en-us/articles/360058867233" target="_blank">UniFi Protect AI</a> · <a href="https://newreleases.io/project/github/blakeblackshear/frigate/release/v0.16.0-beta1" target="_blank">Frigate 0.16</a></div>
+</section>
+
+<!-- 4. Харьцуулах хүснэгт -->
+<section class="slide">
+  <div class="kicker">Харьцуулалт</div>
+  <h2>12 системийн харьцуулах хүснэгт</h2>
+  <p class="sub">Open-source 4 · Freemium 1 · Арилжааны 7. † тэмдэг нь албан ёсны сайтаас шууд баталгаажаагүй, гуравдагч эх сурвалж гэсэн үг.</p>
+  <table>
+    <tr><th>#</th><th>Систем</th><th>Төрөл</th><th>AI боломж</th><th>Alert</th><th>Суулгах орчин</th><th>Үнэ ($)</th><th>Монголд</th></tr>
+    <tr><td>1</td><td><b>Frigate</b></td><td><span class="tag oss">Open-source</span></td><td>Объект, царай, улсын дугаар (v0.16+), semantic search</td><td>Бодит цагт; MQTT, Home Assistant</td><td>Өөрийн сервер, Docker; AI хурдасгуур зөвлөдөг</td><td>Үнэгүй; Frigate+ $50/жил (заавал биш)</td><td>Програм, татаж авна</td></tr>
+    <tr><td>2</td><td><b>ZoneMinder</b></td><td><span class="tag oss">Open-source</span></td><td>Суурь motion; хүн/объект AI нь нэмэлт (EventServer, zmMagik)</td><td>zmNinja push (Event Server); email/Pushover нэмэлтээр</td><td>Өөрийн Linux сервер</td><td>Үнэгүй (GPL-2.0)</td><td>Програм</td></tr>
+    <tr><td>3</td><td><b>Shinobi</b></td><td><span class="tag oss">Open-source</span> CE + Pro</td><td>Motion, object detection, time-lapse</td><td>Баталгаажаагүй</td><td>Node.js, MariaDB, өөрийн сервер</td><td>CE үнэгүй; Pro хувийн хэрэглээнд үнэгүй; 150 камер $4,400 нэг удаа</td><td>Програм</td></tr>
+    <tr><td>4</td><td><b>Viseron</b></td><td><span class="tag oss">Open-source</span></td><td>YOLO/Coral/CodeProject.AI объект; царай; улсын дугаар</td><td>MQTT, Home Assistant</td><td>Docker; RAM их зарцуулна</td><td>Үнэгүй</td><td>Програм</td></tr>
+    <tr><td>5</td><td><b>Agent DVR</b></td><td><span class="tag fm">Freemium</span></td><td>Объект (CodeProject.AI, ONNX үнэгүй); built-in AI, LPR төлбөртэй</td><td>Push, email, MQTT (push/remote нь subscription)</td><td>Windows, macOS, Linux, Docker, RPi 4+</td><td>Хувийн local-д үнэгүй; $7.95–19.95/сар</td><td>Програм</td></tr>
+    <tr><td>6</td><td><b>Blue Iris</b></td><td><span class="tag com">Арилжааны</span></td><td>Объект, царай, улсын дугаар (CodeProject.AI-аар) †</td><td>Бодит цагт alert, mobile app †</td><td>Зөвхөн Windows</td><td>~$35–40 (1 камер), ~$70–80 (бүтэн) †; 15 хоногийн trial †</td><td>Програм</td></tr>
+    <tr><td>7</td><td><b>UniFi Protect</b></td><td><span class="tag com">Арилжааны</span></td><td>Хүн/машин, царай, улсын дугаар, дууны төрөл, текстээр хайлт (AI Key/Port-той)</td><td>Alarm Manager; AI alert</td><td>UniFi OS console + UniFi камер</td><td>Програмын лиценз байхгүй; AI Dome $399; AI Port $199</td><td>Ubuy.mn-ээр импортоор †</td></tr>
+    <tr><td>8</td><td><b>Hikvision AcuSense</b></td><td><span class="tag com">Арилжааны</span></td><td>Хүн/машин ангилал, Quick Target Search</td><td>Хүн/машинд alarm; strobe, дуут сануулга (SL загвар)</td><td>Камер + NVR/DVR</td><td>4MP камер ~$49–146 †</td><td>CIS бүсийн жагсаалтад Монгол орсон; дилер шалгана</td></tr>
+    <tr><td>9</td><td><b>Dahua WizSense</b></td><td><span class="tag com">Арилжааны</span></td><td>Хүн/машин, SMD 4.0, хувцас/машины өнгөөр хайлт</td><td>Smartphone push; дуут/гэрлэн сануулга</td><td>Камер + NVR</td><td>4MP камер ~$50–170 †</td><td>УБ-д ITS төсөл хэрэгжүүлсэн (2018)</td></tr>
+    <tr><td>10</td><td><b>Verkada</b></td><td><span class="tag com">Cloud/hybrid</span></td><td>Хүн/машин, царайгаар хайлт, текстээр хайлт</td><td>Тохируулдаг alert</td><td>Verkada камер + Command cloud (AI хайлтад интернет хэрэгтэй)</td><td>Камер $699–7,899 + лиценз $249+/жил †</td><td>Баталгаажаагүй</td></tr>
+    <tr><td>11</td><td><b>Eagle Eye Networks</b></td><td><span class="tag com">Cloud VMS</span></td><td>Line crossing, intrusion, loitering, тоолуур, LPR (нэмэлт), Smart Video Search</td><td>Хязгааргүй alert</td><td>Bridge/CMVR + cloud; 7,500+ камер дэмжинэ</td><td>Камер тус бүрт сар бүр; нийтэд нийтлээгүй (~$5–50/сар †)</td><td>Баталгаажаагүй</td></tr>
+    <tr><td>12</td><td><b>Rhombus</b></td><td><span class="tag com">Cloud/edge</span></td><td>Хүн/машин, улсын дугаар, царай (Enterprise), occupancy</td><td>AI alert</td><td>Rhombus камер эсвэл N100 relay (гуравдагч камер)</td><td>Камер $399–3,299 + лиценз $149+/жил; AI-тай Enterprise үнэ зөрүүтэй †</td><td>Баталгаажаагүй</td></tr>
+  </table>
+</section>
+
+<!-- 5. Профайл 1 -->
+<section class="slide">
+  <div class="kicker">Системүүдийн товч · 1/4</div>
+  <h2>Open-source: Frigate, ZoneMinder, Shinobi</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card pick"><span class="tag oss">Open-source</span><h3>Frigate</h3>
+      <ul>
+        <li>Local NVR. Хүн, машин зэргийг бодит цагт илрүүлнэ.</li>
+        <li>v0.16-аас царай болон улсын дугаар таних, semantic search/GenAI байна.</li>
+        <li>Detector: Coral, Hailo, OpenVINO (Intel), Nvidia, AMD, Apple Silicon. Coral-ыг шинэ суурилуулалтад зөвлөхгүй гэж docs бичсэн.</li>
+        <li>Үнэ: үнэгүй. Frigate+ загварууд $50/жил.</li>
+      </ul>
+      <div class="src"><a href="https://github.com/blakeblackshear/frigate" target="_blank">GitHub</a> · <a href="https://docs.frigate.video/frigate/hardware" target="_blank">Hardware docs</a> · <a href="https://frigate.video/plus" target="_blank">Frigate+</a></div></div>
+    <div class="card"><span class="tag oss">Open-source</span><h3>ZoneMinder</h3>
+      <ul>
+        <li>IP, USB, аналог камер дэмжсэн GPL-2.0 CCTV програм.</li>
+        <li>AI нь гуравдагч нэмэлтээр: EventServer, zmMagik (объект, хүн илрүүлэлт).</li>
+        <li>zmNinja апп-аар push мэдэгдэл (Event Server эсвэл Notifications API).</li>
+        <li>Үнэ: үнэгүй. Linux сервер хэрэгтэй.</li>
+      </ul>
+      <div class="src"><a href="https://github.com/ZoneMinder/zoneminder" target="_blank">GitHub</a> · <a href="https://www.zoneminder.com/features/" target="_blank">Features</a> · <a href="https://zmninjang.readthedocs.io/en/latest/user-guide/notifications.html" target="_blank">Notifications</a></div></div>
+    <div class="card"><span class="tag oss">Open-source</span><h3>Shinobi</h3>
+      <ul>
+        <li>Node.js дээр бичсэн CCTV. Motion, object detection, time-lapse viewer, 2FA.</li>
+        <li>CE хувилбар GPL-3.0. Pro хувилбар хувийн хэрэглээнд үнэгүй, бусад тохиолдолд лицензтэй.</li>
+        <li>Pro үнэ: 150 камер $4,400 нэг удаа (өөр багц сар/жилээр).</li>
+        <li>Alert сувгийг эх сурвалжаас баталгаажуулж чадсангүй.</li>
+      </ul>
+      <div class="src"><a href="https://gitlab.com/Shinobi-Systems/ShinobiCE" target="_blank">GitLab</a> · <a href="https://shinobi.cloud/pro" target="_blank">Pro</a> · <a href="https://forum.shinobi.video/product/price_1RMUYnFck0YUihln0S8pqjkd" target="_blank">Үнэ</a></div></div>
+  </div>
+</section>
+
+<!-- 6. Профайл 2 -->
+<section class="slide">
+  <div class="kicker">Системүүдийн товч · 2/4</div>
+  <h2>Viseron, Agent DVR, Blue Iris</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><span class="tag oss">Open-source</span><h3>Viseron</h3>
+      <ul>
+        <li>Self-hosted, зөвхөн local NVR. Docker-оор ажиллана.</li>
+        <li>Объект: YOLO (OpenCV), Coral, CodeProject.AI. Царай: CompreFace, CodeProject.AI, dlib. Улсын дугаар: CodeProject.AI.</li>
+        <li>Zones, masks, lookback (үйл явдлын өмнөх хэсгийг хадгалах). MQTT, Home Assistant.</li>
+        <li>Анхаар: RAM их зарцуулна.</li>
+      </ul>
+      <div class="src"><a href="https://github.com/roflcoopter/viseron" target="_blank">GitHub</a> · <a href="https://viseron.netlify.app" target="_blank">Docs</a></div></div>
+    <div class="card pick"><span class="tag fm">Freemium</span><h3>Agent DVR</h3>
+      <ul>
+        <li>Windows, macOS, Linux, Docker, Raspberry Pi 4+ дээр ажиллана.</li>
+        <li>Хувийн local хэрэглээнд үнэгүй, камер хязгааргүй. Бизнес, remote access, cloud-д subscription ($7.95–19.95/сар).</li>
+        <li>CodeProject.AI болон local загвар үнэгүй. Built-in real-time AI-д лиценз хэрэгтэй. LPR дэмжинэ.</li>
+        <li>Push нь mobile app-аар, subscription-тэй.</li>
+      </ul>
+      <div class="src"><a href="https://www.ispyconnect.com/buy" target="_blank">Үнэ</a> · <a href="https://www.ispyconnect.com/faq" target="_blank">FAQ</a></div></div>
+    <div class="card"><span class="tag com">Арилжааны</span><h3>Blue Iris</h3>
+      <ul>
+        <li>Зөвхөн Windows. Нэг удаагийн лиценз: ~$35–40 (1 камер), ~$70–80 (бүтэн хувилбар). †</li>
+        <li>15 хоногийн үнэгүй trial. †</li>
+        <li>AI нь CodeProject.AI-аар (үнэгүй, local): объект, царай, улсын дугаар. †</li>
+        <li>Албан ёсны сайтаас үнэ, trial-ийг дахин шалгах шаардлагатай.</li>
+      </ul>
+      <div class="src"><a href="https://reolink.com/blog/blue-iris-ip-security-cameras/" target="_blank">Reolink блог</a> · <a href="https://us.fitgap.com/products/blue-iris" target="_blank">Fitgap</a> · <a href="https://www.thesmarthomehookup.com/free-license-plate-reading-face-recognition-and-object-detection-for-blue-iris-full-walkthrough/" target="_blank">Setup гарын авлага</a></div></div>
+  </div>
+</section>
+
+<!-- 7. Профайл 3 -->
+<section class="slide">
+  <div class="kicker">Системүүдийн товч · 3/4</div>
+  <h2>UniFi Protect, Hikvision AcuSense, Dahua WizSense</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><span class="tag com">Арилжааны</span><h3>UniFi Protect</h3>
+      <ul>
+        <li>Хүн/машин, царай, улсын дугаар, дууны төрөл, текстээр хайлт. Зарим нь AI Key эсвэл AI Port шаардана.</li>
+        <li>Ubiquiti: cloud-ийн давтан лицензгүй, local AI.</li>
+        <li>AI Dome камер $399 (царай, улсын дугаарыг камер дээрээ боловсруулна). AI Port $199.</li>
+        <li>UniFi OS console хэрэгтэй.</li>
+      </ul>
+      <div class="src"><a href="https://help.ui.com/hc/en-us/articles/360058867233" target="_blank">AI Detections</a> · <a href="https://blog.ui.com/article/unifi-protect-updates-ai-key-protect-5-2" target="_blank">AI Key</a> · <a href="https://store.ui.com/us/en/products/up-ai-port" target="_blank">AI Port</a> · <a href="https://www.storagereview.com/review/ubiquiti-unifi-ai-dome-review-on-device-face-and-license-plate-recognition-at-399" target="_blank">AI Dome review †</a></div></div>
+    <div class="card"><span class="tag com">Арилжааны</span><h3>Hikvision AcuSense</h3>
+      <ul>
+        <li>Deep learning-ээр хүн, машин, бусдыг ялгана. Хуурамч дохиог бууруулна.</li>
+        <li>Бичлэг "Human Files" ба "Vehicle Files" гэж ангилагдана. Smart Search нь AcuSense NVR дээр л ажиллана.</li>
+        <li>SL загвар: strobe гэрэл, дуут сануулга.</li>
+        <li>4MP камерын жишиг үнэ ~$49–146 (marketplace). †</li>
+      </ul>
+      <div class="src"><a href="https://www.hikvision.com/uk/core-technologies/ai-analytics/acusense" target="_blank">AcuSense</a> · <a href="https://www.hikvision.com/content/dam/hikvision/usa/marketing/materials/brochures/36-acusense-brochure.pdf" target="_blank">Brochure</a> · <a href="https://www.ebay.com/p/28062233006" target="_blank">Үнэ †</a></div></div>
+    <div class="card"><span class="tag com">Арилжааны</span><h3>Dahua WizSense</h3>
+      <ul>
+        <li>Хүн/машин таних, SMD 4.0 нь амьтны хуурамч дохиог шүүнэ.</li>
+        <li>Хувцас болон машины өнгөөр хайх, Quick Pick.</li>
+        <li>Smartphone push, дуут болон гэрлэн сануулга.</li>
+        <li>4MP камерын жишиг үнэ ~$50–170 (marketplace). †</li>
+      </ul>
+      <div class="src"><a href="https://www.dahuasecurity.com/products/key-technologies/wizsense" target="_blank">WizSense</a> · <a href="https://www.newegg.com/p/0YH-04H2-001K5" target="_blank">Үнэ †</a> · <a href="https://ebay.com/itm/154042045120" target="_blank">Үнэ †</a></div></div>
+  </div>
+</section>
+
+<!-- 8. Профайл 4 -->
+<section class="slide">
+  <div class="kicker">Системүүдийн товч · 4/4</div>
+  <h2>Cloud/hybrid: Verkada, Eagle Eye, Rhombus</h2>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><span class="tag com">Cloud/hybrid</span><h3>Verkada</h3>
+      <ul>
+        <li>Камер өөрөө боловсруулж хадгална, Command cloud удирдана.</li>
+        <li>Хүн/машин, царайгаар хайх, reverse-image, текстээр хайлт, alert.</li>
+        <li>Камер бүрд лиценз заавал. Гуравдагч эх сурвалж: камер $699–7,899, лиценз $249/жилээс. †</li>
+        <li>Remote харах, AI хайлт, alert-д интернет шаардлагатай.</li>
+      </ul>
+      <div class="src"><a href="https://www.verkada.com/pricing" target="_blank">Албан ёсны үнийн хуудас</a> · <a href="https://getsafeandsound.com/blog/verkada-cameras-price/" target="_blank">Үнэ †</a> · <a href="https://butterflymx.com/blog/verkada-security-cameras-review/" target="_blank">Review †</a></div></div>
+    <div class="card"><span class="tag com">Cloud VMS</span><h3>Eagle Eye Networks</h3>
+      <ul>
+        <li>Cloud VMS, 7,500 гаруй камерын загвартай нийцнэ.</li>
+        <li>Line crossing, intrusion, loitering, тоолуур, Smart Video Search. LPR нэмэлт.</li>
+        <li>Үнэ нь камер тус бүрт сарын, нягтрал болон хадгалах хугацаанаас хамаарна. Alert хязгааргүй.</li>
+        <li>Тодорхой үнэ нийтэд нийтлээгүй. Гуравдагч тооцоо ~$5–50/камер/сар. †</li>
+      </ul>
+      <div class="src"><a href="https://www.een.com/?p=91421" target="_blank">Subscription</a> · <a href="https://www.een.com/product/cloud-vms-subscriptions/" target="_blank">Cloud VMS</a> · <a href="https://www.spot.ai/blog/eagle-eye-networks-pricing-2026" target="_blank">Үнийн тойм †</a></div></div>
+    <div class="card"><span class="tag com">Cloud/edge</span><h3>Rhombus</h3>
+      <ul>
+        <li>Камер + лиценз. Professional лиценз ($149/жил) нь AI-гүй.</li>
+        <li>AI (царай, улсын дугаар, хүн тоолох) болон cloud архив нь Enterprise-д.</li>
+        <li>Enterprise үнэ эх сурвалжаар зөрүүтэй: $199 ба $649 гэж өөр өөрөөр бичсэн. †</li>
+        <li>Гуравдагч камерыг N100 Relay-ээр холбоно.</li>
+      </ul>
+      <div class="src"><a href="https://rhombus.com/pricing" target="_blank">Албан ёсны үнэ</a> · <a href="https://getsafeandsound.com/blog/rhombus-pricing/" target="_blank">Үнэ †</a> · <a href="https://butterflymx.com/blog/rhombus-camera-review/" target="_blank">Review †</a></div></div>
+  </div>
+</section>
+
+<!-- 9. Үнийн харьцуулалт -->
+<section class="slide">
+  <div class="kicker">Үнийн харьцуулалт</div>
+  <h2>4 камерын нэг жилийн програм/лицензийн зардал</h2>
+  <p class="sub">Камер болон серверийн үнэ орохгүй. Бүх тоо хэмжээ нь жишээ тооцоо. † = албан бус эх сурвалж.</p>
+  <div class="bars" id="bars"></div>
+  <table style="margin-top:16px">
+    <tr><th>Хэлбэр</th><th>Системүүд</th></tr>
+    <tr><td>Үнэгүй</td><td>Frigate, ZoneMinder, Viseron, Shinobi CE, Agent DVR (хувийн local)</td></tr>
+    <tr><td>Нэг удаагийн</td><td>Blue Iris ~$70–80 †, Shinobi Pro (150 камер $4,400)</td></tr>
+    <tr><td>Жилийн/сарын лиценз</td><td>Verkada, Rhombus, Eagle Eye, Agent DVR (төлбөртэй хувилбар)</td></tr>
+    <tr><td>Камер/техник хангамжид</td><td>Hikvision, Dahua (4MP камер ~$50–170 †), UniFi (AI Dome $399, AI Port $199)</td></tr>
+  </table>
+  <div class="note">Open-source нь програмын лицензгүй ч өөрийн сервер, цахилгаан, хадгалах диск, AI хурдасгуурын зардал гарна. Үнэ нь албан ёсны сайтаар дахин шалгагдах ёстой.</div>
+</section>
+
+<!-- 10. Монголд -->
+<section class="slide">
+  <div class="kicker">Монголд</div>
+  <h2>Монголд худалдаалдаг эсэх</h2>
+  <p class="sub">Албан ёсны дилерийн жагсаалтыг бүх брэндээр олж чадаагүй. Олдсон зүйлийг хуваалаа.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Баталгаатай нотолгоо бий</h3>
+      <ul>
+        <li><b>Dahua:</b> Улаанбаатарт ITS шийдэл нэвтрүүлсэн (28 гол зам дахь ANPR, 8 уулзварын E-police). Монгол улсын дугаарын алгоритмыг партнертэй хамтран тусгайлан хийсэн. <a href="https://www.traffictechnologytoday.com/?p=10373" target="_blank">Эх сурвалж</a></li>
+        <li><b>Hikvision:</b> Монгол нь Hikvision-ийн CIS бүсийн хаягийн жагсаалтад орсон. Орон нутгийн дилерийг шалгах шаардлагатай. <a href="https://www.hikvision.com/cis/about-us/contact-us/" target="_blank">Эх сурвалж</a></li>
+        <li><b>Програм хангамж</b> (Frigate, ZoneMinder, Viseron, Shinobi, Agent DVR, Blue Iris): худалдан авах гэхээсээ татаж авна.</li>
+      </ul></div>
+    <div class="card"><h3>Баталгаажаагүй</h3>
+      <ul>
+        <li><b>UniFi:</b> Ubuy Mongolia дээр UniFi бараа зарагдаж байна (импортын платформ). Албан ёсны дистрибьютор олдоогүй. <a href="https://www.ubuy.mn/mn/product/O4B1SGO-ubnt-networks-ubiquiti-uc-ck-secure-unifi-controller-hybrid-cloud-key-stand-alone-unifi-controller-hardware" target="_blank">Эх сурвалж †</a></li>
+        <li><b>Verkada, Eagle Eye, Rhombus:</b> Монгол дахь борлуулагчийн мэдээлэл олдсонгүй. Албан ёсны сайт эсвэл борлуулалтын баг руу асууна.</li>
+      </ul>
+      <div class="note" style="margin-top:12px">Холбоотой нь: MNS 6423:2026 стандартын төсөл (теле хяналтын системийн техникийн шаардлага) нь мэдээллийн аюулгүй байдал, хувийн нууцын шаардлага, албан ёсны төлөөлөл ба баталгаат хугацааны асуудлыг хамруулсан. Төсөл учир эцсийн хувилбарыг шалгана. <a href="https://mddic.gov.mn/wp-content/uploads/MNS_6423_2026_draft1-1.pdf" target="_blank">PDF</a></div></div>
+  </div>
+</section>
+
+<!-- 11. Demo -->
+<section class="slide">
+  <div class="kicker">Problem set 09</div>
+  <h2>Demo хийх 2 систем ба сонгосон шалтгаан</h2>
+  <p class="sub">Хоёулаа үнэгүй ажиллуулж болно. Энэ нь бидний санал. Эцсийн сонголтыг багаар батална.</p>
+  <div class="grid g2">
+    <div class="card pick"><span class="tag oss">Open-source</span><h3>1. Frigate</h3>
+      <ul>
+        <li>Үнэгүй, GitHub дээр. Local-д ажиллана.</li>
+        <li>Судалсан системүүдээс үнэгүй хувилбарынхаа хувьд AI-ийн хамгийн өргөн боломжтой: объект, царай, улсын дугаар, semantic search.</li>
+        <li>Alert нь бодит цагт (MQTT, Home Assistant).</li>
+        <li>Анхаар: Docker хэрэгтэй. Царай болон улсын дугаарыг нэмбэл системийн ачаалал нэмэгдэнэ.</li>
+      </ul></div>
+    <div class="card pick"><span class="tag fm">Freemium</span><h3>2. Agent DVR</h3>
+      <ul>
+        <li>Хувийн local хэрэглээнд үнэгүй, камер хязгааргүй.</li>
+        <li>Windows дээр шууд суулгана. Frigate-ээс ялгаатай хялбар суулгацын жишээ болно.</li>
+        <li>Үнэгүй хувилбарт CodeProject.AI-аар объект илрүүлнэ.</li>
+        <li>Анхаар: built-in AI, remote access, push нь төлбөртэй. Demo-г local горимд хийнэ.</li>
+      </ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Нөөц сонголт</h3>
+    <p style="font-size:14.5px;margin:6px 0 0">Blue Iris: 15 хоногийн trial †, Windows. Дээрх хоёрын аль нэг нь бүтэхгүй бол ашиглана. Trial-ийн нөхцөлийг албан ёсны сайтаас шалгана.</p></div>
+</section>
+
+<!-- 12. Эх сурвалж -->
+<section class="slide">
+  <div class="kicker">Эх сурвалж</div>
+  <h2>Эх сурвалжууд (шалгасан огноо: 2026-12-15)</h2>
+  <p class="sub">† нь гуравдагч эх сурвалж. Эдгээрийг албан ёсны сайт дээр дахин шалгана.</p>
+  <div class="srclist">
+    <h4>Frigate</h4><ul>
+      <li><a href="https://github.com/blakeblackshear/frigate" target="_blank">github.com/blakeblackshear/frigate</a></li>
+      <li><a href="https://docs.frigate.video/frigate/hardware" target="_blank">docs.frigate.video — Hardware</a></li>
+      <li><a href="https://docs.frigate.video/configuration/hardware_acceleration_enrichments" target="_blank">docs.frigate.video — Enrichments</a></li>
+      <li><a href="https://frigate.video/plus" target="_blank">frigate.video/plus</a></li>
+      <li><a href="https://newreleases.io/project/github/blakeblackshear/frigate/release/v0.16.0-beta1" target="_blank">v0.16 release notes</a></li></ul>
+    <h4>ZoneMinder</h4><ul>
+      <li><a href="https://github.com/ZoneMinder/zoneminder" target="_blank">github.com/ZoneMinder/zoneminder</a></li>
+      <li><a href="https://www.zoneminder.com/features/" target="_blank">zoneminder.com/features</a></li>
+      <li><a href="https://zmninjang.readthedocs.io/en/latest/user-guide/notifications.html" target="_blank">zmNinjaNg notifications</a></li></ul>
+    <h4>Shinobi</h4><ul>
+      <li><a href="https://gitlab.com/Shinobi-Systems/ShinobiCE" target="_blank">gitlab.com/Shinobi-Systems/ShinobiCE</a></li>
+      <li><a href="https://shinobi.cloud/pro" target="_blank">shinobi.cloud/pro</a></li>
+      <li><a href="https://forum.shinobi.video/product/price_1RMUYnFck0YUihln0S8pqjkd" target="_blank">Shinobi Pro үнэ</a></li>
+      <li><a href="https://github.com/huuquynh/Shinobi" target="_blank">GPL-3.0 CE (GitHub) †</a></li></ul>
+    <h4>Viseron</h4><ul>
+      <li><a href="https://github.com/roflcoopter/viseron" target="_blank">github.com/roflcoopter/viseron</a></li>
+      <li><a href="https://viseron.netlify.app" target="_blank">viseron.netlify.app</a></li></ul>
+    <h4>Agent DVR</h4><ul>
+      <li><a href="https://www.ispyconnect.com/buy" target="_blank">ispyconnect.com/buy</a></li>
+      <li><a href="https://www.ispyconnect.com/faq" target="_blank">ispyconnect.com/faq</a></li></ul>
+    <h4>Blue Iris †</h4><ul>
+      <li><a href="https://reolink.com/blog/blue-iris-ip-security-cameras/" target="_blank">Reolink блог</a></li>
+      <li><a href="https://us.fitgap.com/products/blue-iris" target="_blank">Fitgap</a></li>
+      <li><a href="https://www.thesmarthomehookup.com/free-license-plate-reading-face-recognition-and-object-detection-for-blue-iris-full-walkthrough/" target="_blank">Setup гарын авлага</a></li></ul>
+    <h4>UniFi Protect</h4><ul>
+      <li><a href="https://help.ui.com/hc/en-us/articles/360058867233" target="_blank">AI Detections</a></li>
+      <li><a href="https://help.ui.com/hc/en-us/articles/29221435686039" target="_blank">AI Key</a></li>
+      <li><a href="https://blog.ui.com/article/unifi-protect-updates-ai-key-protect-5-2" target="_blank">UniFi блог</a></li>
+      <li><a href="https://store.ui.com/us/en/products/up-ai-port" target="_blank">AI Port</a></li>
+      <li><a href="https://www.storagereview.com/review/ubiquiti-unifi-ai-dome-review-on-device-face-and-license-plate-recognition-at-399" target="_blank">AI Dome review †</a></li></ul>
+    <h4>Hikvision / Dahua</h4><ul>
+      <li><a href="https://www.hikvision.com/uk/core-technologies/ai-analytics/acusense" target="_blank">Hikvision AcuSense</a></li>
+      <li><a href="https://www.hikvision.com/content/dam/hikvision/usa/marketing/materials/brochures/36-acusense-brochure.pdf" target="_blank">AcuSense brochure</a></li>
+      <li><a href="https://www.dahuasecurity.com/products/key-technologies/wizsense" target="_blank">Dahua WizSense</a></li>
+      <li><a href="https://www.ebay.com/p/28062233006" target="_blank">Hikvision үнэ †</a> · <a href="https://www.newegg.com/p/0YH-04H2-001K5" target="_blank">Dahua үнэ †</a></li></ul>
+    <h4>Verkada / Eagle Eye / Rhombus</h4><ul>
+      <li><a href="https://www.verkada.com/pricing" target="_blank">verkada.com/pricing</a> · <a href="https://getsafeandsound.com/blog/verkada-cameras-price/" target="_blank">үнэ †</a></li>
+      <li><a href="https://www.een.com/?p=91421" target="_blank">een.com subscription</a> · <a href="https://www.spot.ai/blog/eagle-eye-networks-pricing-2026" target="_blank">үнийн тойм †</a></li>
+      <li><a href="https://rhombus.com/pricing" target="_blank">rhombus.com/pricing</a> · <a href="https://getsafeandsound.com/blog/rhombus-pricing/" target="_blank">үнэ †</a> · <a href="https://butterflymx.com/blog/rhombus-camera-review/" target="_blank">review †</a></li></ul>
+    <h4>Монгол</h4><ul>
+      <li><a href="https://www.traffictechnologytoday.com/?p=10373" target="_blank">Dahua ITS, Улаанбаатар</a></li>
+      <li><a href="https://www.hikvision.com/cis/about-us/contact-us/" target="_blank">Hikvision CIS бүс</a></li>
+      <li><a href="https://mddic.gov.mn/wp-content/uploads/MNS_6423_2026_draft1-1.pdf" target="_blank">MNS 6423:2026 (төсөл)</a></li></ul>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Өмнөх</button>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="count" id="count"></div>
+  <button id="next">Дараах →</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    try{location.hash='#'+(i+1)}catch(e){}
+    window.scrollTo(0,0);
+  }
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)}
+    else if(e.key==='End'){show(slides.length-1)}
+  });
+
+  // Үнийн график: 4 камер × 1 жил (камерын үнэгүй)
+  var data=[
+    ['Frigate / ZoneMinder / Viseron',0,0,'$0 (Frigate+ $50 сонголт)'],
+    ['Agent DVR',0,239,'$0 – $239 (хувийн local үнэгүй)'],
+    ['Blue Iris †',70,80,'$70 – $80 нэг удаа'],
+    ['UniFi Protect',0,0,'$0 програм (техник тусдаа)'],
+    ['Eagle Eye †',240,2160,'$240 – $2,160 (тооцоо)'],
+    ['Rhombus †',596,2596,'$596 – $2,596'],
+    ['Verkada †',996,996,'$996 (4 × $249)']
+  ];
+  var max=2600,el=document.getElementById('bars'),h='';
+  data.forEach(function(d){
+    var l=d[1]/max*100,w=Math.max((d[2]-d[1])/max*100,0);
+    h+='<div class="row"><div>'+d[0]+'</div><div class="track"><div class="fill" style="left:'+l+'%;width:'+w+'%"></div></div><div style="color:var(--muted)">'+d[3]+'</div></div>';
+  });
+  el.innerHTML=h;
+
+  var m=location.hash.match(/#(\d+)/);
+  show(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>

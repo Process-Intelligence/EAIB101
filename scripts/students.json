@@ -55,7 +55,8 @@
             { "id": "ENT-5", "name": "Баг 5", "members": ["B26FA1911", "B26FA1892", "B26FA1910"] },
             { "id": "ENT-6", "name": "Баг 6", "members": ["B26FA2088", "B26FA1899", "B26FA1891"] },
             { "id": "ENT-7", "name": "Баг 7", "members": ["B26FA1898", "B26FA1091", "B26FA1913"] },
-            { "id": "ENT-8", "name": "Баг 8", "members": ["B26FA1895", "B26FA1909", "B26FA1908"] }
+            { "id": "ENT-8", "name": "Баг 8", "members": ["B26FA1895", "B26FA1909", "B26FA1908"] },
+            { "id": "ENT-9", "name": "Баг 9", "members": ["B26FA1893", "B26FA1894", "B26FA1907"] }
           ]
         }
       ]
