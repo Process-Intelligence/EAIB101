@@ -1,147 +1,910 @@
-<!doctype html>
-<!-- eaib101:placeholder -->
+<!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="eaib101-placeholder">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fa">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1526">
-<link rel="icon" href="data:image/png;base64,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">
-<title>B26FA1908 — Аръяа.Н | Бодлого 01 — Salary, Tax and Insurance</title>
-<meta name="description" content="EAIB101 — Аръяа.Н (B26FA1908), Бодлого 01 — Salary, Tax and Insurance. Ажил хараахан илгээгдээгүй байна.">
-<style>
-:root {
-  color-scheme: light dark;
-  --bg: #f5f6fa;
-  --panel: #ffffff;
-  --ink: #13182a;
-  --muted: #5a6178;
-  --line: #e2e5ee;
-  --rule: #b6bccc;
-  --accent: #0045e7;
-  --accent-soft: #e5ecff;
-  --ok: #2b6743;
-  --ok-soft: #e3efe7;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --t-1: .75rem;
-  --t-2: .875rem;
-  --t-3: 1rem;
-  --t-4: 1.125rem;
-  --t-5: 1.375rem;
-  --t-6: 1.75rem;
-  --t-7: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
-  --sp-1: .25rem;
-  --sp-2: .5rem;
-  --sp-3: .75rem;
-  --sp-4: 1rem;
-  --sp-5: 1.5rem;
-  --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4rem;
-  --tap: 2.75rem;
-  --radius: 6px;
-  --measure: 40rem;
-  --side: 17rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1526;
-    --panel: #171d31;
-    --ink: #eceff6;
-    --muted: #a6adc2;
-    --line: #2a3350;
-    --rule: #4a5578;
-    --accent: #7fa3ff;
-    --accent-soft: #1b2a55;
-    --ok: #8ccfa4;
-    --ok-soft: #16302a;
-  }
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 var(--t-3)/1.6 var(--sans);
-}
-.mono, code, pre, kbd { font-family: var(--mono); }
-.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-a { color: var(--accent); text-underline-offset: .15em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.eyebrow {
-  margin: 0 0 var(--sp-2);
-  font: 700 var(--t-1)/1.4 var(--sans);
-  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
-  .wrap { max-width: var(--measure); margin: 0 auto; padding: var(--sp-7) var(--sp-4) var(--sp-8); }
-  .badges { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
-  .badge {
-    display: inline-flex; align-items: center;
-    padding: .2rem .6rem; border-radius: var(--radius);
-    border: 1px solid var(--line); background: var(--panel);
-    font-size: var(--t-2); color: var(--muted);
-  }
-  .badge.id { color: var(--accent); letter-spacing: .04em; font-weight: 600; }
-  h1 { font-size: var(--t-7); line-height: 1.1; margin: 0 0 var(--sp-2); }
-  .sub { margin: 0 0 var(--sp-6); color: var(--muted); font-size: var(--t-4); }
-  .notice {
-    padding: var(--sp-4) var(--sp-5);
-    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
-    background: var(--accent-soft);
-  }
-  .notice p { margin: 0 0 var(--sp-3); }
-  .notice p:last-child { margin-bottom: 0; }
-  .path {
-    display: block; margin-top: var(--sp-3);
-    padding: var(--sp-2) var(--sp-3);
-    border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--panel); color: var(--ink);
-    font-size: var(--t-2); line-height: 1.5;
-    white-space: normal; overflow-wrap: anywhere;
-  }
-  footer { margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: 1px solid var(--rule); font-size: var(--t-2); color: var(--muted); }
-  footer a { display: inline-block; min-height: var(--tap); line-height: var(--tap); font-weight: 600; }
-  footer small { display: block; font-size: var(--t-1); color: var(--muted); }
-  footer small a { min-height: 0; line-height: 1.5; color: inherit; }
-  footer a.madeby { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); min-height: var(--tap); line-height: 1.5; font-size: var(--t-1); font-weight: 400; color: var(--muted); text-decoration: none; }
-  .madeby img { display: block; height: 2.25rem; width: auto; border-radius: var(--radius); }
-  .madeby b { font-weight: 600; color: var(--ink); }
-  .madeby:hover b { color: var(--accent); }
-  @media (prefers-color-scheme: dark) { .madeby img { background: #fff; padding: .2rem .35rem; } }
-  .logo { display: block; margin-bottom: var(--sp-5); }
-  .logo img { display: block; height: 2.5rem; width: auto; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цалингийн ба НДШ, ХХАТ, Хөдөлмөрийн хуулийн Тооцоолуур</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@500..800&family=Fira+Sans:wght@400;500;600&display=swap');
+
+        :root {
+            --pine: #0e4a3b;
+            --pine-deep: #093429;
+            --ink: #16261f;
+            --text-muted: #4f6259;
+            --page: #dfe9e3;
+            --tint: #eef4f0;
+            --sheet: #ffffff;
+            --line: #cfdcd4;
+            --field-line: #8aa397;
+            --plum: #8b2252;
+            --gold: #f2c14e;
+            --side: 350px;
+            --pad: 28px;
+            --text: "Fira Sans", "Bitter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --figures: "Bitter", "Roboto Slab", Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--page);
+            color: var(--ink);
+            font-family: var(--text);
+            font-size: 15px;
+            line-height: 1.45;
+            padding: 32px 20px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* ---------- Хуудас ---------- */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 var(--pad);
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--sheet);
+        }
+
+        /* ---------- Толгой ---------- */
+        header {
+            --text-muted: #b9d3c7;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px 32px;
+            margin: 0 calc(var(--pad) * -1);
+            padding: 30px var(--pad) 26px;
+            background: var(--pine);
+            color: #fff;
+        }
+
+        h1 {
+            max-width: 24ch;
+            margin-bottom: 10px;
+            font-family: var(--figures);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+        }
+
+        .student-info {
+            max-width: 44ch;
+            padding-left: 14px;
+            border-left: 3px solid var(--gold);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ---------- Хэсгийн гарчиг ---------- */
+        .section-title {
+            padding: 28px 0 12px;
+            font-family: var(--figures);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--pine);
+        }
+
+        /* ---------- Оруулах талбар ---------- */
+        .grid-inputs {
+            display: grid;
+            gap: 14px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--field-line);
+            border-radius: 4px;
+            background: #fff;
+            color: var(--ink);
+            font-family: var(--figures);
+            font-size: 17px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .input-group input:hover {
+            border-color: var(--pine);
+        }
+
+        .input-group input:focus {
+            outline: 3px solid var(--gold);
+            outline-offset: 0;
+            border-color: var(--pine);
+        }
+
+        .legal-note {
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ---------- Хүснэгт ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 11px 12px;
+            text-align: left;
+            vertical-align: baseline;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            padding-top: 6px;
+            padding-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--pine);
+        }
+
+        td:nth-last-child(3) {
+            font-weight: 500;
+        }
+
+        td:nth-last-child(2) {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .num-col {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        td.num-col {
+            font-family: var(--figures);
+            font-size: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Суутгагдах дүн: НДШ ба ХХАТ */
+        #outShiitgel,
+        #outIncomeTax {
+            color: var(--plum);
+        }
+
+        /* Нийт бодогдсон цалин */
+        .highlight-row td {
+            padding-top: 14px;
+            padding-bottom: 14px;
+            background: var(--tint);
+            border-bottom: 2px solid var(--pine);
+            color: var(--pine);
+        }
+
+        .highlight-row td:nth-last-child(3) {
+            font-weight: 600;
+        }
+
+        .highlight-row td.num-col {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Гарт олгох цэвэр цалин */
+        table + .section-title + table .highlight-row td {
+            padding-top: 20px;
+            padding-bottom: 20px;
+            vertical-align: middle;
+            background: var(--pine);
+            border-bottom: 0;
+            color: #fff;
+        }
+
+        table + .section-title + table .highlight-row td:nth-last-child(3) {
+            font-size: 17px;
+        }
+
+        table + .section-title + table .highlight-row td:nth-last-child(2) {
+            color: #cfe2d9;
+        }
+
+        table + .section-title + table .highlight-row td.num-col {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--gold);
+        }
+
+        /* ---------- Туршилтын тохиолдлууд ---------- */
+        .test-section {
+            clear: both;
+            margin: 0 calc(var(--pad) * -1);
+            padding: 4px var(--pad) 32px;
+            border-top: 2px dashed var(--field-line);
+            background: var(--sheet);
+        }
+
+        .test-section p {
+            max-width: 80ch;
+        }
+
+        .test-table th,
+        .test-table td {
+            padding: 9px 12px;
+            font-size: 14px;
+        }
+
+        .test-table td {
+            color: var(--ink);
+            font-weight: 400;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .test-table th:nth-child(n+3),
+        .test-table td:nth-child(n+3) {
+            text-align: right;
+        }
+
+        .test-table td:nth-child(n+3) {
+            font-family: var(--figures);
+            font-weight: 500;
+        }
+
+        .test-table td:nth-child(2) {
+            font-weight: 500;
+        }
+
+        .test-table td:last-child {
+            font-weight: 700;
+            color: var(--pine);
+        }
+
+        .test-table tr[style] {
+            background-color: #fdf6e0 !important;
+        }
+
+        .explanation-box {
+            margin-bottom: 15px;
+            padding: 12px 14px;
+            border-left: 3px solid var(--gold);
+            background: #fdf6e0;
+            font-size: 14px;
+        }
+
+        /* ---------- Өргөн дэлгэц: зүүн талд оруулах утга, баруун талд үр дүн ---------- */
+        @media (min-width: 1000px) {
+            .container {
+                background: linear-gradient(to right, var(--tint) var(--side), var(--sheet) var(--side));
+            }
+
+            .container > .section-title,
+            .container > table {
+                margin-left: calc(var(--side) + 4px);
+            }
+
+            .container > table {
+                width: calc(100% - var(--side) - 4px);
+            }
+
+            .container > table:last-of-type {
+                margin-bottom: 32px;
+            }
+
+            .container > header + .section-title,
+            .container > .grid-inputs + .section-title:not(:has(+ table)),
+            .container > .grid-inputs {
+                float: left;
+                clear: left;
+                width: calc(var(--side) - var(--pad) * 2);
+                margin-left: 0;
+            }
+
+            .grid-inputs:last-of-type {
+                margin-bottom: 32px;
+            }
+        }
+
+        /* ---------- Дунд дэлгэц ---------- */
+        @media (max-width: 999px) {
+            .test-section {
+                margin-top: 32px;
+            }
+
+            .test-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .test-table th,
+            .test-table td:nth-child(n+3) {
+                white-space: nowrap;
+            }
+
+            .test-table td:nth-child(2) {
+                min-width: 190px;
+            }
+        }
+
+        @media (min-width: 640px) and (max-width: 999px) {
+            .grid-inputs {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px 24px;
+            }
+        }
+
+        /* ---------- Утас ---------- */
+        @media (max-width: 639px) {
+            :root {
+                --pad: 18px;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            .container {
+                border-radius: 0;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .input-group {
+                display: grid;
+                grid-template-columns: 1fr 148px;
+                column-gap: 14px;
+                align-items: center;
+            }
+
+            .input-group label {
+                margin-bottom: 0;
+            }
+
+            .input-group input {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+            }
+
+            .input-group label:nth-last-child(2) {
+                grid-row: 1 / span 2;
+            }
+
+            .input-group .legal-note {
+                grid-column: 1;
+                margin-top: 2px;
+            }
+
+            .container > table,
+            .container > table tbody {
+                display: block;
+            }
+
+            .container > table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+
+            .container > table tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                column-gap: 14px;
+                padding: 11px 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .container > table tr:first-child {
+                border-top: 2px solid var(--pine);
+            }
+
+            .container > table td,
+            .container > table .highlight-row td {
+                padding: 0;
+                border: 0;
+                background: none;
+            }
+
+            .container > table + .section-title + table tr {
+                grid-template-columns: 14px 1fr auto;
+                column-gap: 10px;
+            }
+
+            .container > table td:nth-last-child(4) {
+                color: var(--text-muted);
+            }
+
+            .container > table + .section-title + table td:nth-last-child(2) {
+                grid-column: 2 / -1;
+            }
+
+            .container > table td:nth-last-child(2) {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                margin-top: 3px;
+                font-size: 13px;
+            }
+
+            .container > table .highlight-row {
+                margin: 0 calc(var(--pad) * -1);
+                padding: 14px var(--pad);
+                border-bottom: 2px solid var(--pine);
+                background: var(--tint);
+            }
+
+            .container > table + .section-title + table .highlight-row {
+                padding: 20px var(--pad);
+                background: var(--pine);
+            }
+
+            .container > table + .section-title + table .highlight-row td {
+                padding: 0;
+                background: none;
+                color: #fff;
+            }
+
+            .container > table + .section-title + table .highlight-row td:nth-last-child(2) {
+                color: #cfe2d9;
+            }
+
+            .container > table + .section-title + table .highlight-row td.num-col {
+                color: var(--gold);
+                font-size: 26px;
+            }
+        }
+
+        /* ---------- Хэвлэх ---------- */
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="wrap">
-    <article>
-      <header>
-        <picture class="logo"><source srcset="../../../assets/ufe-logo-white.png" media="(prefers-color-scheme: dark)"><img src="../../../assets/ufe-logo.png" alt="Санхүү эдийн засгийн их сургууль — UFE" width="906" height="192"></picture><div class="badges">
-          <span class="badge id mono">B26FA1908</span>
-          <span class="badge set">Бодлого 01 — Salary, Tax and Insurance</span>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>Цалингийн Тооцоолуур (НДШ, ХХАТ, Хөдөлмөрийн хууль)</h1>
+            <p style="font-size: 12px; color: var(--text-muted);">Нийгмийн даатгалын ерөнхий хууль (2024) & Монгол Улсын Хөдөлмөрийн тухай хуулийн дагуу</p>
         </div>
-        <h1>Аръяа.Н</h1>
-        <p class="sub">EAIB101 — оюутны ажлын хуудас</p>
-      </header>
+        <div class="student-info">
+            Оюутны код: B26FA1908 | Нэр: Аръяа Намжилцэрэн (Aryaa Namjiltseren)
+        </div>
+    </header>
 
-      <div class="notice">
-        <p><strong>Түр зуурын хуудас.</strong> Энэ оюутан энэ бодлогын ажлаа хараахан илгээгээгүй байна.</p>
-        <p>Өөрийн HTML-ээ байршуулахдаа дараах файлыг бүхэлд нь солино уу:</p>
-        <code class="path">public/ps/01/B26FA1908/index.html</code>
-      </div>
+    <!-- INPUT SECTION -->
+    <div class="section-title">1. Анхдагч ба цагийн мэдээлэл оруулах</div>
+    <div class="grid-inputs">
+        <div class="input-group">
+            <label for="baseSalary">Үндсэн сарын цалин (₮):</label>
+            <input type="text" id="baseSalary" value="2,500,000">
+        </div>
+        <div class="input-group">
+            <label for="workDaysMonth">Сарын стандарт ажлын өдөр:</label>
+            <input type="number" id="workDaysMonth" value="22" min="1" max="31">
+        </div>
+        <div class="input-group">
+            <label for="daysWorked">Ажилласан өдөр:</label>
+            <input type="number" id="daysWorked" value="22" min="0" max="31">
+        </div>
+        <div class="input-group">
+            <label for="bonusPay">Нэмэгдэл / Бонус / Шагналт цалин (₮):</label>
+            <input type="text" id="bonusPay" value="0">
+        </div>
+    </div>
 
-      <footer><a href="../">← Бодлого 01 — Salary, Tax and Insurance</a><br><small><a class="uni" href="https://www.ufe.edu.mn/" rel="external">Санхүү эдийн засгийн их сургууль</a></small><a class="madeby" href="https://prointel.tech/" rel="external"><img src="../../../assets/process-intelligence.png" alt="Process Intelligence" width="177" height="72"><span>Сайтыг <b lang="en">Process Intelligence LLC</b> бүтээв</span></a></footer>
-    </article>
-  </main>
+    <div class="section-title">2. Илүү цаг ба нэмэгдэл цагийн мэдээлэл (Хуулийн нэмэгдэлтэй)</div>
+    <div class="grid-inputs">
+        <div class="input-group">
+            <label for="overtimeHours">Илүү цаг (Өдөр):</label>
+            <input type="number" id="overtimeHours" value="0" min="0">
+            <span class="legal-note">1.5 дахин (Хуулийн 109.1)</span>
+        </div>
+        <div class="input-group">
+            <label for="nightHours">Шөнийн цаг (22:00-06:00):</label>
+            <input type="number" id="nightHours" value="0" min="0">
+            <span class="legal-note">1.2 дахин (Хуулийн 109.3)</span>
+        </div>
+        <div class="input-group">
+            <label for="nightOvertimeHours">Шөнийн илүү цаг (Дахардаж буй):</label>
+            <input type="number" id="nightOvertimeHours" value="0" min="0">
+            <span class="legal-note">1.5 × 1.2 = 1.8 дахин (Хуулийн 109.1, 109.3)</span>
+        </div>
+        <div class="input-group">
+            <label for="restDayHours">Амралтын өдрийн цаг:</label>
+            <input type="number" id="restDayHours" value="0" min="0">
+            <span class="legal-note">1.5 дахин (Хуулийн 109.2)</span>
+        </div>
+        <div class="input-group">
+            <label for="holidayHours">Нийтээр амрах баяр ёслолын өдрийн цаг:</label>
+            <input type="number" id="holidayHours" value="0" min="0">
+            <span class="legal-note">2.0 дахин (Хуулийн 109.2)</span>
+        </div>
+    </div>
+
+    <!-- OUTPUT GROSS BREAKDOWN -->
+    <div class="section-title">3. Нийт бодогдсон орлогын бүрэлдэхүүн (Gross Pay Breakdown)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Орлогын төрөл</th>
+                <th>Тайлбар / Хуулийн заалт</th>
+                <th class="num-col">Дүн (₮)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ажилласан өдрийн үндсэн цалин</td>
+                <td>Бодит ажилласан өдөрт ногдох цалин</td>
+                <td class="num-col" id="outWorkedBase">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Илүү цагийн нэмэгдэл (Өдөр)</td>
+                <td>Хөдөлмөрийн тухай хууль 109.1 санал болгож тооцсон (1.5x)</td>
+                <td class="num-col" id="outOvertimePay">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Шөнийн цагийн нэмэгдэл</td>
+                <td>Хөдөлмөрийн тухай хууль 109.3 (1.2x)</td>
+                <td class="num-col" id="outNightPay">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Шөнийн илүү цагийн дахардаж буй нэмэгдэл</td>
+                <td>Хөдөлмөрийн тухай хууль 109.1, 109.3 давхар нэмэгдэл (1.8x)</td>
+                <td class="num-col" id="outNightOTPay">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Долоо хоногийн амралтын өдрийн цалин</td>
+                <td>Хөдөлмөрийн тухай хууль 109.2 (1.5x)</td>
+                <td class="num-col" id="outRestPay">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Баяр ёслолын өдрийн цалин</td>
+                <td>Хөдөлмөрийн тухай хууль 109.2 (2.0x)</td>
+                <td class="num-col" id="outHolidayPay">0 ₮</td>
+            </tr>
+            <tr>
+                <td>Нэмэгдэл / Бонус / Шагналт цалин</td>
+                <td>Шууд олгож буй нэмэгдэл орлого</td>
+                <td class="num-col" id="outBonusPay">0 ₮</td>
+            </tr>
+            <tr class="highlight-row">
+                <td>Нийт бодогдсон цалин (Gross Pay)</td>
+                <td>НДШ ба ХХАТ суутгахаас өмнөх нийт дүнгээр тооцогдох цалин</td>
+                <td class="num-col" id="outTotalGross">0 ₮</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- DEDUCTIONS TABLE -->
+    <div class="section-title">4. Суутгал ба Гарт олгох цалингийн тооцоо (Deductions & Net Pay)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Үзүүлэлт</th>
+                <th>Хууль, эрх зүйн үндэслэл / Формула</th>
+                <th class="num-col">Дүн (₮)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Ажилтны нийгмийн даатгалын шимтгэл (НДШ)</td>
+                <td>11.5% (Дээд хязгаар: ХӨДХДХ 792,000₮ × 10 = 7,920,000₮)</td>
+                <td class="num-col" id="outShiitgel">0 ₮</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Татвар ногдуулах орлого (ТНО)</td>
+                <td>Нийт бодогдсон цалин − Ажилтны суутгуулсан НДШ</td>
+                <td class="num-col" id="outTaxableIncome">0 ₮</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Хөнгөлөлт тооцохоос өмнөх ХХАТ</td>
+                <td>Шаталсан хувь: 10M хүртэл 10%, 10M-15M 15%, 15M+ 20%</td>
+                <td class="num-col" id="outTaxBeforeCredit">0 ₮</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Эдлэх татварын хөнгөлөлт</td>
+                <td>Жилийн орлогын шатлалаас хамаарсан сарын хөнгөлөлт (ХХАТ-аас ихгүй)</td>
+                <td class="num-col" id="outCreditApplied">0 ₮</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Суутгуулсан ХХАТ (Эцсийн татвар)</td>
+                <td>Хөнгөлөлт тооцохоос өмнөх ХХАТ − Татварын хөнгөлөлт (Сөрөг болохгүй)</td>
+                <td class="num-col" id="outIncomeTax">0 ₮</td>
+            </tr>
+            <tr class="highlight-row">
+                <td>6</td>
+                <td>Гарт олгох цэвэр цалин (Net Pay)</td>
+                <td>Нийт бодогдсон цалин − НДШ − Суутгуулсан ХХАТ</td>
+                <td class="num-col" id="outNetPay">0 ₮</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- TEST CASES SECTION -->
+    <div class="test-section">
+        <div class="section-title">5. Тооцооллын шалгуур болон туршилтын тохиолдлууд (Test Cases)</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+            Нийгмийн даатгалын ерөнхий хууль (2024.01.01) болон ХХАТ-ын хуулийг legalinfo.mn дээр баталгаажуулсан шалгуур үзүүлэлтүүд.
+        </p>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Туршилтын тохиолдол</th>
+                    <th>Үндсэн цалин</th>
+                    <th>НДШ (11.5%)</th>
+                    <th>Татвар ногдох орлого</th>
+                    <th>ХХАТ (Хөнгөлөлтийн дараа)</th>
+                    <th>Гарт олгох (Net)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Бага цалин (Анхан шат)</td>
+                    <td>800,000 ₮</td>
+                    <td>92,000 ₮</td>
+                    <td>708,000 ₮</td>
+                    <td>50,800 ₮</td>
+                    <td>657,200 ₮</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Дундаж цалин (Бүрэн хөнгөлөлт)</td>
+                    <td>1,500,000 ₮</td>
+                    <td>172,500 ₮</td>
+                    <td>1,327,500 ₮</td>
+                    <td>116,750 ₮</td>
+                    <td>1,210,750 ₮</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Өндөр цалин (Шаталсан хөнгөлөлт)</td>
+                    <td>2,500,000 ₮</td>
+                    <td>287,500 ₮</td>
+                    <td>2,212,500 ₮</td>
+                    <td>207,250 ₮</td>
+                    <td>2,005,250 ₮</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>НДШ Дээд хязгаар тулсан (7.92M)</td>
+                    <td>9,000,000 ₮</td>
+                    <td>910,800 ₮</td>
+                    <td>8,089,200 ₮</td>
+                    <td>808,920 ₮</td>
+                    <td>7,280,280 ₮</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Өндөр орлого (15% ХХАТ шатлал)</td>
+                    <td>12,000,000 ₮</td>
+                    <td>910,800 ₮</td>
+                    <td>11,089,200 ₮</td>
+                    <td>1,163,380 ₮</td>
+                    <td>9,925,820 ₮</td>
+                </tr>
+                <tr style="background-color: #fefce8;">
+                    <td>6</td>
+                    <td>Нэмэлт 1: Хагас сар (11/22 өдөр)</td>
+                    <td>2,500,000 ₮</td>
+                    <td>143,750 ₮</td>
+                    <td>1,106,250 ₮</td>
+                    <td>94,625 ₮</td>
+                    <td>1,011,625 ₮</td>
+                </tr>
+                <tr style="background-color: #fefce8;">
+                    <td>7</td>
+                    <td>Нэмэлт 2: Шөнийн 1 цаг илүү цаг</td>
+                    <td>2,500,000 ₮ (1ч шөнө ИЦ)</td>
+                    <td>289,332 ₮</td>
+                    <td>2,226,593 ₮</td>
+                    <td>208,659 ₮</td>
+                    <td>2,018,602 ₮</td>
+                </tr>
+                <tr style="background-color: #fefce8;">
+                    <td>8</td>
+                    <td>Нэмэлт 3: Баяр ёслолын 1 бүтэн өдөр (8ч)</td>
+                    <td>2,500,000 ₮ (1 өдөр баяр)</td>
+                    <td>300,568 ₮</td>
+                    <td>2,312,895 ₮</td>
+                    <td>217,290 ₮</td>
+                    <td>2,100,553 ₮</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // --- HELPER FUNCTIONS ---
+    function parseNumber(val) {
+        if (!val) return 0;
+        const clean = val.toString().replace(/,/g, '').trim();
+        const parsed = parseFloat(clean);
+        return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function formatNumber(num) {
+        const rounded = Math.round(num);
+        return rounded.toLocaleString('en-US');
+    }
+
+    function setupInputFormatting(elementId) {
+        const input = document.getElementById(elementId);
+        input.addEventListener('input', function(e) {
+            let cursorPosition = this.selectionStart;
+            let originalLength = this.value.length;
+            
+            let cleanVal = this.value.replace(/[^0-9]/g, '');
+            if (cleanVal === '') {
+                this.value = '';
+                calculatePayroll();
+                return;
+            }
+            let formatted = parseInt(cleanVal, 10).toLocaleString('en-US');
+            this.value = formatted;
+
+            let newLength = formatted.length;
+            cursorPosition = cursorPosition + (newLength - originalLength);
+            this.setSelectionRange(cursorPosition, cursorPosition);
+            calculatePayroll();
+        });
+    }
+
+    // --- MAIN CALCULATION ENGINE ---
+    function calculatePayroll() {
+        // 1. Inputs
+        const baseSalary = parseNumber(document.getElementById('baseSalary').value);
+        const workDaysMonth = Math.max(1, parseNumber(document.getElementById('workDaysMonth').value));
+        const daysWorked = Math.max(0, parseNumber(document.getElementById('daysWorked').value));
+        const bonusPay = parseNumber(document.getElementById('bonusPay').value);
+
+        const overtimeHours = Math.max(0, parseNumber(document.getElementById('overtimeHours').value));
+        const nightHours = Math.max(0, parseNumber(document.getElementById('nightHours').value));
+        const nightOvertimeHours = Math.max(0, parseNumber(document.getElementById('nightOvertimeHours').value));
+        const restDayHours = Math.max(0, parseNumber(document.getElementById('restDayHours').value));
+        const holidayHours = Math.max(0, parseNumber(document.getElementById('holidayHours').value));
+
+        // 2. Hourly & Daily Standard Rates (Labour Law Norms)
+        // Article 84.1: Standard work day = 8 hours. Standard monthly hourly rate = Monthly base salary / Total monthly standard hours
+        const dailyRate = baseSalary / workDaysMonth;
+        const hourlyRate = dailyRate / 8;
+
+        // 3. Gross Earnings Calculations (Labour Law Article 109)
+        const workedBasePay = dailyRate * daysWorked;
+        
+        // Article 109.1: Overtime paid at least 1.5 times average hourly rate
+        const overtimePay = overtimeHours * hourlyRate * 1.5;
+
+        // Article 109.3: Night work (22:00-06:00) paid with 1.2 rate supplement or equivalent
+        const nightPay = nightHours * hourlyRate * 1.2;
+
+        // Overlapping Night + Overtime Stacking rule: 1.5 (OT) * 1.2 (Night) = 1.8 multiplier
+        const nightOTPay = nightOvertimeHours * hourlyRate * (1.5 * 1.2);
+
+        // Article 109.2: Rest day work paid at least 1.5 times
+        const restPay = restDayHours * hourlyRate * 1.5;
+
+        // Article 109.2: Public holiday work paid at least 2.0 times
+        const holidayPay = holidayHours * hourlyRate * 2.0;
+
+        // Total Gross Salary
+        const totalGrossSalary = workedBasePay + overtimePay + nightPay + nightOTPay + restPay + holidayPay + bonusPay;
+
+        // 4. Social Insurance Contribution (General Law on Social Insurance 2024)
+        // Article 23.2: Ceiling is 10 times minimum wage (792,000 MNT * 10 = 7,920,000 MNT)
+        const minWageCeiling = 7920000;
+        const socialInsuranceBase = Math.min(totalGrossSalary, minWageCeiling);
+        const socialInsuranceRate = 0.115; // 11.5%
+        const socialInsuranceWithheld = socialInsuranceBase * socialInsuranceRate;
+
+        // 5. Taxable Income
+        const taxableIncome = Math.max(0, totalGrossSalary - socialInsuranceWithheld);
+
+        // 6. Progressive PIT Calculation (Law on Personal Income Tax)
+        let taxBeforeCredit = 0;
+        if (taxableIncome <= 10000000) {
+            taxBeforeCredit = taxableIncome * 0.10;
+        } else if (taxableIncome <= 15000000) {
+            taxBeforeCredit = (10000000 * 0.10) + ((taxableIncome - 10000000) * 0.15);
+        } else {
+            taxBeforeCredit = (10000000 * 0.10) + (5000000 * 0.15) + ((taxableIncome - 15000000) * 0.20);
+        }
+
+        // 7. Monthly Tax Credit Sliding Scale (Annualized taxable income check)
+        const annualTaxableEquivalent = taxableIncome * 12;
+        let eligibleMonthlyCredit = 0;
+
+        if (annualTaxableEquivalent <= 6000000) {
+            eligibleMonthlyCredit = 20000;
+        } else if (annualTaxableEquivalent <= 12000000) {
+            eligibleMonthlyCredit = 18000;
+        } else if (annualTaxableEquivalent <= 18000000) {
+            eligibleMonthlyCredit = 16000;
+        } else if (annualTaxableEquivalent <= 24000000) {
+            eligibleMonthlyCredit = 14000;
+        } else if (annualTaxableEquivalent <= 30000000) {
+            eligibleMonthlyCredit = 12000;
+        } else if (annualTaxableEquivalent <= 36000000) {
+            eligibleMonthlyCredit = 10000;
+        } else {
+            eligibleMonthlyCredit = 0;
+        }
+
+        // Credit applied cannot exceed calculated tax before credit
+        const creditApplied = Math.min(taxBeforeCredit, eligibleMonthlyCredit);
+
+        // Final PIT Withheld
+        const incomeTaxWithheld = Math.max(0, taxBeforeCredit - creditApplied);
+
+        // Net Pay
+        const netPay = totalGrossSalary - socialInsuranceWithheld - incomeTaxWithheld;
+
+        // 8. Update UI Elements
+        document.getElementById('outWorkedBase').innerText = formatNumber(workedBasePay) + ' ₮';
+        document.getElementById('outOvertimePay').innerText = formatNumber(overtimePay) + ' ₮';
+        document.getElementById('outNightPay').innerText = formatNumber(nightPay) + ' ₮';
+        document.getElementById('outNightOTPay').innerText = formatNumber(nightOTPay) + ' ₮';
+        document.getElementById('outRestPay').innerText = formatNumber(restPay) + ' ₮';
+        document.getElementById('outHolidayPay').innerText = formatNumber(holidayPay) + ' ₮';
+        document.getElementById('outBonusPay').innerText = formatNumber(bonusPay) + ' ₮';
+        document.getElementById('outTotalGross').innerText = formatNumber(totalGrossSalary) + ' ₮';
+
+        document.getElementById('outShiitgel').innerText = formatNumber(socialInsuranceWithheld) + ' ₮';
+        document.getElementById('outTaxableIncome').innerText = formatNumber(taxableIncome) + ' ₮';
+        document.getElementById('outTaxBeforeCredit').innerText = formatNumber(taxBeforeCredit) + ' ₮';
+        document.getElementById('outCreditApplied').innerText = formatNumber(creditApplied) + ' ₮';
+        document.getElementById('outIncomeTax').innerText = formatNumber(incomeTaxWithheld) + ' ₮';
+        document.getElementById('outNetPay').innerText = formatNumber(netPay) + ' ₮';
+    }
+
+    // Attach Event Listeners
+    setupInputFormatting('baseSalary');
+    setupInputFormatting('bonusPay');
+
+    ['workDaysMonth', 'daysWorked', 'overtimeHours', 'nightHours', 'nightOvertimeHours', 'restDayHours', 'holidayHours'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculatePayroll);
+    });
+
+    // Initial calculation run
+    calculatePayroll();
+</script>
 </body>
 </html>

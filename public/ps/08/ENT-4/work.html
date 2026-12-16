@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENT-4 | AI камерын системийн судалгаа</title>
+<style>
+:root{
+ --bg:#07111f;--panel:#101f33;--panel2:#172b43;
+ --blue:#42c5f5;--cyan:#8be5ff;--white:#f2f7fc;
+ --muted:#a8b8ca;--line:#29415c;--green:#6ce0b0;
+ --gold:#ffd18a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+header{
+ position:fixed;top:0;left:0;right:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:12px 4%;
+ background:#07111fee;border-bottom:1px solid var(--line)
+}
+.brand{font-weight:900;letter-spacing:2px;color:var(--blue)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button,.control{
+ background:transparent;border:1px solid var(--line);
+ color:var(--muted);padding:8px 10px;border-radius:7px;
+ cursor:pointer;font-size:11px
+}
+nav button.active,nav button:hover,.control:hover{
+ background:var(--blue);color:#07111f
+}
+main{padding-top:60px;padding-bottom:55px}
+.slide{
+ display:none;max-width:1250px;min-height:calc(100vh - 100px);
+ margin:auto;padding:65px 6%;flex-direction:column;justify-content:center
+}
+.slide.active{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;letter-spacing:3px;color:var(--blue);font-weight:bold}
+h1{font-size:clamp(42px,8vw,85px);line-height:1.05;margin:20px 0}
+h2{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:12px 0 20px}
+h3{margin:6px 0 10px;font-size:20px}
+p{color:var(--muted);margin:8px 0}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.lead{font-size:18px;max-width:800px}
+.accent{color:var(--blue)}
+.small{font-size:12px;color:var(--muted)}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.two{grid-template-columns:repeat(2,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:19px
+}
+.card:hover{border-color:var(--blue)}
+.number{font-size:36px;font-weight:900;color:var(--blue)}
+.pill{
+ display:inline-block;padding:4px 9px;border-radius:20px;
+ border:1px solid var(--line);font-size:10px;letter-spacing:1px;
+ color:var(--cyan)
+}
+.pill.green{color:var(--green)}
+.pill.gold{color:var(--gold)}
+.meta{font-size:12px;color:var(--muted);margin:5px 0}
+.meta b{color:#e4f2ff}
+.system{display:flex;flex-direction:column;gap:5px}
+.system a{font-size:12px;margin-top:8px}
+.search{
+ width:min(100%,360px);padding:11px;border-radius:7px;
+ background:var(--panel);border:1px solid var(--line);color:white
+}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.filters button{
+ padding:8px 12px;border-radius:7px;border:1px solid var(--line);
+ background:var(--panel);color:var(--muted);cursor:pointer
+}
+.filters button.active{background:var(--blue);color:#07111f}
+.tablebox{overflow-x:auto;background:var(--panel);border-radius:12px;padding:10px}
+table{width:100%;border-collapse:collapse;min-width:690px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--blue);font-size:12px}
+td{font-size:12px;color:var(--muted)}
+.callout{
+ background:var(--panel2);border-left:3px solid var(--blue);
+ border-radius:5px;padding:16px 19px;margin-top:17px
+}
+.callout b{color:var(--cyan)}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:18px
+}
+.stat strong{font-size:34px;color:var(--blue);display:block}
+footer{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#07111fee;border-top:1px solid var(--line);
+ padding:8px 4%;font-size:12px;color:var(--muted)
+}
+footer button{
+ background:var(--panel2);border:1px solid var(--line);
+ color:white;padding:8px 13px;border-radius:6px;cursor:pointer
+}
+#slideNo{color:var(--blue);font-weight:bold}
+.sources li{font-size:12px;color:var(--muted);margin:9px 0;overflow-wrap:anywhere}
+@media(max-width:850px){
+ header{position:relative;flex-direction:column;align-items:flex-start}
+ main{padding-top:0}
+ .slide{min-height:calc(100vh - 130px);padding:40px 5%}
+ .grid,.two,.four{grid-template-columns:repeat(2,1fr)}
+ footer{position:relative}
+}
+@media(max-width:520px){
+ .grid,.two,.four{grid-template-columns:1fr}
+}
+@media print{
+ header,footer{display:none!important}
+ .slide{display:flex!important;min-height:0;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ENT-4 | AI VISION</div>
+ <nav id="nav"></nav>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="slide active" data-title="Нүүр">
+ <div class="kicker">СУДАЛГААНЫ ТӨСӨЛ · БИЕ ДААЛТ 08</div>
+ <h1>AI КАМЕР<br><span class="accent">ВИДЕО ШИНЖИЛГЭЭ</span></h1>
+ <p class="lead">
+ Зах зээл дээрх болон нээлттэй эхийн 10 AI камер,
+ видео шинжилгээний системийн боломж, үнэ,
+ суурилуулалт, хэрэглээний харьцуулсан судалгаа.
+ </p>
+ <div class="rule"></div>
+ <div class="grid four">
+  <div class="stat"><strong>10</strong>Судалсан систем</div>
+  <div class="stat"><strong>05</strong>Open-source</div>
+  <div class="stat"><strong>05</strong>Commercial</div>
+  <div class="stat"><strong>02</strong>Сонгосон систем</div>
+ </div>
+ <p style="margin-top:28px"><b>Баг: ENT-4</b></p>
+ <p>Уянга.Х · Төгөлдөр.Э · Цээмаа.А</p>
+ <p class="small">Монгол Улс · 2026 он</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Асуудал">
+ <div class="kicker">01 / СУДАЛГААНЫ ҮНДЭСЛЭЛ</div>
+ <h2>Яагаад AI камер <span class="accent">хэрэгтэй вэ?</span></h2>
+ <p class="lead">
+ Уламжлалт CCTV камер бичлэг хийдэг боловч олон цагийн
+ бичлэгийг хүн гараар шалгах нь цаг хугацаа их шаарддаг.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <div class="number">01</div>
+   <h3>Хяналтын ачаалал</h3>
+   <p>Олон камерын дүрсийг зэрэг хянахад ажилтны ачаалал нэмэгддэг.</p>
+  </div>
+  <div class="card">
+   <div class="number">02</div>
+   <h3>Цаг хугацаа</h3>
+   <p>Тодорхой үйл явдлыг олон цагийн бичлэгээс хайх шаардлага гардаг.</p>
+  </div>
+  <div class="card">
+   <div class="number">03</div>
+   <h3>Хуурамч мэдэгдэл</h3>
+   <p>Энгийн хөдөлгөөн мэдрэгч салхи, гэрэл, сүүдрээс шалтгаалан мэдэгдэл үүсгэж болно.</p>
+  </div>
+ </div>
+ <div class="callout">
+  <b>Судалгааны зорилго:</b> Үнэ, боломж, суурилуулалт болон ашиглалтын нөхцөлөөр
+  ялгаатай 10 системийг харьцуулж, тохиромжтой 2 системийг сонгох.
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="AI технологи">
+ <div class="kicker">02 / ТЕХНОЛОГИЙН ОЙЛГОЛТ</div>
+ <h2>AI видео шинжилгээ <span class="accent">хэрхэн ажилладаг вэ?</span></h2>
+ <div class="grid four">
+  <div class="card"><div class="number">01</div><h3>Дүрс авах</h3><p>Камер видео дүрс дамжуулна.</p></div>
+  <div class="card"><div class="number">02</div><h3>Боловсруулах</h3><p>AI алгоритм дүрсний мэдээллийг боловсруулна.</p></div>
+  <div class="card"><div class="number">03</div><h3>Илрүүлэх</h3><p>Тохируулсан объект, үйл явдлыг танина.</p></div>
+  <div class="card"><div class="number">04</div><h3>Мэдэгдэх</h3><p>Бичлэг хадгалах, хайх, мэдэгдэл илгээх боломжтой.</p></div>
+ </div>
+ <div class="rule"></div>
+ <h3>Үндсэн боломжууд</h3>
+ <div class="grid">
+  <div class="card"><b class="accent">Объект илрүүлэх</b><p>Хүн, машин болон дэмжигдсэн объект.</p></div>
+  <div class="card"><b class="accent">Хөдөлгөөн илрүүлэх</b><p>Тодорхой бүсийн хөдөлгөөн, үйл явдал.</p></div>
+  <div class="card"><b class="accent">Видео хайлт</b><p>Бичлэг дотроос үйл явдлыг хурдан олох.</p></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Open-source 1–5">
+ <div class="kicker">03 / НЭЭЛТТЭЙ ЭХИЙН СИСТЕМҮҮД</div>
+ <h2>Open-source <span class="accent">5 систем</span></h2>
+ <div class="grid two">
+  <div class="card system">
+   <span class="pill green">01 · OPEN-SOURCE</span>
+   <h3>Frigate</h3>
+   <p>Орон нутгийн сервер дээр ажиллах AI видео бичлэгийн систем.</p>
+   <div class="meta"><b>Боломж:</b> Хүн, машин зэрэг объект илрүүлэх, бүс тохируулах, үйл явдлын бичлэг.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> MQTT болон бусад интеграц.</div>
+   <div class="meta"><b>Суулгалт:</b> Linux сервер, Docker; камерын видео урсгал.</div>
+   <div class="meta"><b>Үнэ:</b> Үндсэн программ үнэгүй. Төхөөрөмж, хадгалалт тусдаа.</div>
+   <a href="https://docs.frigate.video/" target="_blank">Албан ёсны баримт бичиг ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill green">02 · OPEN-SOURCE</span>
+   <h3>ZoneMinder</h3>
+   <p>Олон камерын дүрс бичлэг, хяналтыг удирдах систем.</p>
+   <div class="meta"><b>Боломж:</b> Видео бичлэг, хөдөлгөөн илрүүлэлт, нэмэлт AI интеграц.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Үйл явдалд суурилсан мэдэгдэл, интеграц.</div>
+   <div class="meta"><b>Суулгалт:</b> Linux сервер, тохирох камер.</div>
+   <div class="meta"><b>Үнэ:</b> Программ үнэгүй. Техник хангамж тусдаа.</div>
+   <a href="https://zoneminder.com/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill green">03 · OPEN-SOURCE</span>
+   <h3>Shinobi</h3>
+   <p>AI detector plugin ашиглан өргөтгөх боломжтой NVR систем.</p>
+   <div class="meta"><b>Боломж:</b> Хөдөлгөөн илрүүлэх, AI plugin, камерын удирдлага.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Email, Telegram зэрэг тохируулгатай интеграц.</div>
+   <div class="meta"><b>Суулгалт:</b> Linux, Windows, macOS болон Docker.</div>
+   <div class="meta"><b>Үнэ:</b> Community хувилбар бий; нэмэлт үйлчилгээ төлбөртэй байж болно.</div>
+   <a href="https://shinobi.video/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill green">04 · OPEN-SOURCE</span>
+   <h3>Viseron</h3>
+   <p>Өөрийн сервер дээр ажиллуулах видео хяналт, компьютер харааны систем.</p>
+   <div class="meta"><b>Боломж:</b> Объект болон хөдөлгөөн илрүүлэх боломжууд.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Интеграц, тохиргооноос хамаарна.</div>
+   <div class="meta"><b>Суулгалт:</b> Docker эсвэл тохирох локал сервер.</div>
+   <div class="meta"><b>Үнэ:</b> Программ үнэгүй. Техник хангамж тусдаа.</div>
+   <a href="https://github.com/roflcoopter/viseron" target="_blank">GitHub ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill green">05 · OPEN-SOURCE</span>
+   <h3>Kerberos Agent</h3>
+   <p>Камерын бичлэг, хяналтын зориулалттай нээлттэй эхийн агент.</p>
+   <div class="meta"><b>Боломж:</b> Камерын дүрс авах, бичлэг болон үйл явдлын боловсруулалт.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Kerberos экосистемийн интеграцаас хамаарна.</div>
+   <div class="meta"><b>Суулгалт:</b> Docker, Raspberry Pi болон тохирох орчин.</div>
+   <div class="meta"><b>Үнэ:</b> Agent-ийн үндсэн хувилбар нээлттэй эхтэй.</div>
+   <a href="https://kerberos.io/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Commercial 6–10">
+ <div class="kicker">04 / АРИЛЖААНЫ СИСТЕМҮҮД</div>
+ <h2>Commercial <span class="accent">5 систем</span></h2>
+ <div class="grid two">
+  <div class="card system">
+   <span class="pill gold">06 · COMMERCIAL</span>
+   <h3>Hikvision AcuSense</h3>
+   <p>Хүн болон тээврийн хэрэгслийг ялган илрүүлэх технологитой камерын бүтээгдэхүүний цуврал.</p>
+   <div class="meta"><b>Боломж:</b> Дэмжигдсэн загварт хүн, машин ангилах.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Тохируулсан үйл явдлын мэдэгдэл.</div>
+   <div class="meta"><b>Суулгалт:</b> Тохирох камер болон NVR төхөөрөмж.</div>
+   <div class="meta"><b>Үнэ:</b> Загвар, нягтаршил, борлуулагчаас хамаарна.</div>
+   <a href="https://www.hikvision.com/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill gold">07 · COMMERCIAL</span>
+   <h3>Dahua WizSense</h3>
+   <p>AI-д суурилсан ухаалаг хяналт, үйл явдлын илрүүлэлтийн бүтээгдэхүүний цуврал.</p>
+   <div class="meta"><b>Боломж:</b> Тохирох загварт хүн, машин ангилах.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Сэрүүлэг, үйл явдлын хайлт.</div>
+   <div class="meta"><b>Суулгалт:</b> Тохирох камер болон NVR.</div>
+   <div class="meta"><b>Үнэ:</b> Загвар, нийлүүлэгчээс хамаарна.</div>
+   <a href="https://www.dahuasecurity.com/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill gold">08 · COMMERCIAL</span>
+   <h3>Verkada</h3>
+   <p>Cloud удирдлагатай хамгаалалт, видео шинжилгээний платформ.</p>
+   <div class="meta"><b>Боломж:</b> Видео хайлт болон AI аналитик, бүтээгдэхүүн, лицензээс хамаарна.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Cloud мэдэгдэл болон үйл явдлын удирдлага.</div>
+   <div class="meta"><b>Суулгалт:</b> Verkada камер, cloud удирдлага.</div>
+   <div class="meta"><b>Үнэ:</b> Камерын төхөөрөмж + лиценз; үнийн санал авна.</div>
+   <a href="https://www.verkada.com/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill gold">09 · COMMERCIAL</span>
+   <h3>Avigilon Alta</h3>
+   <p>Cloud видео удирдлага, ухаалаг хайлт, шинжилгээний платформ.</p>
+   <div class="meta"><b>Боломж:</b> Хүн, тээврийн хэрэгсэл, үйл явдлын аналитик; бүтээгдэхүүнээс хамаарна.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Үйл явдлын мэдэгдэл болон хайлт.</div>
+   <div class="meta"><b>Суулгалт:</b> Cloud систем, дэмжигдсэн камер, холбогч төхөөрөмж.</div>
+   <div class="meta"><b>Үнэ:</b> Лиценз болон төхөөрөмжийн үнийн санал шаардлагатай.</div>
+   <a href="https://www.avigilon.com/alta" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+  <div class="card system">
+   <span class="pill gold">10 · COMMERCIAL</span>
+   <h3>Eagle Eye Networks</h3>
+   <p>Cloud видео хяналт, камерын удирдлагын платформ.</p>
+   <div class="meta"><b>Боломж:</b> Видео удирдлага болон дэмжигдсэн аналитик интеграц.</div>
+   <div class="meta"><b>Мэдэгдэл:</b> Тохируулсан үйл явдлын мэдэгдэл.</div>
+   <div class="meta"><b>Суулгалт:</b> Cloud платформ, тохирох камер, bridge төхөөрөмж.</div>
+   <div class="meta"><b>Үнэ:</b> Үйлчилгээний багц болон төхөөрөмжөөс хамаарна.</div>
+   <a href="https://www.een.com/" target="_blank">Албан ёсны сайт ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Харьцуулалт">
+ <div class="kicker">05 / ХАРЬЦУУЛСАН СУДАЛГАА</div>
+ <h2>10 системийн <span class="accent">харьцуулалт</span></h2>
+ <div class="tablebox">
+ <table>
+ <thead><tr><th>Систем</th><th>Ангилал</th><th>Үндсэн боломж</th><th>Суулгалт</th><th>Үнийн загвар</th></tr></thead>
+ <tbody>
+ <tr><td>Frigate</td><td>Open</td><td>AI объект илрүүлэх</td><td>Локал</td><td>Программ үнэгүй</td></tr>
+ <tr><td>ZoneMinder</td><td>Open</td><td>Хөдөлгөөн, интеграц</td><td>Локал</td><td>Программ үнэгүй</td></tr>
+ <tr><td>Shinobi</td><td>Open</td><td>AI plugin</td><td>Локал</td><td>Community / нэмэлт үйлчилгээ</td></tr>
+ <tr><td>Viseron</td><td>Open</td><td>Компьютер хараа</td><td>Локал</td><td>Программ үнэгүй</td></tr>
+ <tr><td>Kerberos Agent</td><td>Open</td><td>Камерын агент</td><td>Edge / Docker</td><td>Үндсэн агент үнэгүй</td></tr>
+ <tr><td>Hikvision</td><td>Commercial</td><td>Хүн / машин ангилах</td><td>Камер / NVR</td><td>Төхөөрөмж худалдан авна</td></tr>
+ <tr><td>Dahua</td><td>Commercial</td><td>Хүн / машин ангилах</td><td>Камер / NVR</td><td>Төхөөрөмж худалдан авна</td></tr>
+ <tr><td>Verkada</td><td>Commercial</td><td>AI видео аналитик</td><td>Cloud</td><td>Төхөөрөмж + лиценз</td></tr>
+ <tr><td>Avigilon Alta</td><td>Commercial</td><td>Ухаалаг видео аналитик</td><td>Cloud</td><td>Лиценз + төхөөрөмж</td></tr>
+ <tr><td>Eagle Eye</td><td>Commercial</td><td>Cloud видео удирдлага</td><td>Cloud / Bridge</td><td>Захиалга + төхөөрөмж</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="callout">
+  <b>Гол ялгаа:</b> Open-source системд хэрэглэгч өөрөө сервер, тохиргоо, хадгалалтаа удирддаг.
+  Commercial системд үйлдвэрлэгчийн бүтээгдэхүүн, лиценз, дэмжлэгийн үйлчилгээ чухал байр суурь эзэлдэг.
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Суулгалт">
+ <div class="kicker">06 / ТЕХНИКИЙН ШААРДЛАГА</div>
+ <h2>Боломж, мэдэгдэл ба <span class="accent">суурилуулалт</span></h2>
+ <div class="grid">
+  <div class="card"><h3>Камер</h3><p>IP камер, RTSP видео урсгал болон шаардлагатай тохиолдолд ONVIF нийцтэй байдал.</p></div>
+  <div class="card"><h3>Сервер</h3><p>Локал системд CPU, RAM, хадгалалт болон шаардлагатай үед GPU / AI accelerator.</p></div>
+  <div class="card"><h3>Сүлжээ</h3><p>Тогтвортой LAN, интернет болон камерын сүлжээний хамгаалалт.</p></div>
+  <div class="card"><h3>Мэдэгдэл</h3><p>Email, MQTT, webhook, гар утасны апп болон бусад интеграц.</p></div>
+  <div class="card"><h3>Хадгалалт</h3><p>HDD, SSD, NAS эсвэл cloud хадгалалт.</p></div>
+  <div class="card"><h3>Аюулгүй байдал</h3><p>Нууц үг, хэрэглэгчийн эрх, шинэчлэлт, шифрлэлт, нууцлал.</p></div>
+ </div>
+ <div class="callout"><b>Анхаарах зүйл:</b> Бүх боломж бүх загварт байдаггүй. Камер, firmware, лиценз болон программын хувилбарыг шалгах шаардлагатай.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Үнэ">
+ <div class="kicker">07 / ҮНИЙН СУДАЛГАА</div>
+ <h2>Үнэ ба нийт <span class="accent">зардал</span></h2>
+ <div class="grid two">
+  <div class="card">
+   <span class="pill green">OPEN-SOURCE</span>
+   <h3>Нээлттэй эхийн загвар</h3>
+   <div class="number">0₮*</div>
+   <p>Үндсэн программ үнэгүй байж болох ч системийг ажиллуулах тоног төхөөрөмж шаардлагатай.</p>
+   <div class="rule"></div>
+   <p>• IP камер</p>
+   <p>• Сервер эсвэл компьютер</p>
+   <p>• HDD / SSD хадгалалт</p>
+   <p>• Сүлжээний төхөөрөмж</p>
+   <p>• Цахилгаан, засвар үйлчилгээ</p>
+  </div>
+  <div class="card">
+   <span class="pill gold">COMMERCIAL</span>
+   <h3>Арилжааны загвар</h3>
+   <div class="number">Үнийн санал</div>
+   <p>Камер, лиценз, cloud үйлчилгээ болон суурилуулалтын төлбөр гарч болно.</p>
+   <div class="rule"></div>
+   <p>• Камерын төхөөрөмж</p>
+   <p>• Программ хангамжийн лиценз</p>
+   <p>• Cloud захиалга</p>
+   <p>• Хадгалалтын төлбөр</p>
+   <p>• Суурилуулалт, техникийн дэмжлэг</p>
+  </div>
+ </div>
+ <div class="callout">
+  <b>Үнийн нягтлал:</b> Үйлдвэрлэгчдийн бүх бүтээгдэхүүн ижил үнэтэй биш.
+  Монгол төгрөгөөр бодит төсөв гаргахын тулд тухайн загварын төхөөрөмж,
+  лиценз, хадгалалт, суурилуулалтын бичгээр баталгаажсан үнийн санал авах хэрэгтэй.
+ </div>
+ <p class="small">*0₮ гэдэг нь зөвхөн үндсэн программын лицензийн төлбөргүй гэсэн утгатай. Тоног төхөөрөмж үнэгүй гэсэн үг биш.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Монгол дахь хэрэглээ">
+ <div class="kicker">08 / МОНГОЛЫН ЗАХ ЗЭЭЛ</div>
+ <h2>Монголд ашиглах <span class="accent">боломж</span></h2>
+ <div class="grid">
+  <div class="card"><h3>Дэлгүүр</h3><p>Үйл явдлын бичлэг хайх, хүн болон тээврийн хэрэгсэл илрүүлэх боломж.</p></div>
+  <div class="card"><h3>Их сургууль</h3><p>Кампусын хяналт, үйл явдлын бичлэгийн хяналт.</p></div>
+  <div class="card"><h3>Агуулах</h3><p>Тээврийн хэрэгсэл, хөдөлгөөн, хязгаарлагдсан бүсийн хяналт.</p></div>
+ </div>
+ <div class="grid two" style="margin-top:15px">
+  <div class="card">
+   <h3>Өөрийн сервер дээр ажиллуулах</h3>
+   <p>Frigate, ZoneMinder, Shinobi, Viseron, Kerberos Agent зэрэг программын хувьд тохирох компьютер, камер, сүлжээтэй бол Монголд өөрөө суурилуулах боломжтой.</p>
+  </div>
+  <div class="card">
+   <h3>Арилжааны бүтээгдэхүүн авах</h3>
+   <p>Hikvision болон Dahua бүтээгдэхүүний загвар, баталгаа, нөөц, суурилуулалтыг Монгол дахь CCTV нийлүүлэгчдээс лавлах боломжтой.</p>
+  </div>
+ </div>
+ <div class="callout">
+  <b>Нягтлах шаардлагатай:</b> Verkada, Avigilon Alta, Eagle Eye Networks-ийн Монгол дахь
+  албан ёсны борлуулагч, үйлчилгээ, баталгаат засвар, бодит үнийг энэ судалгаанд
+  баталгаажуулаагүй. Үйлдвэрлэгчээс шууд лавлах шаардлагатай.
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Frigate сонголт">
+ <div class="kicker">09 / СИСТЕМИЙН СОНГОЛТ 01</div>
+ <span class="pill green">OPEN-SOURCE СОНГОЛТ</span>
+ <h2>Яагаад <span class="accent">Frigate</span> вэ?</h2>
+ <p class="lead">Монголын жижиг байгууллага, туршилтын төсөлд локал AI систем судлахад тохиромжтой сонголт.</p>
+ <div class="grid two">
+  <div class="card">
+   <h3>Давуу тал</h3>
+   <p>✓ Үндсэн программ нээлттэй эхтэй</p>
+   <p>✓ Локал сервер дээр ажиллуулах боломжтой</p>
+   <p>✓ Объект илрүүлэлт, бүсийн тохиргоо</p>
+   <p>✓ MQTT болон Home Assistant интеграц</p>
+   <p>✓ Видео мэдээллийг өөрийн орчинд хадгалах боломж</p>
+  </div>
+  <div class="card">
+   <h3>Сул тал</h3>
+   <p>• Анхны тохиргоо техникийн мэдлэг шаардана</p>
+   <p>• Сервер, хадгалалт худалдан авах шаардлагатай</p>
+   <p>• AI боловсруулах төхөөрөмжийн зардал гарч болно</p>
+   <p>• Засвар үйлчилгээ хэрэглэгчийн хариуцлага</p>
+  </div>
+ </div>
+ <div class="callout"><b>Сонгосон үндэслэл:</b> Лицензийн үндсэн зардал бага, өөрийн сервер дээр турших боломжтой, AI объект илрүүлэлтийн судалгаанд тохиромжтой.</div>
+ <p><a href="https://docs.frigate.video/" target="_blank">Frigate албан ёсны баримт бичиг ↗</a></p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Verkada сонголт">
+ <div class="kicker">10 / СИСТЕМИЙН СОНГОЛТ 02</div>
+ <span class="pill gold">COMMERCIAL СОНГОЛТ</span>
+ <h2>Яагаад <span class="accent">Verkada</span> вэ?</h2>
+ <p class="lead">Cloud удирдлагатай арилжааны камерын системийн жишээ болгон сонгосон.</p>
+ <div class="grid two">
+  <div class="card">
+   <h3>Давуу тал</h3>
+   <p>✓ Камер болон cloud удирдлага нэг экосистемд</p>
+   <p>✓ Видео хайлт, аналитикийн боломж</p>
+   <p>✓ Төвлөрсөн удирдлага</p>
+   <p>✓ Үйлдвэрлэгчийн техникийн дэмжлэгийн сонголт</p>
+  </div>
+  <div class="card">
+   <h3>Сул тал</h3>
+   <p>• Төхөөрөмж болон лицензийн зардалтай</p>
+   <p>• Үйлдвэрлэгчийн экосистемээс хамаарна</p>
+   <p>• Интернет болон үйлчилгээний хүртээмж чухал</p>
+   <p>• Монгол дахь үйлчилгээ, борлуулалтыг лавлах шаардлагатай</p>
+  </div>
+ </div>
+ <div class="callout"><b>Сонгосон үндэслэл:</b> Frigate-тай харьцуулахад cloud үйлчилгээ, арилжааны лиценз, үйлдвэрлэгчийн дэмжлэгийн ялгааг харуулах боломжтой.</div>
+ <p><a href="https://www.verkada.com/" target="_blank">Verkada албан ёсны сайт ↗</a></p>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Эцсийн харьцуулалт">
+ <div class="kicker">11 / ШИЙДВЭР ГАРГАЛТ</div>
+ <h2>Frigate ба Verkada <span class="accent">харьцуулалт</span></h2>
+ <div class="tablebox">
+ <table>
+ <thead><tr><th>Шалгуур</th><th>Frigate</th><th>Verkada</th></tr></thead>
+ <tbody>
+ <tr><td>Системийн төрөл</td><td>Open-source</td><td>Commercial</td></tr>
+ <tr><td>Боловсруулалт</td><td>Локал</td><td>Cloud төвтэй</td></tr>
+ <tr><td>Үндсэн программын төлбөр</td><td>Үнэгүй</td><td>Лиценз шаардлагатай</td></tr>
+ <tr><td>Төхөөрөмж</td><td>Хэрэглэгч сонгоно</td><td>Verkada төхөөрөмжийн экосистем</td></tr>
+ <tr><td>Тохиргоо</td><td>Техникийн мэдлэг шаардана</td><td>Удирдлагын бэлэн платформ</td></tr>
+ <tr><td>Өгөгдлийн удирдлага</td><td>Өөрийн орчинд хадгалах боломж</td><td>Cloud үйлчилгээний нөхцөлөөс хамаарна</td></tr>
+ <tr><td>Зардал</td><td>Төхөөрөмж, хадгалалт</td><td>Төхөөрөмж, лиценз, үйлчилгээ</td></tr>
+ <tr><td>Тохиромжтой хэрэглээ</td><td>Туршилт, өөрийн сервер</td><td>Байгууллагын cloud хяналт</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="callout"><b>Дүгнэлт:</b> Бага төсөвтэй, өөрийн сервер дээр турших хэрэглээнд Frigate-ийг; бэлэн cloud удирдлага, үйлдвэрлэгчийн үйлчилгээ шаардлагатай байгууллагад Verkada-г судалж үзэх нь тохиромжтой.</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Дүгнэлт ба эх сурвалж">
+ <div class="kicker">12 / ДҮГНЭЛТ</div>
+ <h2>Судалгааны <span class="accent">үр дүн</span></h2>
+ <div class="grid">
+  <div class="card"><div class="number">01</div><h3>Боломж</h3><p>AI камер нь үйл явдал илрүүлэх, бичлэг хайх, хяналтын ажлыг хөнгөвчлөх боломжтой.</p></div>
+  <div class="card"><div class="number">02</div><h3>Суурилуулалт</h3><p>Локал болон cloud шийдэл нь техник хангамж, сүлжээ, өгөгдлийн удирдлагаараа ялгаатай.</p></div>
+  <div class="card"><div class="number">03</div><h3>Зардал</h3><p>Төхөөрөмж, лиценз, хадгалалт, суурилуулалт, засвар үйлчилгээг хамтад нь тооцох хэрэгтэй.</p></div>
+ </div>
+ <div class="callout"><b>Эцсийн дүгнэлт:</b> Бүх байгууллагад тохирох ганц систем байхгүй. Сонголтыг төсөв, камерын нийцэл, нууцлал, AI боломж болон техникийн дэмжлэгт тулгуурлан хийх шаардлагатай.</div>
+ <h3 style="margin-top:22px">Эх сурвалж</h3>
+ <div class="grid two">
+  <div class="card">
+   <b>Open-source</b>
+   <ul class="sources">
+    <li><a href="https://docs.frigate.video/" target="_blank">Frigate documentation</a></li>
+    <li><a href="https://zoneminder.com/" target="_blank">ZoneMinder</a></li>
+    <li><a href="https://shinobi.video/" target="_blank">Shinobi</a></li>
+    <li><a href="https://github.com/roflcoopter/viseron" target="_blank">Viseron GitHub</a></li>
+    <li><a href="https://kerberos.io/" target="_blank">Kerberos.io</a></li>
+   </ul>
+  </div>
+  <div class="card">
+   <b>Commercial</b>
+   <ul class="sources">
+    <li><a href="https://www.hikvision.com/" target="_blank">Hikvision</a></li>
+    <li><a href="https://www.dahuasecurity.com/" target="_blank">Dahua</a></li>
+    <li><a href="https://www.verkada.com/" target="_blank">Verkada</a></li>
+    <li><a href="https://www.avigilon.com/alta" target="_blank">Avigilon Alta</a></li>
+    <li><a href="https://www.een.com/" target="_blank">Eagle Eye Networks</a></li>
+   </ul>
+  </div>
+ </div>
+ <p class="small">Бүтээгдэхүүний боломж, үнэ нь загвар, лиценз, хувилбар болон бүс нутгаас хамаарна. Монгол дахь бодит үнэ, нийлүүлэлтийг борлуулагчаас нягтлах шаардлагатай.</p>
+ <h3>Баярлалаа!</h3>
+ <p>ENT-4 · Уянга.Х · Төгөлдөр.Э · Цээмаа.А</p>
+</section>
+
+</main>
+
+<footer>
+ <span>ENT-4 | AI КАМЕРЫН СУДАЛГАА</span>
+ <div style="display:flex;gap:8px;align-items:center">
+  <button onclick="previous()">← Өмнөх</button>
+  <span id="slideNo">01 / 13</span>
+  <button onclick="next()">Дараах →</button>
+ </div>
+ <button onclick="window.print()">PDF хэвлэх</button>
+</footer>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const nav=document.getElementById('nav');
+let current=0;
+
+slides.forEach((slide,i)=>{
+ const button=document.createElement('button');
+ button.textContent=String(i+1).padStart(2,'0');
+ button.title=slide.dataset.title;
+ button.onclick=()=>show(i);
+ nav.appendChild(button);
+});
+
+function show(index){
+ current=Math.max(0,Math.min(slides.length-1,index));
+ slides.forEach((slide,i)=>{
+  slide.classList.toggle('active',i===current);
+ });
+ [...nav.children].forEach((button,i)=>{
+  button.classList.toggle('active',i===current);
+ });
+ document.getElementById('slideNo').textContent=
+  String(current+1).padStart(2,'0')+' / '+slides.length;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(){show(current+1)}
+function previous(){show(current-1)}
+
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();previous()}
+});
+show(0);
+</script>
+</body>
+</html>

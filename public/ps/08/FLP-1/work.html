@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-тай хяналтын камерын системүүд</title>
+<meta name="claude:search" content="AI-тай CCTV хяналтын камерын 12 системийг харьцуулсан HTML слайд танилцуулга. Open-source болон арилжааны системийн AI боломж, alert, суулгах орчин, үнийг хүснэгт, баганан графикаар үзүүлнэ. Сумаар эсвэл товчоор слайд солино. Video surveillance, NVR comparison deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1114);--ink:light-dark(#0e1114,#eef1f3);--mute:light-dark(#5a636b,#9aa4ad);--line:light-dark(#dfe3e6,#252b31);--card:light-dark(#f3f5f6,#161b20);--rec:#e8392c;--teal:light-dark(#0f7d72,#3cc2b2);--teal-bg:light-dark(#e3f4f1,#10302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.6vw,44px);margin-bottom:22px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--teal)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#deck{display:flex;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100vh;scroll-snap-align:start;overflow-y:auto;padding:clamp(24px,5vw,64px) clamp(18px,6vw,88px) 96px;display:flex;flex-direction:column;justify-content:safe center}
+.in{width:100%;max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,21px);max-width:62ch;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px}
+.card p{margin:6px 0 0}
+.card ul{margin:8px 0 0;padding-left:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--teal-bg);color:var(--teal);margin-bottom:10px}
+.tag.c{background:light-dark(#fdeceb,#3a1714);color:var(--rec)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.big{font-family:"Inter Tight",sans-serif;font-size:clamp(34px,4.5vw,58px);font-weight:700;line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;pointer-events:none}
+nav *{pointer-events:auto}
+nav button{min-width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Inter,sans-serif;cursor:pointer}
+nav button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#count{font-size:14px;color:var(--mute);min-width:64px;text-align:center}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4e8eb"/><stop offset="1" stop-color="#aeb7be"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a444d"/><stop offset="1" stop-color="#14191d"/></linearGradient>
+<radialGradient id="gL" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#7ff0e2"/><stop offset=".45" stop-color="#127a8a"/><stop offset="1" stop-color="#061a20"/></radialGradient>
+<radialGradient id="gG" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5b6872" stop-opacity=".9"/><stop offset="1" stop-color="#0c1013" stop-opacity=".95"/></radialGradient>
+</defs>
+<symbol id="lens" viewBox="-14 -14 28 28"><circle r="14" fill="#0b0f12"/><circle r="10" fill="#1d252b"/><circle r="7" fill="url(#gL)"/><circle cx="-3" cy="-3" r="2" fill="#fff" opacity=".8"/></symbol>
+<symbol id="i-bullet" viewBox="0 0 220 130">
+<ellipse cx="110" cy="118" rx="80" ry="6" fill="#000" opacity=".25"/>
+<rect x="176" y="26" width="26" height="70" rx="8" fill="url(#gB)"/>
+<path d="M178 60 L150 72 L150 82 L178 72 Z" fill="#c3cbd1"/>
+<rect x="46" y="44" width="122" height="44" rx="20" fill="url(#gB)"/>
+<rect x="36" y="34" width="140" height="14" rx="7" fill="#f6f8f9"/>
+<rect x="38" y="47" width="22" height="38" rx="10" fill="url(#gD)"/>
+<use href="#lens" x="34" y="52" width="30" height="30"/>
+<circle cx="66" cy="54" r="2.4" fill="#e8392c" opacity=".85"/><circle cx="66" cy="78" r="2.4" fill="#e8392c" opacity=".85"/>
+<rect x="120" y="76" width="34" height="4" rx="2" fill="#aeb7be"/>
+<circle cx="150" cy="60" r="3" fill="#3cc2b2"/>
+</symbol>
+<symbol id="i-dome" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="76" ry="6" fill="#000" opacity=".25"/>
+<rect x="36" y="22" width="148" height="18" rx="9" fill="url(#gB)"/>
+<path d="M46 40 h128 a64 64 0 0 1 -128 0 Z" fill="url(#gG)"/>
+<circle cx="110" cy="62" r="30" fill="url(#gD)"/>
+<use href="#lens" x="94" y="48" width="32" height="32"/>
+<path d="M62 46 a54 54 0 0 0 18 30" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-turret" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="70" ry="6" fill="#000" opacity=".25"/>
+<ellipse cx="110" cy="104" rx="66" ry="14" fill="url(#gB)"/>
+<path d="M58 98 a52 52 0 0 1 104 0" fill="#d5dbe0"/>
+<circle cx="110" cy="64" r="42" fill="url(#gB)"/>
+<circle cx="100" cy="66" r="25" fill="url(#gD)"/>
+<use href="#lens" x="84" y="50" width="32" height="32"/>
+<circle cx="126" cy="50" r="3" fill="#e8392c"/>
+<path d="M82 36 a42 42 0 0 1 40 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+</symbol>
+<symbol id="i-server" viewBox="0 0 220 130">
+<ellipse cx="110" cy="120" rx="80" ry="6" fill="#000" opacity=".25"/>
+<rect x="38" y="30" width="144" height="34" rx="7" fill="url(#gD)"/>
+<rect x="38" y="70" width="144" height="34" rx="7" fill="url(#gD)"/>
+<g fill="#3cc2b2"><circle cx="54" cy="47" r="4"/><circle cx="54" cy="87" r="4"/></g>
+<circle cx="68" cy="47" r="4" fill="#e8392c"/><circle cx="68" cy="87" r="4" fill="#5b6872"/>
+<g fill="#5b6872"><rect x="96" y="40" width="74" height="4" rx="2"/><rect x="96" y="50" width="74" height="4" rx="2"/><rect x="96" y="80" width="74" height="4" rx="2"/><rect x="96" y="90" width="74" height="4" rx="2"/></g>
+</symbol>
+<symbol id="i-pc" viewBox="0 0 220 130">
+<ellipse cx="110" cy="122" rx="60" ry="5" fill="#000" opacity=".25"/>
+<rect x="34" y="12" width="152" height="94" rx="8" fill="url(#gB)"/>
+<rect x="42" y="20" width="136" height="76" rx="3" fill="#0e1114"/>
+<g fill="#1f2a32"><rect x="46" y="24" width="63" height="33"/><rect x="111" y="24" width="63" height="33"/><rect x="46" y="59" width="63" height="33"/><rect x="111" y="59" width="63" height="33"/></g>
+<rect x="64" y="30" width="18" height="24" fill="none" stroke="#3cc2b2" stroke-width="2"/>
+<rect x="126" y="70" width="34" height="16" fill="none" stroke="#e8392c" stroke-width="2"/>
+<path d="M96 106 h28 l6 12 h-40 Z" fill="#c3cbd1"/>
+</symbol>
+<symbol id="i-cloud" viewBox="0 0 220 130">
+<path d="M70 70 a24 24 0 0 1 8 -46 a32 32 0 0 1 60 6 a22 22 0 0 1 14 40 Z" fill="url(#gB)"/>
+<path d="M92 56 l12 10 l22 -20" stroke="#0f7d72" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 72 v14" stroke="#aeb7be" stroke-width="4" stroke-dasharray="3 4"/>
+<rect x="76" y="88" width="68" height="10" rx="5" fill="url(#gB)"/>
+<path d="M84 98 h52 a26 26 0 0 1 -52 0 Z" fill="url(#gG)"/>
+<use href="#lens" x="100" y="96" width="20" height="20"/>
+</symbol>
+</svg>
+<div id="deck">
+
+<!-- 1 Cover -->
+<style>
+.cover{position:relative;background:#0e1114;color:#eef1f3;justify-content:space-between;padding-top:clamp(70px,9vh,100px);padding-bottom:100px}
+.cover .screen{position:absolute;inset:0;z-index:0}
+.cover .screen svg{width:100%;height:100%;display:block}
+.cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(8,10,12,.8) 0%,rgba(8,10,12,.3) 30%,rgba(8,10,12,0) 50%),linear-gradient(to top,rgba(8,10,12,.75) 0%,rgba(8,10,12,0) 28%)}
+.hud{position:absolute;z-index:2;top:clamp(18px,3vw,34px);left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;justify-content:space-between;font:500 14px Inter,sans-serif;color:#c9d0d6;letter-spacing:.02em}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+.live::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--rec);animation:blink 1.4s infinite}
+.vf{position:absolute;inset:clamp(10px,2vw,22px);z-index:2;pointer-events:none}
+.vf i{position:absolute;width:34px;height:34px;border:2px solid rgba(255,255,255,.55)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.cover .over{position:relative;z-index:2}
+.cover .bot{position:absolute;z-index:2;right:clamp(40px,5vw,72px);bottom:clamp(40px,6vh,56px);width:auto;max-width:calc(100% - 80px);margin:0;text-align:right}
+@media(max-width:700px){.cover .bot{bottom:84px;right:28px}}
+.cover h1{font-size:clamp(28px,4.1vw,60px);margin:10px 0 0;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+@media(max-width:700px){.cover h1{white-space:normal}}
+.team{font-size:15px;color:#c9d0d6}.team p{margin:4px 0}
+.team b{color:#fff}
+.team .tm b{font-size:18px}
+.blank{display:inline-block;width:240px;border-bottom:1px solid #8a949c;height:1.1em;vertical-align:bottom}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#5fe0cf}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#3cc2b2}
+@keyframes blink{50%{opacity:.25}}
+.walker{animation:walk 14s linear infinite}
+.bob{animation:bob .5s ease-in-out infinite}
+.legA,.legB{transform-box:fill-box;transform-origin:50% 0}
+.legA{animation:leg .5s ease-in-out infinite alternate}
+.legB{animation:leg .5s ease-in-out infinite alternate-reverse}
+.driver{animation:drive 8s linear infinite;animation-delay:-3s}
+@keyframes walk{from{transform:translateX(-220px)}to{transform:translateX(560px)}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes leg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes drive{from{transform:translateX(460px)}to{transform:translateX(-320px)}}
+.ts{font-variant-numeric:tabular-nums}
+</style>
+<section class="slide cover">
+  <div class="screen" aria-label="AI камерын бичлэг: явж буй хүн, машиныг хүрээ дагаж тэмдэглэнэ">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2830"/><stop offset="1" stop-color="#151b20"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <g fill="#222c34"><rect x="60" y="300" width="300" height="350"/><rect x="420" y="380" width="200" height="270"/><rect x="980" y="240" width="360" height="410"/><rect x="1380" y="340" width="220" height="310"/></g>
+      <g fill="#2e3a44"><rect x="100" y="340" width="60" height="60"/><rect x="200" y="340" width="60" height="60"/><rect x="100" y="440" width="60" height="60"/><rect x="200" y="440" width="60" height="60"/><rect x="460" y="420" width="50" height="50"/><rect x="540" y="420" width="50" height="50"/><rect x="1030" y="290" width="70" height="70"/><rect x="1140" y="290" width="70" height="70"/><rect x="1250" y="290" width="60" height="70"/><rect x="1030" y="400" width="70" height="70"/><rect x="1140" y="400" width="70" height="70"/><rect x="1420" y="380" width="60" height="60"/><rect x="1510" y="380" width="60" height="60"/></g>
+      <rect y="650" width="1600" height="250" fill="#1a2127"/>
+      <rect y="648" width="1600" height="4" fill="#2f3a44"/>
+      <g fill="#2a343c"><rect x="80" y="770" width="120" height="8"/><rect x="380" y="770" width="120" height="8"/><rect x="680" y="770" width="120" height="8"/><rect x="980" y="770" width="120" height="8"/><rect x="1280" y="770" width="120" height="8"/></g>
+      <g transform="translate(0 170) scale(2.4)">
+      <g class="walker"><g class="bob">
+      <circle cx="168" cy="140" r="9" fill="#9aa4ad"/><rect x="158" y="150" width="20" height="34" rx="6" fill="#9aa4ad"/><rect class="legA" x="160" y="183" width="6" height="22" fill="#9aa4ad"/><rect class="legB" x="170" y="183" width="6" height="22" fill="#9aa4ad"/>
+      </g>
+      <rect x="148" y="124" width="40" height="86" fill="none" stroke="#3cc2b2" stroke-width="2.5"/>
+      <rect x="148" y="110" width="74" height="15" fill="#3cc2b2"/><text x="152" y="121" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#0e1114">хүн 0.94</text>
+      </g>
+      </g>
+      <g transform="translate(0 240) scale(2.4)">
+      <g class="driver">
+      <rect x="236" y="182" width="110" height="30" rx="8" fill="#6f7b86"/><rect x="256" y="168" width="64" height="20" rx="6" fill="#6f7b86"/><circle cx="260" cy="214" r="9" fill="#11161a"/><circle cx="324" cy="214" r="9" fill="#11161a"/>
+      <rect x="228" y="160" width="126" height="64" fill="none" stroke="#e8392c" stroke-width="2.5"/>
+      <rect x="228" y="146" width="88" height="15" fill="#e8392c"/><text x="232" y="157" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#fff">машин 0.91</text>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <div class="shade"></div>
+  <div class="hud"><span class="ts" id="ts">CAM-01  2026-12-12  19:28:04</span><span class="live">REC</span></div>
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="in over top">
+    <span class="rec">AI · бодит цагийн илрүүлэлт</span>
+    <h1>AI-тай хяналтын камер vs Энгийн камер</h1>
+  </div>
+  <div class="in over bot">
+    <div class="team">
+      <p class="tm"><b>Баг 1</b></p>
+      <p><b>Багийн гишүүд:</b> Б.Юмжирдулам · А.Өнөбаясгалан · М.Эгшиглэн</p>
+      <p>СЭЗИС · Энтрепренершип институт · 2026 оны 12-р сар</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Problem -->
+<style>
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.prob .card{padding:16px 18px 22px;display:flex;flex-direction:column}
+.prob .pic{height:150px;background:radial-gradient(circle at 50% 65%,#4a2420 0%,#141a1f 65%)}
+.prob .pic svg{width:180px;height:130px}
+.prob .big{color:var(--rec);margin:4px 0 8px;font-size:clamp(30px,3.2vw,42px);white-space:nowrap}
+.prob h3{font-size:20px;margin:0 0 6px}
+.prob p{margin:0;color:var(--mute)}
+.prob .ex{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.prob .ex span{font-size:12.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.spin{transform-origin:90px 66px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{animation:ring 1.6s ease-in-out infinite;transform-origin:90px 30px}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(12deg)}80%{transform:rotate(-12deg)}90%{transform:rotate(6deg)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<section class="slide"><div class="in">
+  <h2>Энгийн CCTV: бичлэгийг гараар шалгах нь удаан, ядаргаатай</h2>
+  <div class="prob">
+    <div class="card">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <g fill="#2a3138"><rect x="20" y="78" width="140" height="14" rx="3"/><rect x="26" y="62" width="128" height="14" rx="3"/><rect x="32" y="46" width="116" height="14" rx="3"/></g>
+        <g fill="#3a444d"><rect x="28" y="81" width="20" height="8" rx="2"/><rect x="34" y="65" width="20" height="8" rx="2"/><rect x="40" y="49" width="20" height="8" rx="2"/></g>
+        <circle cx="128" cy="40" r="28" fill="#141a1f" stroke="#e8392c" stroke-width="4"/>
+        <path d="M128 24 V40 L140 48" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="90" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#9aa4ad">▶ 00:00 / 96:00:00</text>
+      </svg></div>
+      <div class="big">96 цаг</div>
+      <h3>Хэн ч үзэхгүй бичлэг</h3>
+      <p>4 камер өдөрт 96 цаг бичлэг үүсгэнэ. Нэг үйл явдлыг олохын тулд хүн бүгдийг нь гүйлгэж үзнэ.</p>
+      <div class="ex"><span>Цаг, огноогоор хайлт</span><span>Гараар гүйлгэх</span></div>
+    </div>
+    <div class="card">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <g class="ring"><path d="M90 22 c-20 0 -32 16 -32 36 v22 l-10 12 h84 l-10 -12 v-22 c0 -20 -12 -36 -32 -36 Z" fill="url(#gB)"/><circle cx="90" cy="100" r="9" fill="#c3cbd1"/><rect x="86" y="14" width="8" height="10" rx="4" fill="#c3cbd1"/></g>
+        <path d="M40 112 L140 18" stroke="#e8392c" stroke-width="8" stroke-linecap="round"/>
+        <rect x="118" y="86" width="52" height="22" rx="11" fill="#e8392c"/><text x="144" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#fff">+18 цаг</text>
+      </svg></div>
+      <div class="big">Хожуу</div>
+      <h3>Болсны дараа л мэднэ</h3>
+      <p>Хулгай, зөрчлийг ихэвчлэн маргааш нь бичлэгээс олно. Бодит цагийн мэдэгдэл байхгүй тул урьдчилан сэргийлэх боломжгүй.</p>
+      <div class="ex"><span>Alert байхгүй</span><span>Хариу үйлдэл удаан</span></div>
+    </div>
+    <div class="card">
+      <div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true">
+        <rect x="60" y="72" width="10" height="40" fill="#3a444d"/><circle cx="65" cy="58" r="26" fill="#2f5a3f"/><circle cx="50" cy="66" r="16" fill="#2f5a3f"/><circle cx="80" cy="66" r="16" fill="#2f5a3f"/>
+        <g stroke="#7aa6c9" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M110 16 l-4 10"/><path d="M130 20 l-4 10"/><path d="M150 14 l-4 10"/><path d="M120 38 l-4 10"/><path d="M142 40 l-4 10"/></g>
+        <path d="M112 112 c0 -14 8 -22 18 -22 c10 0 16 8 16 18 v4 Z" fill="#6f7b86"/><circle cx="140" cy="86" r="9" fill="#6f7b86"/><path d="M134 80 l2 -8 l4 6 Z M146 80 l-2 -8 l-4 6 Z" fill="#6f7b86"/>
+        <g class="pulse"><rect x="30" y="26" width="72" height="90" fill="none" stroke="#e8392c" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="106" y="70" width="52" height="46" fill="none" stroke="#e8392c" stroke-width="2.5" stroke-dasharray="6 4"/></g>
+        <text x="32" y="20" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#e8392c">ХӨДӨЛГӨӨН!</text>
+      </svg></div>
+      <div class="big">Худал дохио</div>
+      <h3>Бүх зүйл “хөдөлгөөн”</h3>
+      <p>Энгийн хөдөлгөөн мэдрэгч модны мөчир, бороо, сүүдэр, муурыг хүнээс ялгахгүй. Жинхэнэ аюул олон худал дохионы дунд анзаарагдахгүй.</p>
+      <div class="ex"><span>Мод, бороо</span><span>Сүүдэр, гэрэл</span><span>Амьтан</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 CCTV vs AI -->
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.vs .card.ai{background:var(--teal-bg)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.cmp th{font-size:15px;color:var(--ink);text-align:left;padding:0 12px 6px;border-bottom:2px solid var(--line);width:38%}
+.cmp th:first-child{width:24%}
+.cmp td{padding:5px 12px;border-bottom:1px solid var(--line);white-space:normal}
+.cmp td:first-child{font-weight:600;color:var(--mute)}
+.cmp td.ai{background:var(--teal-bg);color:var(--ink);font-weight:500}
+.cmp th.ai{background:var(--teal-bg);border-radius:12px 12px 0 0;padding-top:8px}
+.pic.mini{height:54px;margin:0 0 6px}.pic.mini svg{height:54px;width:110px}
+.how{margin-top:14px}
+
+.vs .pic{height:84px}.vs .pic svg{height:84px}
+.vs .card{padding:14px 20px}.vs .card ul{margin-top:4px}
+.how h3{font-size:17px;color:var(--mute);font-weight:600;margin-bottom:10px}
+.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;counter-reset:p}
+.pipe li{position:relative;counter-increment:p;background:var(--card);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.4}
+.pipe li span:last-child{color:var(--mute)}
+.pipe li b{font-size:15px}
+.pipe li b::before{content:counter(p) ". ";color:var(--teal)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;right:-18px;top:28px;border:7px solid transparent;border-left:10px solid var(--teal)}
+.ico{width:44px;height:44px;border-radius:10px;background:#141a1f;display:flex;align-items:center;justify-content:center}
+.ico svg{width:34px;height:34px}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe li:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-20px;border:7px solid transparent;border-top:10px solid var(--teal)}}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.flow span{background:var(--card);border-radius:10px;padding:10px 14px;font-weight:500}
+.flow i{font-style:normal;color:var(--mute)}
+</style>
+<section class="slide"><div class="in">
+  <h2 style="margin-bottom:12px">Энгийн CCTV vs AI CCTV: 7 үзүүлэлтээр</h2>
+  <div class="scroll"><table class="cmp"><thead><tr><th></th><th><div class="pic old mini"><svg><use href="#i-bullet"/></svg><span class="badge">REC</span></div>Энгийн CCTV</th><th class="ai"><div class="pic mini"><svg><use href="#i-bullet"/></svg><span class="scan"></span><span class="badge ok">AI</span></div>AI CCTV</th></tr></thead><tbody><tr><td>Үндсэн үүрэг</td><td>Бичлэг хийнэ</td><td class="ai">Бичлэг хийж, шинжилнэ</td></tr><tr><td>Хөдөлгөөн</td><td>Хөдөлгөөн л мэдэрнэ</td><td class="ai">Хүн, машин, объект ялгана</td></tr><tr><td>Сэжигтэй үйлдэл</td><td>Хүн өөрөө шалгана</td><td class="ai">Автоматаар илрүүлнэ</td></tr><tr><td>Мэдэгдэл</td><td>Энгийн хөдөлгөөний дохио</td><td class="ai">Тодорхой үйл явдлын дохио</td></tr><tr><td>Бичлэг хайх</td><td>Гараар ухрааж үзнэ</td><td class="ai">Объект, үйл явдлаар хайна</td></tr><tr><td>Үнэ</td><td>Ерөнхийдөө хямд</td><td class="ai">Ерөнхийдөө өндөр</td></tr><tr><td>Хүний оролцоо</td><td>Их</td><td class="ai">Бага</td></tr></tbody></table></div>
+  <p class="src" style="margin-top:6px">AI систем гэдэг нь зөвхөн камер биш: камер дотор, бичлэгийн төхөөрөмж (NVR) дээр эсвэл cloud серверт ажиллах програм байж болно.</p>
+  <div class="how">
+    <h3>AI систем хэрхэн ажиллах вэ?</h3>
+    <ol class="pipe"><li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="30" height="16" rx="7" fill="#c3cbd1"/><circle cx="10" cy="22" r="5" fill="#0e1114"/><circle cx="10" cy="22" r="2.5" fill="#3cc2b2"/><rect x="34" y="10" width="6" height="24" rx="3" fill="#9aa4ad"/></svg></span><b>Камер бичнэ</b><span>Видео урсгал (RTSP) компьютер, сервер рүү тасралтгүй орно</span></li><li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 32 q8 -20 16 0 t16 0" stroke="#3cc2b2" stroke-width="3" fill="none"/><path d="M8 22 q8 -20 16 0 t16 0" stroke="#3cc2b2" stroke-width="3" fill="none" opacity=".5"/></svg></span><b>Хөдөлгөөн илрүүлнэ</b><span>Дүрс өөрчлөгдөх үед л AI ажиллана</span></li><li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="22" height="34" fill="none" stroke="#3cc2b2" stroke-width="3"/><circle cx="23" cy="15" r="4" fill="#c3cbd1"/><rect x="19" y="20" width="8" height="12" rx="3" fill="#c3cbd1"/></svg></span><b>AI таньна</b><span>Хүн, машин, амьтан уу гэдгийг AI загвар ялгана</span></li><li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="28" height="22" rx="3" fill="#c3cbd1"/><path d="M8 26 l8 -8 l6 6 l5 -5 l9 9" stroke="#0e1114" stroke-width="2" fill="none"/><rect x="24" y="30" width="18" height="10" rx="5" fill="#3cc2b2"/></svg></span><b>Tag-тай хадгална</b><span>Бичлэг “хүн”, “машин” шошготой хадгалагдана — секундэд хайна</span></li><li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 c-8 0 -12 6 -12 14 v8 l-4 5 h32 l-4 -5 v-8 c0 -8 -4 -14 -12 -14 Z" fill="#c3cbd1"/><circle cx="24" cy="39" r="4" fill="#c3cbd1"/><circle cx="36" cy="10" r="6" fill="#e8392c"/></svg></span><b>Alert илгээнэ</b><span>Утас руу push, имэйл, Telegram мессеж бодит цагт очно</span></li></ol>
+  </div>
+</div></section>
+
+<!-- 4 Comparison matrix -->
+<style>
+.mx{width:100%;min-width:940px;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.mx th:first-child{text-align:left}.mx th{font-size:12.5px;padding:4px 8px;border-bottom:2px solid var(--line);white-space:normal;vertical-align:bottom}
+.mx td{padding:4px 8px;line-height:1.35;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.mx td:first-child a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--mute)}
+.mx small{font-size:11.5px;color:var(--mute);font-weight:400;margin-left:8px}
+.mx .grp td{background:transparent;border-bottom:0;padding:8px 8px 2px;font-size:12.5px;font-weight:700;color:var(--teal)}
+.mx .grp.c td{color:var(--rec)}
+.mx .ck{text-align:center;font-size:16px;width:76px}
+.mx .ck.y{color:var(--teal);font-weight:700}.mx .ck.n{color:var(--line)}
+.mx th:nth-child(n+2):nth-child(-n+5){text-align:center}
+.mx tbody tr:not(.grp):hover td{background:var(--card)}
+.pr{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:600;font-size:12.5px;background:var(--card)}
+.pr.f{background:var(--teal-bg);color:var(--teal)}
+.mn.y{color:var(--teal);font-weight:600}.mn{color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+<section class="slide"><div class="in">
+  <h2 style="margin-bottom:12px">12 системийн харьцуулалт нэг дор</h2>
+  <div class="scroll"><table class="mx"><thead><tr><th>Систем</th><th>Хүн, машин</th><th>Царай</th><th>Улсын дугаар</th><th>Текстээр хайх</th><th>Alert</th><th>Орчин</th><th>Үнэ</th><th>Монголд</th></tr></thead><tbody>
+  <tr class="grp"><td colspan="9">Open-source ба үнэгүй хувилбартай</td></tr><tr><td><a href="https://frigate.video/">Frigate</a><small>Open-source</small></td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td>Push · Telegram</td><td>Docker</td><td><span class="pr f">Үнэгүй</span></td><td class="mn y">Татна</td></tr><tr><td><a href="https://zoneminder.com/">ZoneMinder</a><small>Open-source</small></td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck n">—</td><td>zmNinja push</td><td>Linux</td><td><span class="pr f">Үнэгүй</span></td><td class="mn y">Татна</td></tr><tr><td><a href="https://viseron.netlify.app/">Viseron</a><small>Open-source</small></td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck n">—</td><td>MQTT · HA</td><td>Docker</td><td><span class="pr f">Үнэгүй</span></td><td class="mn y">Татна</td></tr><tr><td><a href="https://www.shinobi.video/features">Shinobi</a><small>Open-source</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck n">—</td><td>Push · имэйл</td><td>Linux</td><td><span class="pr f">Үнэгүй*</span></td><td class="mn y">Татна</td></tr><tr><td><a href="https://www.ispyconnect.com/pricing">Agent DVR</a><small>Үнэгүй хувилбар</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck y">✓</td><td class="ck n">—</td><td>Push · имэйл</td><td>Win · Mac · Linux</td><td><span class="pr f">Үнэгүй*</span></td><td class="mn y">Татна</td></tr>
+  <tr class="grp c"><td colspan="9">Арилжааны ба cloud</td></tr><tr><td><a href="https://www.hikvision.com/us-en/core-technologies/ai-analytics/acusense/">Hikvision AcuSense</a><small>Камер + NVR</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck n">—</td><td>Hik-Connect</td><td>Камертаа</td><td><span class="pr">≈$130–230 / камер</span></td><td class="mn y">ubgo.mn</td></tr><tr><td><a href="https://dahua.mn/index.php/site/product/13">Dahua WizSense</a><small>Камер + NVR</small></td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td>DMSS апп</td><td>Камертаа</td><td><span class="pr">584,800₮ / камер</span></td><td class="mn y">dahua.mn</td></tr><tr><td><a href="https://www.verkada.com/pricing">Verkada</a><small>Cloud</small></td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td class="ck y">✓</td><td>Command апп</td><td>Cloud</td><td><span class="pr">~$249 / жил / камер</span></td><td class="mn">—</td></tr><tr><td><a href="https://rhombus.com/pricing">Rhombus</a><small>Cloud</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck n">—</td><td>Апп · вэб</td><td>Cloud</td><td><span class="pr">$149+ / жил / камер</span></td><td class="mn">—</td></tr><tr><td><a href="https://store.ui.com/us/en/products/ai-key">UniFi + AI Key</a><small>Локал</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck y">✓</td><td>UniFi апп</td><td>UniFi NVR</td><td><span class="pr">AI Key $799</span></td><td class="mn">—</td></tr><tr><td><a href="https://blueirissoftware.com/">Blue Iris</a><small>Програм</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck n">—</td><td>Push · имэйл</td><td>Windows</td><td><span class="pr">≈$70–80 нэг удаа</span></td><td class="mn">Онлайн</td></tr><tr><td><a href="https://www.synology.com/en-us/products/Device_License_Pack">Synology</a><small>NAS програм</small></td><td class="ck y">✓</td><td class="ck n">—</td><td class="ck n">—</td><td class="ck n">—</td><td>DS cam апп</td><td>NAS</td><td><span class="pr">≈$66–93 / лиценз</span></td><td class="mn">—</td></tr>
+  </tbody></table></div>
+  <div class="legend"><span><b style="color:var(--teal)">✓</b> боломжтой</span><span>— байхгүй эсвэл эх сурвалжаар баталгаажаагүй</span><span>* хувь хүнд үнэгүй, бизнест лиценз</span><span>Системийн нэр дээр дарж эх сурвалжийг нээнэ · шалгасан 2026-12-12</span></div>
+</div></section>
+
+<!-- 6-9 Systems -->
+<style>
+.pic{position:relative;height:110px;border-radius:12px;margin:-4px -6px 14px;background:radial-gradient(circle at 50% 70%,#1d4a45 0%,#141a1f 62%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic.old{background:radial-gradient(circle at 50% 70%,#3a2522 0%,#141a1f 62%);filter:saturate(.6)}
+.pic svg{width:190px;height:112px}
+.pic svg+svg{width:80px;margin-left:-14px}
+.badge{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:600;color:#fff;background:#e8392c;border-radius:6px;padding:2px 8px}
+.badge.ok{background:#0f7d72}
+.scan{position:absolute;left:0;right:0;height:2px;background:#3cc2b2;box-shadow:0 0 12px #3cc2b2;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:12%}to{top:88%}}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px}
+.sys.w{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.sys .card{display:flex;flex-direction:column;padding:16px 18px;transition:transform .2s}
+.sys .card:hover{transform:translateY(-4px)}
+.sys h3{font-size:20px;margin:2px 0 8px}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.sys .tag{align-self:flex-start}
+@media(min-width:1000px){.sys.five{grid-template-columns:repeat(5,minmax(0,1fr))}.sys.five .pic svg{width:130px}.sys.five .pic svg+svg{width:62px}}
+.chips li{font-size:12.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.price{margin-top:auto;font-weight:600;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.price.free{color:var(--teal)}
+.sys .src{margin-top:6px;font-size:12px}
+</style>
+<section class="slide"><div class="in">
+  <h2>Open-source системүүд: өөрийн компьютер дээр, үнэгүй</h2>
+  <div class="sys five"><div class="card"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg></div><span class="tag">MIT · ~37.6k ★</span><h3>Frigate</h3><ul class="chips"><li>Хүн, машин</li><li>Царай</li><li>Улсын дугаар</li><li>Push, Telegram</li></ul><div class="price free">Үнэгүй</div><p class="src">frigate.video</p></div><div class="card"><div class="pic"><svg><use href="#i-bullet"/></svg><svg><use href="#i-server"/></svg></div><span class="tag">GPL · Linux</span><h3>ZoneMinder</h3><ul class="chips"><li>Объект (YOLO)</li><li>Царай</li><li>ALPR</li><li>zmNinja апп</li></ul><div class="price free">Үнэгүй</div><p class="src">zoneminder.com</p></div><div class="card"><div class="pic"><svg><use href="#i-dome"/></svg><svg><use href="#i-server"/></svg></div><span class="tag">MIT · Docker</span><h3>Viseron</h3><ul class="chips"><li>Объект</li><li>Царай</li><li>Улсын дугаар</li><li>MQTT</li></ul><div class="price free">Үнэгүй</div><p class="src">viseron.netlify.app</p></div><div class="card"><div class="pic"><svg><use href="#i-bullet"/></svg><svg><use href="#i-server"/></svg></div><span class="tag">Open-source · Node.js</span><h3>Shinobi</h3><ul class="chips"><li>Объект plugin</li><li>Хөдөлгөөн</li><li>Олон хэрэглэгч</li></ul><div class="price free">Хувь хүн, сургуульд үнэгүй</div><p class="src">shinobi.video</p></div><div class="card"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-pc"/></svg></div><span class="tag c">Үнэгүй хувилбар</span><h3>Agent DVR</h3><ul class="chips"><li>Windows · Mac · Linux</li><li>CodeProject.AI</li><li>Үгээр alert</li></ul><div class="price free">Локалд үнэгүй · $7.95/сар-аас</div><p class="src">ispyconnect.com</p></div></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <h2>Монголд худалдаалагдах AI камер: Hikvision ба Dahua</h2>
+  <div class="sys w"><div class="card"><div class="pic"><svg><use href="#i-bullet"/></svg></div><span class="tag c">Edge AI · камертаа</span><h3>Hikvision AcuSense</h3><ul class="chips"><li>Хүн, машин ангилах</li><li>Худал alert ↓</li><li>Гэрэл, дуут сэрэмжлүүлэг</li><li>Hik-Connect push</li></ul><div class="price">4MP ≈ $130–230 · ubgo.mn дээр бэлэн</div><p class="src">hikvision.com · ubgo.mn</p></div><div class="card"><div class="pic"><svg><use href="#i-dome"/></svg></div><span class="tag c">Edge AI · камертаа</span><h3>Dahua WizSense</h3><ul class="chips"><li>SMD 4.0 хүн, машин</li><li>Хувцасны өнгөөр хайх</li><li>Perimeter</li><li>DMSS push</li></ul><div class="price">4MP 584,800₮ · 2MP 197,600₮</div><p class="src">dahuasecurity.com · dahua.mn</p></div></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <h2>Cloud ба AI төхөөрөмжтэй системүүд</h2>
+  <div class="sys w"><div class="card"><div class="pic"><svg><use href="#i-dome"/></svg><svg><use href="#i-cloud"/></svg></div><span class="tag c">Cloud · hybrid</span><h3>Verkada</h3><ul class="chips"><li>Царайгаар хайх</li><li>Улсын дугаар</li><li>Текстээр хайх</li></ul><div class="price">Камер $699+ · ~$249/жил лиценз</div><p class="src">verkada.com/pricing</p></div><div class="card"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-cloud"/></svg></div><span class="tag c">Cloud · hybrid</span><h3>Rhombus</h3><ul class="chips"><li>AI шинжилгээ</li><li>Камертаа хадгална</li><li>Лицензийн шат</li></ul><div class="price">Камер $399+ · $149/жил лиценз</div><p class="src">rhombus.com/pricing</p></div><div class="card"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg></div><span class="tag c">Локал + AI Key</span><h3>UniFi Protect</h3><ul class="chips"><li>Текстээр хайх</li><li>AI alert</li><li>1,800 үйл явдал/цаг</li></ul><div class="price">AI Key $799 + камер, NVR</div><p class="src">store.ui.com</p></div></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <h2>Компьютер, NAS дээр суух арилжааны програм</h2>
+  <div class="sys w"><div class="card"><div class="pic"><svg><use href="#i-pc"/></svg></div><span class="tag c">Windows · нэг удаагийн төлбөр</span><h3>Blue Iris</h3><ul class="chips"><li>64 хүртэл камер</li><li>CodeProject.AI холбоно</li><li>15 хоног trial</li></ul><div class="price">LE ≈$35–40 · Full ≈$70–80</div><p class="src">blueirissoftware.com</p></div><div class="card"><div class="pic"><svg><use href="#i-bullet"/></svg><svg><use href="#i-server"/></svg></div><span class="tag c">NAS · камер тус бүр лиценз</span><h3>Synology Surveillance Station</h3><ul class="chips"><li>Deep Learning NVR</li><li>Edge AI камер</li><li>DS cam push</li></ul><div class="price">2 лиценз үнэгүй · нэмэлт ≈$66–93</div><p class="src">synology.com</p></div></div>
+</div></section>
+
+<!-- 10 Price chart -->
+<style>
+.bars{display:grid;gap:9px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 230px;gap:12px;align-items:center;font-size:14px}
+.bar .tr{background:var(--card);border-radius:6px;height:22px;overflow:hidden}
+.bar .f{height:100%;background:var(--teal);border-radius:6px}
+.bar.paid .f{background:var(--rec)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:600}.bar .v small{font-weight:400;color:var(--mute);margin-left:6px}
+.bars{gap:6px!important}.bar .tr{height:18px!important}
+.how2{margin-top:14px;font-size:13px;color:var(--mute);background:var(--card);border-radius:12px;padding:12px 16px}
+.how2 b{color:var(--ink)}
+.how2 ul{margin:6px 0 0;padding-left:18px;columns:2 300px;column-gap:28px}
+.how2 li{margin:2px 0;break-inside:avoid}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 92px}.bar .tr{grid-column:1/-1;order:3}}
+</style>
+<section class="slide"><div class="in">
+  <h2>Лицензийн үнэ: 1 камертай бол 1 жилд програм, лицензэд хэдэн төгрөг төлөх вэ?</h2>
+  <div class="bars" id="bars"></div>
+  <div class="how2">
+    <b>Яаж тооцов?</b> Зөвхөн програм, лицензийн 1 жилийн төлбөр. Камер, компьютер, суурилуулалтын зардал ороогүй. Ханш: 1 ам.доллар ≈ 3,594 төгрөг (gogo.mn).
+    <ul>
+      <li><b>Verkada:</b> 1 камерын жилийн лиценз ~$249</li>
+      <li><b>Rhombus:</b> 1 камерын жилийн лиценз $149</li>
+      <li><b>UniFi:</b> AI Key төхөөрөмж, нэг удаа $799 (камерын тооноос үл хамаарна)</li>
+      <li><b>Synology:</b> NAS-д 2 лиценз үнэгүй тул 1 камерт нэмэлт төлбөргүй</li>
+      <li><b>Agent DVR:</b> зайнаас хандах эрх, сард $7.95 × 12</li>
+      <li><b>Blue Iris:</b> 1 камерын LE хувилбар, нэг удаа ~$40</li>
+      <li><b>Shinobi:</b> бизнест ашиглавал хамгийн бага (5 камерын) лиценз, жилд $70</li>
+      <li><b>Hikvision, Dahua:</b> AI нь камерт багтсан. Харин камер өөрөө: 1 ширхэг Dahua 4MP = 584,800 төгрөг</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 11 Demo plan -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card h3::before{content:counter(s) ". ";color:var(--teal)}
+</style>
+<section class="slide"><div class="in">
+  <h2>Problem set 09: demo төлөвлөгөө</h2>
+  <div class="steps">
+    <div class="card"><h3>Камер бэлдэх</h3><p>RTSP дэмжих IP камер, USB вэбкам эсвэл утсыг IP камер болгох апп ашиглана.</p></div>
+    <div class="card"><h3>Frigate суулгах</h3><p>Docker дээр Frigate ажиллуулж, config-д камерын RTSP хаяг, илрүүлэх объект (person, car) оруулна.</p></div>
+    <div class="card"><h3>Agent DVR суулгах</h3><p>Windows installer-аар суулгаж, камер нэмээд CodeProject.AI-г холбож объект илрүүлэлт асаана.</p></div>
+    <div class="card"><h3>Alert тохируулах</h3><p>Frigate: хөтчийн push + Telegram бот. Agent DVR: локал мэдэгдэл, имэйл.</p></div>
+    <div class="card"><h3>Туршиж хэмжих</h3><p>Ижил нөхцөлд хүн, машин илрүүлэлт зөв эсэх, худал alert, CPU ачаалал, тохируулах хугацааг харьцуулна.</p></div>
+    <div class="card"><h3>Дүгнэх</h3><p>Аль систем гэр, жижиг бизнест илүү тохиромжтойг хүснэгтээр гаргана.</p></div>
+  </div>
+</div></section>
+
+<!-- 12 Choice -->
+<style>
+.dets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.det{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column}
+.dh{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.dh .pic{flex:0 0 150px;height:64px;margin:0}.dh .pic svg{width:84px;height:60px}.dh .pic svg+svg{width:46px;margin-left:-8px}
+.dh h3{font-size:22px;margin:4px 0 0}.dh .tag{margin:0}
+.det dl{margin:0;font-size:14px;line-height:1.45}
+.dr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.dr dt{font-weight:600;color:var(--mute)}.dr dd{margin:0}
+.wy{margin-top:8px;background:var(--teal-bg);border-radius:10px;padding:8px 12px;font-size:13px}
+.wy b{color:var(--teal)}.wy ul{margin:2px 0 0;padding-left:16px}
+.det .src{font-size:11.5px;margin-top:6px}
+</style>
+<section class="slide"><div class="in">
+  <h2 style="margin-bottom:12px">Сонгосон 2 систем: Frigate ба Agent DVR</h2>
+  <div class="dets"><div class="det"><div class="dh"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-server"/></svg></div><div><span class="tag">Сонголт 1 · бүрэн open-source</span><h3>Frigate</h3></div></div><dl><div class="dr"><dt>Юу вэ</dt><dd>IP камерт зориулсан, AI-тай open-source NVR. Бүх боловсруулалт өөрийн компьютер дээр — бичлэг cloud руу гарахгүй</dd></div><div class="dr"><dt>AI боломж</dt><dd>Хүн, машин, амьтан илрүүлэх · царай, улсын дугаар таних (0.16+) · бүс (zone) тохируулах</dd></div><div class="dr"><dt>Alert</dt><dd>Хөтчийн push мэдэгдэл · Telegram (frigate-notify) · MQTT, Home Assistant</dd></div><div class="dr"><dt>Орчин</dt><dd>Docker, Linux. Windows-ийг албан ёсоор дэмжихгүй</dd></div><div class="dr"><dt>Техник</dt><dd>Coral, Intel OpenVINO, GPU хурдасгуурт хурдан. CPU дээр туршилтад болно</dd></div><div class="dr"><dt>Үнэ</dt><dd>Үнэгүй (MIT). Frigate+ загвар $50/жил — заавал биш</dd></div></dl><p class="src">frigate.video · docs.frigate.video · github.com/blakeblackshear/frigate</p></div><div class="det"><div class="dh"><div class="pic"><svg><use href="#i-turret"/></svg><svg><use href="#i-pc"/></svg></div><div><span class="tag">Сонголт 2 · үнэгүй хувилбар</span><h3>Agent DVR</h3></div></div><dl><div class="dr"><dt>Юу вэ</dt><dd>iSpyConnect компанийн видео хяналтын програм. Вэб интерфейсээр камер удирдана</dd></div><div class="dr"><dt>AI боломж</dt><dd>CodeProject.AI (үнэгүй AI сервер) холбож хүн, машин илрүүлэх · улсын дугаар таних</dd></div><div class="dr"><dt>Alert</dt><dd>Имэйл · MQTT · IFTTT · утасны push (захиалгаар)</dd></div><div class="dr"><dt>Орчин</dt><dd>Windows, macOS, Linux, Docker, Raspberry Pi</dd></div><div class="dr"><dt>Техник</dt><dd>Энгийн компьютер дээр ажиллана. AI-д CodeProject.AI нэмж суулгана</dd></div><div class="dr"><dt>Үнэ</dt><dd>Локал хувийн хэрэглээнд үнэгүй, камер хязгааргүй. Зайнаас хандах $7.95/сар-аас</dd></div></dl><p class="src">ispyconnect.com/pricing · ispyconnect.com/faq</p></div></div>
+</div></section>
+
+<!-- 13 Why -->
+<style>
+.why{display:block}
+.crit{font-size:16px!important}.crit td{padding:11px 14px!important}.crit th{padding:8px 14px!important}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+.crit{width:100%;border-collapse:collapse;font-size:14px}
+.crit th{font-size:13px;color:var(--mute);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line)}
+.crit td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.crit td:first-child{font-weight:600}
+.crit .y{color:var(--teal);font-weight:600}
+.no-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px}
+.no-list li{background:var(--card);border-radius:10px;padding:10px 14px;color:var(--mute)}
+.no-list b{color:var(--ink);display:block}
+</style>
+<section class="slide"><div class="in">
+  <h2 style="margin-bottom:14px">Яагаад эдгээр 2 системийг сонгов?</h2>
+  <div class="why">
+    <div>
+      <table class="crit"><thead><tr><th>Шалгуур</th><th>Frigate</th><th>Agent DVR</th></tr></thead><tbody>
+        <tr><td>Үнэгүй ажиллуулах</td><td class="y">✓ бүрэн үнэгүй</td><td class="y">✓ локалд үнэгүй</td></tr>
+        <tr><td>AI объект илрүүлэлт</td><td class="y">✓ өөрт нь суурилагдсан</td><td class="y">✓ CodeProject.AI-тай</td></tr>
+        <tr><td>Суулгах</td><td>Docker хэрэгтэй — дунд зэрэг</td><td class="y">Installer — хялбар</td></tr>
+        <tr><td>Alert</td><td class="y">Push, Telegram</td><td>Имэйл, локал мэдэгдэл</td></tr>
+        <tr><td>Нийгэмлэг, баримт</td><td class="y">GitHub ~37.6k ★</td><td>iSpy форум, FAQ</td></tr>
+        <tr><td>Бизнес загвар</td><td>Open-source</td><td>Freemium</td></tr>
+      </tbody></table>
+      <p class="src">Хоёр өөр загвар (open-source ба freemium), хоёр өөр орчин (Docker ба Windows) — demo-д бодит харьцуулалт гарна.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 13 Conclusion -->
+<section class="slide"><div class="in">
+  <h2>Дүгнэлт</h2>
+  <div class="cols">
+    <div class="card"><h3>Төсөв багатай бол</h3><p>Frigate, Viseron, ZoneMinder зэрэг open-source систем програмын зардалгүй. Гэхдээ Linux, Docker-ийн мэдлэг шаардана.</p></div>
+    <div class="card"><h3>Монголд хамгийн бодитой</h3><p>Hikvision, Dahua камерууд дотоодод худалдаалагдана, AI нь камертаа суурилагдсан, апп нь бэлэн.</p></div>
+    <div class="card"><h3>Том байгууллагад</h3><p>Verkada, Rhombus хамгийн ухаалаг хайлттай ч 1 камерт л жилд 0.5–0.9 сая төгрөгийн лиценз төлнө.</p></div>
+  </div>
+</div></section>
+
+<!-- 14 Sources -->
+<style>
+.srcs{columns:2 340px;column-gap:32px;font-size:13.5px;margin:0;padding-left:18px}
+.srcs li{break-inside:avoid;margin-bottom:6px}
+</style>
+<section class="slide"><div class="in">
+  <h2>Эх сурвалж</h2>
+  <p class="src" style="margin:0 0 14px">Бүх линкийг 2026-12-12-нд шалгав.</p>
+  <ol class="srcs">
+    <li>Frigate — <a href="https://frigate.video/">frigate.video</a>, <a href="https://frigate.video/plus/">frigate.video/plus</a></li>
+    <li>Frigate GitHub — <a href="https://github.com/blakeblackshear/frigate">github.com/blakeblackshear/frigate</a></li>
+    <li>Frigate notifications — <a href="https://docs.frigate.video/configuration/notifications">docs.frigate.video/configuration/notifications</a></li>
+    <li>Frigate Telegram нэмэлтүүд — <a href="https://docs.frigate.video/integrations/third_party_extensions">docs.frigate.video/integrations/third_party_extensions</a></li>
+    <li>ZoneMinder — <a href="https://zoneminder.com/">zoneminder.com</a></li>
+    <li>ZoneMinder ML hooks — <a href="https://zmeventnotificationng.readthedocs.io/en/latest/guides/hooks.html">zmeventnotificationng.readthedocs.io</a></li>
+    <li>Viseron — <a href="https://viseron.netlify.app/docs/documentation">viseron.netlify.app</a>, <a href="https://github.com/roflcoopter/viseron">github.com/roflcoopter/viseron</a></li>
+    <li>Shinobi — <a href="https://www.shinobi.video/features">shinobi.video/features</a>, <a href="https://wiki.archlinux.org/title/Shinobi">wiki.archlinux.org/title/Shinobi</a></li>
+    <li>Shinobi Pro 5 камер лиценз — <a href="https://forum.shinobi.video/subscribe/price_1NQaExFck0YUihlnaXB5eK9I">forum.shinobi.video</a></li>
+    <li>Agent DVR үнэ — <a href="https://www.ispyconnect.com/pricing">ispyconnect.com/pricing</a>, <a href="https://www.ispyconnect.com/faq">ispyconnect.com/faq</a></li>
+    <li>Agent DVR vs Blue Iris — <a href="https://www.ispyconnect.com/agent-dvr-vs-blue-iris">ispyconnect.com/agent-dvr-vs-blue-iris</a></li>
+    <li>Blue Iris — <a href="https://blueirissoftware.com/">blueirissoftware.com</a>, <a href="https://store.ipcamtalk.com/shop/blue-iris-software/">store.ipcamtalk.com</a></li>
+    <li>Hikvision AcuSense — <a href="https://www.hikvision.com/us-en/core-technologies/ai-analytics/acusense/">hikvision.com/…/acusense</a></li>
+    <li>Hikvision AcuSense Монголд — <a href="https://ubgo.mn/product/272985">ubgo.mn/product/272985</a></li>
+    <li>Hikvision камерын олон улсын үнэ — <a href="https://www.hikdistribution.com/products/4-mp-acusense-fixed-bullet-network-camera-hikvision-ds-2cd2043g2-iu">hikdistribution.com</a></li>
+    <li>Dahua WizSense — <a href="https://dahuasecurity.com/au/products/All-Products/Network-Cameras/WizSense-Series">dahuasecurity.com/…/WizSense-Series</a></li>
+    <li>Dahua Монгол үнэ — <a href="https://dahua.mn/index.php/site/product/13">dahua.mn/…/product/13</a>, <a href="https://dahua.mn/index.php/site/product/16">product/16</a></li>
+    <li>Verkada — <a href="https://www.verkada.com/pricing">verkada.com/pricing</a>, <a href="https://getsafeandsound.com/blog/verkada-cameras-price/">getsafeandsound.com</a></li>
+    <li>Rhombus — <a href="https://rhombus.com/pricing">rhombus.com/pricing</a>, <a href="https://www.rhombus.com/pricing.md">rhombus.com/pricing.md</a></li>
+    <li>UniFi AI Key — <a href="https://store.ui.com/us/en/products/ai-key">store.ui.com/…/ai-key</a></li>
+    <li>Synology лиценз — <a href="https://www.synology.com/en-us/products/Device_License_Pack">synology.com/…/Device_License_Pack</a>, <a href="https://www.cdw.com/product/synology-surveillance-device-license-pack-license-1-camera/2758886">cdw.com</a></li>
+    <li>Камерын үнэ — <a href="https://dahua.mn/index.php/site/product/23">dahua.mn/…/product/23</a>, <a href="https://ubgo.mn/product/283541">ubgo.mn/product/283541</a>, <a href="https://www.ipsecuritydepot.com/hikvision-ds-2cd2043g2-iu-4mp-wdr-built-in-mic-ir-fixed-bullet-ip-camera/ds-2cd2043g2-iu/">ipsecuritydepot.com</a>, <a href="https://cctvsupply.us/en-us/products/ds-2cd2043g2-iu-h-265-4mp-outdoor-poe-ip-camera-4mm-lens-mini-bullet-exir-ip67-weatherproof">cctvsupply.us</a></li>
+    <li>Ханш — <a href="https://gogo.mn/exchange">gogo.mn/exchange</a></li>
+  </ol>
+</div></section>
+
+</div>
+
+<nav><button id="prev" aria-label="Өмнөх слайд">‹</button><span id="count">1 / 14</span><button id="next" aria-label="Дараагийн слайд">›</button></nav>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=r=>`<tr>${r.slice(0,6).map(c=>`<td>${esc(c)}</td>`).join('')}<td class="${r[6].startsWith('Тийм')||r[6].startsWith('Татна')?'yes':'no'}">${esc(r[6])}</td><td>${r[7].map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('<br>')}</td></tr>`;
+const open=[
+['Frigate','Open-source (MIT)','Хүн, машин, амьтан илрүүлэх; царай, улсын дугаар таних (0.16+); GenAI тайлбар','Хөтчийн push; MQTT / Home Assistant; Telegram (frigate-notify)','Өөрийн сервер, Docker / Linux; Coral, GPU хурдасгуур сайн','Үнэгүй; Frigate+ $50/жил (заавал биш)','Татна — үнэгүй',[['frigate.video','https://frigate.video/'],['GitHub','https://github.com/blakeblackshear/frigate'],['Frigate+','https://frigate.video/plus/']]],
+['ZoneMinder','Open-source','Объект, царай, ALPR илрүүлэх (pyzm, YOLO; нэмэлтээр)','zmNinja апп push; Event Notification Server','Linux сервер; CPU, GPU, EdgeTPU','Үнэгүй','Татна — үнэгүй',[['zoneminder.com','https://zoneminder.com/'],['ML hooks','https://zmeventnotificationng.readthedocs.io/en/latest/guides/hooks.html']]],
+['Viseron','Open-source (MIT)','Объект илрүүлэх, царай таних, улсын дугаар, зураг ангилах','MQTT; Home Assistant','Docker; GPU, NPU, TPU дэмжинэ','Үнэгүй','Татна — үнэгүй',[['viseron.netlify.app','https://viseron.netlify.app/docs/documentation'],['GitHub','https://github.com/roflcoopter/viseron']]],
+['Shinobi','Open-source (Node.js)','Хөдөлгөөн, AI объект илрүүлэх plugin','Апп (mobile key), имэйл, webhook','Linux / Docker сервер','Хувь хүн, сургуульд үнэгүй; Pro 5 камер $6/сар буюу $70/жил','Татна — үнэгүй',[['shinobi.video','https://www.shinobi.video/features'],['Arch Wiki','https://wiki.archlinux.org/title/Shinobi'],['Pro үнэ','https://forum.shinobi.video/subscribe/price_1NQaExFck0YUihlnaXB5eK9I']]],
+['Agent DVR','Үнэгүй хувилбартай (хаалттай код)','CodeProject.AI, DeepStack, OpenVINO-оор объект; built-in AI (лиценз); үгээр alert тохируулах','Push, имэйл, MQTT, IFTTT (зайнаас — захиалгаар)','Windows, macOS, Linux, Docker, Raspberry Pi','Локал хувийн хэрэглээ үнэгүй; $7.95/сар-аас','Татна — үнэгүй',[['Үнэ','https://www.ispyconnect.com/pricing'],['FAQ','https://www.ispyconnect.com/faq']]]
+];
+const paid=[
+['Hikvision AcuSense','Арилжааны камер + NVR','Хүн, машин ангилах; худал alert бууруулах; гэрэл, дуут сэрэмжлүүлэг','Hik-Connect апп push','Камер, NVR дотроо (edge)','4MP камер ≈ $130–230 (гадаад дэлгүүр)','Тийм — ubgo.mn',[['hikvision.com','https://www.hikvision.com/us-en/core-technologies/ai-analytics/acusense/'],['ubgo.mn','https://ubgo.mn/product/272985']]],
+['Dahua WizSense','Арилжааны камер + NVR','SMD Plus / 4.0 хүн, машин; хувцас, машины өнгөөр хайх; царай таних','DMSS апп push','Камер, NVR дотроо (edge)','4MP WizSense 584,800₮; 2MP 197,600₮','Тийм — dahua.mn',[['dahuasecurity.com','https://dahuasecurity.com/au/products/All-Products/Network-Cameras/WizSense-Series'],['dahua.mn','https://dahua.mn/index.php/site/product/13']]],
+['Verkada','Cloud (hybrid)','Хүн, машин; царай, улсын дугаар; текстээр, зургаар хайх','Command апп, вэб alert','Verkada камер + cloud','Камер $699+; лиценз ~$249/камер/жил-ээс','Олдсонгүй',[['verkada.com','https://www.verkada.com/pricing'],['Үнийн тойм','https://getsafeandsound.com/blog/verkada-cameras-price/']]],
+['Rhombus','Cloud (hybrid)','AI шинжилгээ лицензийн шатаар (Core → Enterprise)','Апп, вэб alert','Rhombus камер + cloud','Камер $399–3,299; лиценз $149/жил-ээс','Олдсонгүй',[['rhombus.com','https://rhombus.com/pricing'],['pricing.md','https://www.rhombus.com/pricing.md']]],
+['UniFi Protect + AI Key','Арилжааны, локал','Текстээр хайх, AI alert; цагт 1,800 үйл явдал','UniFi Protect апп push','UniFi NVR + AI Key төхөөрөмж','AI Key $799 (+ камер, NVR)','Олдсонгүй',[['store.ui.com','https://store.ui.com/us/en/products/ai-key']]],
+['Blue Iris','Арилжааны програм','Гуравдагч AI сервертэй (CodeProject.AI) хүн, машин илрүүлэх','Апп push, имэйл','Windows компьютер','LE ≈$35–40; Full ≈$70–80 нэг удаа; 15 хоног trial','Онлайнаар авна',[['blueirissoftware.com','https://blueirissoftware.com/'],['Харьцуулалт','https://www.ispyconnect.com/agent-dvr-vs-blue-iris']]],
+['Synology Surveillance Station','Арилжааны (NAS)','Deep Learning NVR дээр хүн, машин; edge AI камер (BC510, TC510)','DS cam апп push, имэйл','Synology NAS / NVR','NAS-д 2 лиценз үнэгүй; нэмэлт ≈$66–93/камер','Олдсонгүй',[['synology.com','https://www.synology.com/en-us/products/Device_License_Pack'],['cdw.com','https://www.cdw.com/product/synology-surveillance-device-license-pack-license-1-camera/2758886']]]
+];
+
+const rate=3594;
+const costs=[['Frigate',0],['ZoneMinder',0],['Viseron',0],['Hikvision / Dahua (апп)',0],['Synology (2 үнэгүй лиценз)',0],['Blue Iris LE',40],['Shinobi Pro',70],['Agent DVR (зайнаас)',95],['Rhombus',149],['Verkada',249],['UniFi AI Key',799]];
+const max=Math.max(...costs.map(c=>c[1]));
+const mnt=v=>{const t=v*rate;return t>=1e6?(t/1e6).toFixed(2)+' сая төгрөг':Math.round(t/1000)+' мянган төгрөг'};
+document.getElementById('bars').innerHTML=costs.map(([n,v])=>`<div class="bar ${v>0?'paid':''}"><span>${esc(n)}</span><span class="tr"><span class="f" style="display:block;width:${v?Math.max(1.5,v/max*100):0}%"></span></span><span class="v">${v?mnt(v)+'<small>($'+v+')</small>':'Үнэгүй'}</span></div>`).join('');
+
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],count=document.getElementById('count');
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+const upd=()=>{count.textContent=(cur()+1)+' / '+slides.length};
+deck.addEventListener('scroll',upd,{passive:true});
+document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+document.getElementById('next').addEventListener('click',()=>go(cur()+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1)}});
+upd();
+const ts=document.getElementById('ts');let t=new Date(2026,11,12,19,28,4);
+setInterval(()=>{t=new Date(t.getTime()+1000);const p=n=>String(n).padStart(2,'0');ts.textContent='CAM-01  2026-12-12  '+p(t.getHours())+':'+p(t.getMinutes())+':'+p(t.getSeconds())},1000);
+}
+</script>
+</body>
+</html>
